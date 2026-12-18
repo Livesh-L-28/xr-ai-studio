@@ -1,0 +1,29 @@
+{
+  "name": "XRAI.Toolkit.Studio.Editor",
+  "rootNamespace": "XRAI.Toolkit.Studio.Editor",
+  "references": [
+    "XRAI.Toolkit.Runtime",
+    "XRAI.Toolkit.Components",
+    "XRAI.Toolkit.Standalone.Editor",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "co.mindport.vrbuilder.core",
+      "expression": "5.9.0",
+      "define": "VR_BUILDER_PRESENT"
+    }
+  ],
+  "noEngineReferences": false
+}

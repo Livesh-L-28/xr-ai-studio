@@ -1,0 +1,28 @@
+{
+  "name": "XRAI.Toolkit.VRBuilder.Runtime",
+  "rootNamespace": "XRAI.Toolkit.VRBuilder",
+  "references": [
+    "XRAI.Toolkit.Runtime",
+    "VRBuilder.Core",
+    "VRBuilder.Unity"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "VR_BUILDER_PRESENT"
+  ],
+  "versionDefines": [
+    {
+      "name": "co.mindport.vrbuilder.core",
+      "expression": "5.9.0",
+      "define": "VR_BUILDER_PRESENT"
+    }
+  ],
+  "noEngineReferences": false
+}

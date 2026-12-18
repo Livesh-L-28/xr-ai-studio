@@ -1,0 +1,23 @@
+{
+  "name": "XRAI.Toolkit.Samples.Editor",
+  "rootNamespace": "XRAI.Toolkit.Samples.Editor",
+  "references": [
+    "XRAI.Toolkit.Samples",
+    "XRAI.Toolkit.Runtime",
+    "XRAI.Toolkit.VRBuilder.Runtime",
+    "XRAI.Toolkit.VRBuilder.Editor",
+    "VRBuilder.Core",
+    "VRBuilder.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="XRAI.Toolkit.Runtime" preserve="all"/>
+  <assembly fullname="XRAI.Toolkit.Components" preserve="all"/>
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+</linker>

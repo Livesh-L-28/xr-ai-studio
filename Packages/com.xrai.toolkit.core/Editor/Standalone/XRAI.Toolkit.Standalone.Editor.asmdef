@@ -1,0 +1,22 @@
+{
+  "name": "XRAI.Toolkit.Standalone.Editor",
+  "rootNamespace": "XRAI.Toolkit.Standalone.Editor",
+  "references": [
+    "XRAI.Toolkit.Runtime",
+    "XRAI.Toolkit.Components",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "com.xrai.toolkit.core",
+  "version": "0.1.0",
+  "displayName": "XR AI Toolkit Core",
+  "description": "Standalone AI runtime, quick MonoBehaviour components, document ingestion, evaluation, and XR AI Studio editor for Unity.",
+  "unity": "6000.0",
+  "keywords": [
+    "xr",
+    "ai",
+    "llm",
+    "rag",
+    "validation"
+  ],
+  "category": "AI",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.ugui": "2.0.0"
+  }
+}

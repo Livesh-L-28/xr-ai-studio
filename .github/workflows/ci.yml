@@ -1,0 +1,39 @@
+name: XR AI Studio CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package manifests and repository structure
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib, sys
+          for pkg in ["Packages/com.xrai.toolkit.core/package.json", "Packages/com.xrai.vrbuilder.toolkit/package.json"]:
+              p = pathlib.Path(pkg)
+              assert p.exists(), f"Missing {pkg}"
+              data = json.loads(p.read_text(encoding="utf-8"))
+              assert data.get("version") == "0.1.0", f"Unexpected version in {pkg}: {data.get('version')}"
+              print(f"OK: {data['name']}@{data['version']}")
+          core = json.loads(pathlib.Path("Packages/com.xrai.toolkit.core/package.json").read_text())
+          assert "co.mindport.vrbuilder.core" not in core.get("dependencies", {}), "Core must not depend on VR Builder"
+          EOF
+
+      - name: Basic secret pattern scan
+        run: |
+          ! grep -rnE "(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9._-]{20,})" Packages/ Services/ Documentation/
+
+  # Optional Unity Test Runner job (requires UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD secrets)
+  unity-tests:
+    if: ${{ vars.ENABLE_UNITY_CI == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run EditMode & PlayMode tests (requires configured Unity license secrets)
+        run: echo "Configure game-ci/unity-test-runner@v4 with UNITY_LICENSE secret to run automated Unity 6000.3.5f2 tests."

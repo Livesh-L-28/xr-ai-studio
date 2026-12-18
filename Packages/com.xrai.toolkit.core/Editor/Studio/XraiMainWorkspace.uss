@@ -1,0 +1,521 @@
+/* XR AI Studio — Centralized Professional Design System (Default: Neutral Slate) */
+.xrai-ws-root {
+    --xrai-canvas: #181818;
+    --xrai-panel: #222222;
+    --xrai-node: #2C2C2C;
+    --xrai-elevated: #303030;
+    --xrai-hover: #353535;
+    --xrai-active: #383838;
+    --xrai-input: #1C1C1C;
+    --xrai-border: #404040;
+    --xrai-divider: #333333;
+    --xrai-text: #E5E5E5;
+    --xrai-text-sec: #A6A6A6;
+    --xrai-accent: #A3B5CB;
+    --xrai-select: #8EAACB;
+    --xrai-success: #65A99A;
+    --xrai-warning: #D4AA65;
+    --xrai-error: #D96C75;
+    --xrai-info: #7E9FC5;
+
+    flex-grow: 1;
+    flex-direction: column;
+    background-color: var(--xrai-canvas);
+    color: var(--xrai-text);
+}
+
+.xrai-theme-graphite-blue {
+    --xrai-canvas: #181A1E;
+    --xrai-panel: #202329;
+    --xrai-node: #292D34;
+    --xrai-elevated: #2D323B;
+    --xrai-hover: #323740;
+    --xrai-active: #383E47;
+    --xrai-input: #15171B;
+    --xrai-border: #383E47;
+    --xrai-divider: #2C313A;
+    --xrai-text: #E1E5EB;
+    --xrai-text-sec: #929BA8;
+    --xrai-accent: #5794F2;
+    --xrai-select: #5794F2;
+}
+
+.xrai-theme-unity-light {
+    --xrai-canvas: #EAEAEA;
+    --xrai-panel: #DCDCDC;
+    --xrai-node: #F5F5F5;
+    --xrai-elevated: #FFFFFF;
+    --xrai-hover: #E2E6EC;
+    --xrai-active: #D4DCE8;
+    --xrai-input: #FFFFFF;
+    --xrai-border: #BDBDBD;
+    --xrai-divider: #CFCFCF;
+    --xrai-text: #1F1F1F;
+    --xrai-text-sec: #595959;
+    --xrai-accent: #2E6BE6;
+    --xrai-select: #2E6BE6;
+    --xrai-success: #2B7A67;
+    --xrai-warning: #9C6B19;
+    --xrai-error: #B83B45;
+    --xrai-info: #35689C;
+}
+
+/* Top Toolbar: 42 px */
+.xrai-toolbar {
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: var(--xrai-panel);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--xrai-border);
+}
+
+.xrai-toolbar-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.xrai-brand-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background-color: var(--xrai-elevated);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    color: var(--xrai-accent);
+    unity-font-style: bold;
+    font-size: 10px;
+    unity-text-align: middle-center;
+    margin-right: 8px;
+}
+
+.xrai-brand-title {
+    font-size: 15px;
+    unity-font-style: bold;
+    color: var(--xrai-text);
+    margin-right: 10px;
+}
+
+.xrai-workflow-name {
+    width: 170px;
+    height: 26px;
+    background-color: var(--xrai-input);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+    color: var(--xrai-text);
+    font-size: 12px;
+}
+
+.xrai-toolbar-sep {
+    width: 1px;
+    height: 20px;
+    background-color: var(--xrai-divider);
+    margin-left: 6px;
+    margin-right: 2px;
+}
+
+.xrai-toolbar-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.xrai-tb-btn {
+    height: 26px;
+    padding-left: 9px;
+    padding-right: 9px;
+    margin-left: 4px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    background-color: var(--xrai-node);
+    color: var(--xrai-text);
+    font-size: 12px;
+}
+
+.xrai-tb-btn:hover {
+    border-color: var(--xrai-select);
+    background-color: var(--xrai-hover);
+}
+
+.xrai-tb-btn-primary {
+    height: 26px;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-left: 4px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: var(--xrai-select);
+    background-color: var(--xrai-active);
+    color: var(--xrai-text);
+    unity-font-style: bold;
+    font-size: 12px;
+}
+
+.xrai-tb-btn-primary:hover {
+    background-color: var(--xrai-hover);
+}
+
+.xrai-tb-btn-stop {
+    height: 26px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: 4px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: var(--xrai-error);
+    background-color: var(--xrai-node);
+    color: var(--xrai-error);
+    unity-font-style: bold;
+    font-size: 12px;
+}
+
+/* Middle 3-panel body */
+.xrai-middle-row {
+    flex-grow: 1;
+    flex-direction: row;
+    min-height: 220px;
+}
+
+/* Left Panel: 240 px default */
+.xrai-left-panel {
+    width: 240px;
+    min-width: 190px;
+    background-color: var(--xrai-panel);
+    border-right-width: 1px;
+    border-right-color: var(--xrai-border);
+    flex-direction: column;
+}
+
+.xrai-panel-header {
+    padding: 8px 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--xrai-divider);
+    font-size: 12px;
+    unity-font-style: bold;
+    color: var(--xrai-text-sec);
+    letter-spacing: 0.4px;
+}
+
+.xrai-search-box {
+    margin: 8px;
+    height: 26px;
+    background-color: var(--xrai-input);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+    color: var(--xrai-text);
+    font-size: 12px;
+}
+
+.xrai-lib-scroll {
+    flex-grow: 1;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+}
+
+.xrai-cat-header {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    unity-font-style: bold;
+    color: var(--xrai-text-sec);
+}
+
+.xrai-lib-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    margin-bottom: 4px;
+    background-color: var(--xrai-node);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+}
+
+.xrai-lib-item:hover {
+    border-color: var(--xrai-select);
+    background-color: var(--xrai-hover);
+}
+
+.xrai-lib-item-unavailable {
+    opacity: 0.55;
+}
+
+.xrai-lib-item-left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.xrai-lib-icon-wrap {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background-color: var(--xrai-input);
+    border-width: 1px;
+    border-color: var(--xrai-divider);
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.xrai-lib-name {
+    font-size: 12px;
+    color: var(--xrai-text);
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.xrai-lib-tag {
+    font-size: 10px;
+    color: var(--xrai-warning);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.xrai-drag-grip {
+    font-size: 10px;
+    color: var(--xrai-text-sec);
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+/* Splitters */
+.xrai-v-splitter {
+    width: 4px;
+    background-color: var(--xrai-canvas);
+    cursor: resize-horizontal;
+}
+
+.xrai-v-splitter:hover {
+    background-color: var(--xrai-select);
+}
+
+.xrai-h-splitter {
+    height: 4px;
+    background-color: var(--xrai-canvas);
+    cursor: resize-vertical;
+}
+
+.xrai-h-splitter:hover {
+    background-color: var(--xrai-select);
+}
+
+/* Center Canvas */
+.xrai-center-canvas-wrap {
+    flex-grow: 1;
+    background-color: var(--xrai-canvas);
+    position: relative;
+}
+
+.xrai-canvas-overlay-top {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    flex-direction: row;
+}
+
+.xrai-canvas-empty-hint {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    background-color: var(--xrai-panel);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    color: var(--xrai-text-sec);
+    font-size: 12px;
+}
+
+/* GraphView Node styling */
+.xrai-graph-node {
+    width: 256px;
+    min-width: 256px;
+    background-color: var(--xrai-node);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 6px;
+}
+
+.xrai-node-summary {
+    font-size: 11px;
+    color: var(--xrai-text-sec);
+    padding: 4px 8px;
+    white-space: normal;
+}
+
+.xrai-node-status {
+    font-size: 10px;
+    padding: 2px 8px 6px 8px;
+}
+
+.xrai-minimap {
+    background-color: var(--xrai-panel);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+}
+
+/* Right Inspector: 320 px default */
+.xrai-right-panel {
+    width: 320px;
+    min-width: 260px;
+    background-color: var(--xrai-panel);
+    border-left-width: 1px;
+    border-left-color: var(--xrai-border);
+    flex-direction: column;
+}
+
+.xrai-inspector-scroll {
+    flex-grow: 1;
+    padding: 12px;
+}
+
+.xrai-field-label {
+    font-size: 11px;
+    color: var(--xrai-text-sec);
+    margin-top: 8px;
+    margin-bottom: 3px;
+}
+
+.xrai-input {
+    background-color: var(--xrai-input);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+    color: var(--xrai-text);
+    font-size: 12px;
+}
+
+.xrai-section-box {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: var(--xrai-elevated);
+    border-width: 1px;
+    border-color: var(--xrai-border);
+    border-radius: 4px;
+}
+
+/* Bottom Diagnostic Panel: 240 px default */
+.xrai-bottom-panel {
+    height: 240px;
+    min-height: 34px;
+    background-color: var(--xrai-panel);
+    border-top-width: 1px;
+    border-top-color: var(--xrai-border);
+    flex-direction: column;
+}
+
+.xrai-bottom-header {
+    height: 32px;
+    min-height: 32px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--xrai-divider);
+}
+
+.xrai-bottom-tabs {
+    flex-direction: row;
+    align-items: center;
+}
+
+.xrai-tab-btn {
+    height: 26px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 4px;
+    border-radius: 4px 4px 0 0;
+    border-width: 0;
+    border-bottom-width: 2px;
+    border-bottom-color: transparent;
+    background-color: transparent;
+    color: var(--xrai-text-sec);
+    font-size: 11px;
+}
+
+.xrai-tab-btn:hover {
+    color: var(--xrai-text);
+    background-color: var(--xrai-hover);
+}
+
+.xrai-tab-btn-active {
+    background-color: var(--xrai-node);
+    border-bottom-color: var(--xrai-accent);
+    color: var(--xrai-text);
+    unity-font-style: bold;
+}
+
+.xrai-bottom-body {
+    flex-grow: 1;
+    padding: 8px;
+    background-color: var(--xrai-canvas);
+}
+
+.xrai-chat-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--xrai-divider);
+}
+
+.xrai-chat-msg {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: var(--xrai-border);
+}
+
+.xrai-chat-user {
+    background-color: var(--xrai-elevated);
+    border-left-width: 3px;
+    border-left-color: var(--xrai-select);
+}
+
+.xrai-chat-assistant {
+    background-color: var(--xrai-panel);
+    border-color: var(--xrai-border);
+}
+
+.xrai-chat-error {
+    background-color: var(--xrai-panel);
+    border-color: var(--xrai-error);
+    border-left-width: 3px;
+    border-left-color: var(--xrai-error);
+}
+
+.xrai-chat-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.xrai-status-ok { color: var(--xrai-success); }
+.xrai-status-warn { color: var(--xrai-warning); }
+.xrai-status-err { color: var(--xrai-error); }

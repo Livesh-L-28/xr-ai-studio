@@ -1,0 +1,39 @@
+{
+  "name": "XRAI.Toolkit.Tests.EditMode",
+  "rootNamespace": "XRAI.Toolkit.Tests.EditMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "XRAI.Toolkit.Runtime",
+    "XRAI.Toolkit.Components",
+    "XRAI.Toolkit.Standalone.Editor",
+    "XRAI.Toolkit.Studio.Editor",
+    "XRAI.Toolkit.VRBuilder.Runtime",
+    "XRAI.Toolkit.VRBuilder.Editor",
+    "VRBuilder.Core",
+    "VRBuilder.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "VR_BUILDER_PRESENT"
+  ],
+  "versionDefines": [
+    {
+      "name": "co.mindport.vrbuilder.core",
+      "expression": "5.9.0",
+      "define": "VR_BUILDER_PRESENT"
+    }
+  ],
+  "noEngineReferences": false
+}

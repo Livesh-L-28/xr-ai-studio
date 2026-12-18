@@ -1,0 +1,19 @@
+{
+  "name": "XRAI.Toolkit.Samples",
+  "rootNamespace": "XRAI.Toolkit.Samples",
+  "references": [
+    "XRAI.Toolkit.Runtime",
+    "XRAI.Toolkit.VRBuilder.Runtime",
+    "VRBuilder.Core",
+    "VRBuilder.Unity"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

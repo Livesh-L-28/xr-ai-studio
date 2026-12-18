@@ -1,0 +1,29 @@
+{
+  "name": "com.xrai.vrbuilder.toolkit",
+  "version": "0.1.0",
+  "displayName": "XR AI Toolkit for VR Builder",
+  "description": "VR Builder 5.9.0 adapter, custom behaviors/conditions, Visual Workflow Studio, and cross-domain samples built on com.xrai.toolkit.core.",
+  "unity": "6000.0",
+  "keywords": [
+    "xr",
+    "ai",
+    "vrbuilder",
+    "rag",
+    "validation"
+  ],
+  "category": "XR",
+  "license": "Apache-2.0",
+  "samples": [
+    {
+      "displayName": "Cross-Domain Public Samples",
+      "description": "Original public sample setups for Generic Equipment and Generic Printer domains using MockAiAssistantProvider.",
+      "path": "Samples~/CrossDomainSamples"
+    }
+  ],
+  "dependencies": {
+    "com.xrai.toolkit.core": "0.1.0",
+    "co.mindport.processengine": "1.0.0",
+    "co.mindport.vrbuilder.core": "5.9.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

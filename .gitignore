@@ -1,0 +1,48 @@
+# Unity generated directories
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Binaries & packages
+*.apk
+*.aab
+*.exe
+*.app
+*.tgz
+*.zip
+
+# Python & Voice models
+.venv/
+venv/
+__pycache__/
+*.pyc
+Services/VoiceServices/models/
+*.onnx
+*.bin
+*.wav
+
+# Secrets & environment
+.env
+.env.*
+*.key
+*.pem
