@@ -45,6 +45,15 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
 
             string clean = d.SanitizeTrace("email=user@example.com");
             Assert.IsFalse(clean.Contains("user@example.com"));
+
+            d.UserProfiles.Upsert(new XRAI.Toolkit.Runtime.Memory.UserProfileRecord { UserId = "u1", DisplayName = "Alex" });
+            Assert.IsTrue(d.UserProfiles.TryGet("u1", out _));
+
+            d.SpeechInterruption.NotifyPlaybackStarted();
+            Assert.IsTrue(d.SpeechInterruption.NotifyUserSpeechDetected());
+
+            d.DeploymentPolicy = XRAI.Toolkit.Runtime.Configuration.DeploymentPolicyConfig.CreateDefault(XRAI.Toolkit.Runtime.Configuration.ReleaseStageKind.Production);
+            Assert.IsFalse(d.DeploymentPolicy.AllowMockProvider);
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using XRAI.Toolkit.Runtime.Actions;
 using XRAI.Toolkit.Runtime.Agents;
+using XRAI.Toolkit.Runtime.Configuration;
 using XRAI.Toolkit.Runtime.Contracts;
 using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Memory;
@@ -12,6 +13,7 @@ using XRAI.Toolkit.Runtime.Providers;
 using XRAI.Toolkit.Runtime.Safety;
 using XRAI.Toolkit.Runtime.Tools;
 using XRAI.Toolkit.Runtime.Vision;
+using XRAI.Toolkit.Runtime.Voice;
 
 namespace XRAI.Toolkit.Runtime.Workflow
 {
@@ -29,6 +31,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public MultiAgentOrchestrator MultiAgent { get; } = new MultiAgentOrchestrator();
         public SupervisorAgentService Supervisor { get; } = new SupervisorAgentService();
         public SemanticEpisodicMemoryStore Memory { get; } = new SemanticEpisodicMemoryStore();
+        public UserProfileStore UserProfiles { get; } = new UserProfileStore();
+        public SpeechInterruptionController SpeechInterruption { get; } = new SpeechInterruptionController();
+        public DeploymentPolicyConfig DeploymentPolicy { get; set; } = DeploymentPolicyConfig.CreateDefault(ReleaseStageKind.Development);
         public SpatialGroundingLabelMap GroundingMap { get; } = new SpatialGroundingLabelMap();
         public bool EnablePiiRedaction { get; set; } = true;
 
