@@ -187,8 +187,9 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             WorkflowExecutionResult r3 = Task.Run(() => WorkflowRunner.ExecuteAsync(graph, "Return the status JSON.")).GetAwaiter().GetResult();
             Assert.IsTrue(r3.Succeeded, r3.ErrorMessage);
             Assert.IsFalse(r3.Answer.Contains("<think>", StringComparison.OrdinalIgnoreCase));
-            JObject parsed = JObject.Parse(r3.Answer.Trim());
-            Assert.AreEqual("ok", parsed["status"]?.ToString());
+            var extracted = XRAI.Toolkit.Runtime.Validation.StructuredJsonExtractor.ExtractSingleObject(r3.Answer);
+            Assert.IsTrue(extracted.Succeeded, $"[{extracted.ErrorCode}] {extracted.ErrorMessage} | Raw: {r3.Answer}");
+            Assert.AreEqual("ok", extracted.ParsedObject["status"]?.ToString());
         }
 
         private static bool IsOllamaModelAvailable(string modelName)
