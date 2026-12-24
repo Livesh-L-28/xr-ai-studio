@@ -181,6 +181,12 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string ApprovedActionId = string.Empty;
         public string VrProcedureName = string.Empty;
 
+        // Per-node Vision, Multi-Agent & API/MCP Tool Configuration
+        public string ApiToolId = string.Empty;
+        public string VisionEndpointUrl = string.Empty;
+        public string VisionTask = "ObjectDetection";
+        public int MultiAgentMaxSteps = 6;
+
         // Control Flow & Data Processing
         public string ConditionOperator = "contains"; // contains | not_empty | equals
         public string ConditionOperand = string.Empty;

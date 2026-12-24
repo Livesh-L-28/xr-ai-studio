@@ -14,6 +14,8 @@ using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Memory;
 using XRAI.Toolkit.Runtime.Prompts;
 using XRAI.Toolkit.Runtime.Providers;
+using XRAI.Toolkit.Runtime.Safety;
+using XRAI.Toolkit.Runtime.Tools;
 using XRAI.Toolkit.Runtime.Validation;
 using XRAI.Toolkit.Runtime.Voice;
 
@@ -119,9 +121,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 }
             }
 
-            if (!graph.Nodes.Any(n => n != null && n.NodeType == "llm"))
+            if (!graph.Nodes.Any(n => n != null && (n.NodeType == "llm" || n.NodeType == "multi_agent")))
             {
-                report.Errors.Add("Workflow must include at least one LLM component to execute.");
+                report.Errors.Add("Workflow must include at least one LLM or Multi-Agent component to execute.");
             }
 
             foreach (WorkflowEdge e in graph.Edges ?? Enumerable.Empty<WorkflowEdge>())
@@ -207,6 +209,33 @@ namespace XRAI.Toolkit.Runtime.Workflow
         /// </summary>
         public static Func<WorkflowNode, WorkflowExecutionResult, CancellationToken, Task<bool>> VrProcedureHook { get; set; }
 
+        /// <summary>Single unified runtime service dispatcher shared by WorkflowRunner and RuntimeWorkflowRunner.</summary>
+        public static WorkflowRuntimeServiceDispatcher Dispatcher { get; set; } = new WorkflowRuntimeServiceDispatcher();
+
+        /// <summary>Shared runtime token usage and cost tracker updated on every LLM workflow execution.</summary>
+        public static TokenUsageAndCostTracker GlobalCostTracker { get; set; } = Dispatcher.CostTracker;
+
+        /// <summary>Shared runtime action authorization service for single-use expiring approval tokens.</summary>
+        public static ActionAuthorizationService GlobalAuthorizationService { get; set; } = Dispatcher.AuthorizationService;
+
+        /// <summary>Shared runtime tool & MCP registry for authorized tool execution.</summary>
+        public static XraiToolRegistry GlobalToolRegistry { get; set; } = Dispatcher.ToolRegistry;
+
+        /// <summary>Optional global LLM router/fallback service.</summary>
+        public static LlmRouterAndFallbackService GlobalLlmRouter { get; set; } = Dispatcher.LlmRouter;
+
+        /// <summary>Shared semantic and episodic memory store for workflow sessions.</summary>
+        public static SemanticEpisodicMemoryStore GlobalSemanticMemory { get; set; } = Dispatcher.Memory;
+
+        /// <summary>When true, trace details recorded by WorkflowRunner are redacted via PiiRedactionService.</summary>
+        public static bool EnablePiiRedaction { get; set; } = Dispatcher.EnablePiiRedaction;
+
+        /// <summary>Optional handler for vision_input nodes invoking HttpVisionProviderClient or another IVisionProvider.</summary>
+        public static Func<WorkflowNode, string, CancellationToken, Task<string>> VisionHandler { get; set; }
+
+        /// <summary>Optional tool ID override executed by api_connected nodes via Dispatcher.ToolRegistry.</summary>
+        public static string DefaultApiToolId { get; set; } = string.Empty;
+
         public static async Task<WorkflowExecutionResult> ExecuteAsync(
             WorkflowGraph graph,
             string promptOverride = null,
@@ -235,6 +264,45 @@ namespace XRAI.Toolkit.Runtime.Workflow
             }
 
             // Immutable configuration snapshot for the active request
+            WorkflowNode multiAgentNode = graph.Nodes.FirstOrDefault(n => n.NodeType == "multi_agent");
+            WorkflowNode visionNode = graph.Nodes.FirstOrDefault(n => n.NodeType == "vision_input");
+            WorkflowNode apiNode = graph.Nodes.FirstOrDefault(n => n.NodeType == "api_connected");
+            WorkflowNode anyLlmNode = graph.Nodes.FirstOrDefault(n => n.NodeType == "llm");
+
+            if (multiAgentNode != null && anyLlmNode == null)
+            {
+                var maSw = Stopwatch.StartNew();
+                string maQuery = !string.IsNullOrWhiteSpace(promptOverride)
+                    ? promptOverride
+                    : (graph.Nodes.FirstOrDefault(n => n.NodeType == "text_input")?.SampleInputText ?? string.Empty);
+                result.SubmittedQuestion = maQuery;
+                result.ProviderMode = "multi_agent";
+                result.Model = "orchestrator";
+                var maRes = await Dispatcher.ExecuteMultiAgentAsync(maQuery, $"ma-{requestId}", cancellationToken).ConfigureAwait(false);
+                maSw.Stop();
+                result.Succeeded = maRes.Succeeded;
+                result.Answer = maRes.FinalOutput;
+                result.ErrorMessage = maRes.FailureReason;
+                result.LifecycleState = maRes.Succeeded ? WorkflowLifecycleState.Completed : WorkflowLifecycleState.Failed;
+                RecordTrace(result, onTrace, multiAgentNode, maRes.Succeeded ? "Succeeded" : "Failed", maSw.Elapsed.TotalMilliseconds,
+                    SanitizeTraceMessage($"Steps={maRes.Trace.Count}, Succeeded={maRes.Succeeded}"));
+                totalSw.Stop();
+                result.TotalDurationMs = totalSw.Elapsed.TotalMilliseconds;
+                return result;
+            }
+
+            if (visionNode != null && VisionHandler != null)
+            {
+                var visSw = Stopwatch.StartNew();
+                string obs = await VisionHandler(visionNode, promptOverride ?? string.Empty, cancellationToken).ConfigureAwait(false);
+                visSw.Stop();
+                RecordTrace(result, onTrace, visionNode, "Succeeded", visSw.Elapsed.TotalMilliseconds,
+                    SanitizeTraceMessage($"ObservationChars={obs?.Length ?? 0}"));
+                if (!string.IsNullOrWhiteSpace(obs))
+                    result.CapturedContextSummary = string.IsNullOrWhiteSpace(result.CapturedContextSummary)
+                        ? obs
+                        : (result.CapturedContextSummary + "\n" + obs);
+            }
             graph = WorkflowGraph.FromJson(graph.ToJson());
             result.LifecycleState = WorkflowLifecycleState.Running;
 
@@ -493,6 +561,14 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 result.CompletionTokens = oa.LastTotalTokens;
             }
 
+            GlobalCostTracker?.Record(
+                requestId,
+                llmNode.ProviderMode ?? "unknown",
+                llmNode.Model ?? "unknown",
+                result.PromptTokens,
+                result.CompletionTokens,
+                llmSw.Elapsed.TotalMilliseconds);
+
             if (resp != null && !string.IsNullOrEmpty(resp.RequestId) && !string.Equals(resp.RequestId, requestId, StringComparison.Ordinal))
             {
                 result.Succeeded = false;
@@ -533,8 +609,29 @@ namespace XRAI.Toolkit.Runtime.Workflow
             result.Succeeded = true;
             result.LifecycleState = WorkflowLifecycleState.Completed;
             result.Answer = ThinkingTagStreamFilter.Strip(resp.Answer ?? string.Empty);
-            RecordTrace(result, onTrace, llmNode, "Succeeded", llmSw.Elapsed.TotalMilliseconds,
-                $"Provider={llmNode.ProviderMode}, Model={llmNode.Model}, Chars={result.Answer.Length}");
+            string details = $"Provider={llmNode.ProviderMode}, Model={llmNode.Model}, Chars={result.Answer.Length}";
+            string safeDetails = SanitizeTraceMessage(details);
+            RecordTrace(result, onTrace, llmNode, "Succeeded", llmSw.Elapsed.TotalMilliseconds, safeDetails);
+
+            string resolvedToolId = apiNode != null
+                ? (!string.IsNullOrWhiteSpace(apiNode.ApiToolId) ? apiNode.ApiToolId : DefaultApiToolId)
+                : string.Empty;
+            if (apiNode != null && !string.IsNullOrWhiteSpace(resolvedToolId))
+            {
+                var apiSw = Stopwatch.StartNew();
+                var toolRes = await Dispatcher.ExecuteToolAsync(
+                    resolvedToolId,
+                    requestId,
+                    new Dictionary<string, string> { { "query", result.Answer ?? string.Empty } },
+                    humanConfirmed: true,
+                    dryRun: false,
+                    cancellationToken: cancellationToken).ConfigureAwait(false);
+                apiSw.Stop();
+                RecordTrace(result, onTrace, apiNode, toolRes.Succeeded ? "Succeeded" : "Failed", apiSw.Elapsed.TotalMilliseconds,
+                    SanitizeTraceMessage($"Tool={resolvedToolId}, Succeeded={toolRes.Succeeded}"));
+                if (toolRes.Succeeded && !string.IsNullOrWhiteSpace(toolRes.Output))
+                    result.Answer = toolRes.Output;
+            }
 
             // Commit memory only on success
             if (memoryNode != null && memoryNode.MemoryEnabled)
@@ -874,6 +971,11 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 if (match != null) return match;
             }
             return null;
+        }
+
+        private static string SanitizeTraceMessage(string raw)
+        {
+            return EnablePiiRedaction ? PiiRedactionService.Redact(raw ?? string.Empty) : (raw ?? string.Empty);
         }
 
         private static void RecordTrace(WorkflowExecutionResult result, Action<WorkflowTraceEntry> onTrace, WorkflowNode node, string status, double ms, string details)

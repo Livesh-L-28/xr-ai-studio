@@ -149,5 +149,53 @@ namespace XRAI.Toolkit.Runtime.Actions
             def.Handler?.Invoke(proposed.Parameters ?? new Dictionary<string, string>());
             return new AiActionExecutionResult { Executed = true, Reason = "Executed approved action." };
         }
+
+        /// <summary>
+        /// Executes an action with strict single-use, expiring, request-bound, and parameter-bound
+        /// approval token verification via ActionAuthorizationService.
+        /// Prevents replay, expiry, parameter tampering, and confirmation bypass.
+        /// </summary>
+        public AiActionExecutionResult ExecuteAuthorized(
+            string requestId,
+            ProposedAction proposed,
+            EvaluationProfile profile,
+            ActionAuthorizationService authorizationService,
+            string approvalTokenId,
+            IReadOnlyDictionary<string, string> observedState = null)
+        {
+            if (proposed == null || string.IsNullOrWhiteSpace(proposed.ActionId))
+                return new AiActionExecutionResult { Rejected = true, Reason = "ProposedAction is null or missing ActionId." };
+
+            lock (_execLock)
+            {
+                if (!_actions.TryGetValue(proposed.ActionId, out AiActionDefinition def))
+                    return new AiActionExecutionResult { Rejected = true, Reason = $"Action '{proposed.ActionId}' is not registered." };
+
+                string key = string.IsNullOrWhiteSpace(requestId) ? null : $"{requestId}::{proposed.ActionId}";
+                if (key != null && _executedRequestActions.Contains(key))
+                    return new AiActionExecutionResult { Rejected = true, Reason = $"Duplicate action '{proposed.ActionId}' rejected for request '{requestId}'." };
+
+                if (def.RequiresConfirmation)
+                {
+                    if (authorizationService == null)
+                        return new AiActionExecutionResult { Rejected = true, Reason = "ActionAuthorizationService is required for confirmation-gated actions." };
+
+                    ActionAuthorizationResult auth = authorizationService.ConsumeAndValidate(
+                        approvalTokenId,
+                        requestId,
+                        proposed.ActionId,
+                        proposed.TargetObjectId,
+                        proposed.Parameters);
+
+                    if (!auth.Authorized)
+                        return new AiActionExecutionResult { Rejected = true, Reason = $"[{auth.Code}] {auth.Reason}" };
+                }
+
+                AiActionExecutionResult result = Execute(proposed, profile, observedState, userConfirmed: true);
+                if (result.Executed && key != null)
+                    _executedRequestActions.Add(key);
+                return result;
+            }
+        }
     }
 }

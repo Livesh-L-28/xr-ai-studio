@@ -218,6 +218,34 @@ namespace XRAI.Toolkit.Runtime.Workflow
                     new PortDefinition("text_out", "Text", PortDirection.Output, PortDataType.Text)
                 }),
 
+            new ComponentNodeDefinition(
+                "vision_input", "Vision Input", ComponentCategory.Input, "VIS",
+                "Analyzes image/camera frames via HttpVisionProviderClient and SpatialGroundingLabelMap.",
+                new[]
+                {
+                    new PortDefinition("query_in", "Query", PortDirection.Input, PortDataType.Text, allowMultiple: false),
+                    new PortDefinition("context_out", "Observation", PortDirection.Output, PortDataType.Context)
+                }),
+
+            new ComponentNodeDefinition(
+                "multi_agent", "Multi-Agent", ComponentCategory.Intelligence, "MA",
+                "Executes bounded sequential or supervisor multi-agent workflows via WorkflowRuntimeServiceDispatcher.",
+                new[]
+                {
+                    new PortDefinition("query_in", "Task", PortDirection.Input, PortDataType.Text, allowMultiple: false),
+                    new PortDefinition("evidence_in", "Evidence", PortDirection.Input, PortDataType.Evidence, allowMultiple: false),
+                    new PortDefinition("text_out", "Result", PortDirection.Output, PortDataType.Text)
+                }),
+
+            new ComponentNodeDefinition(
+                "api_connected", "API / MCP Tool", ComponentCategory.Output, "API",
+                "Invokes an allowlisted REST API, Webhook, or MCP tool via XraiToolRegistry.",
+                new[]
+                {
+                    new PortDefinition("query_in", "Input", PortDirection.Input, PortDataType.Text, allowMultiple: false),
+                    new PortDefinition("text_out", "Output", PortDirection.Output, PortDataType.Text)
+                }),
+
             // UI PREFABS (Library items)
             new ComponentNodeDefinition("ui_voice_orb", "Voice Orb", ComponentCategory.UiPrefabs, "UI", "Animated runtime Voice Orb prefab.", null, isUiPrefab: true),
             new ComponentNodeDefinition("ui_chat_panel", "Chat Panel", ComponentCategory.UiPrefabs, "UI", "Ready-to-use scrollable Chat Panel prefab.", null, isUiPrefab: true),
