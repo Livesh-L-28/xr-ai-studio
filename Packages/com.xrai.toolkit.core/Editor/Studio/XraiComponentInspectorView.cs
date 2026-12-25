@@ -633,9 +633,23 @@ namespace XRAI.Toolkit.Studio.Editor
             browseBtn.style.marginTop = 6;
             _scroll.Add(browseBtn);
 
-            if (node.RetrievalMode == "semantic" || node.RetrievalMode == "hybrid")
+            if (node.RetrievalMode == "semantic" || node.RetrievalMode == "hybrid" || node.RetrievalMode == "external_rag")
             {
+                AddTextField("Embedding Endpoint", node.EmbeddingEndpointUrl, v => { node.EmbeddingEndpointUrl = v; _onNodeChanged?.Invoke(node); });
                 AddTextField("Ollama Embedding Model", node.EmbeddingModel, v => { node.EmbeddingModel = v; _onNodeChanged?.Invoke(node); });
+            }
+
+            if (node.RetrievalMode == "external_rag")
+            {
+                var backends = new List<string> { "faiss", "chroma", "qdrant", "pgvector" };
+                _scroll.Add(new Label("External Vector Backend"));
+                var backend = new PopupField<string>(backends, Mathf.Max(0, backends.IndexOf(node.VectorBackend)));
+                backend.RegisterValueChangedCallback(e => { node.VectorBackend = e.newValue; _onNodeChanged?.Invoke(node); });
+                _scroll.Add(backend);
+                AddTextField("Vector Service URL", node.VectorServiceUrl, v => { node.VectorServiceUrl = v; _onNodeChanged?.Invoke(node); });
+                AddTextField("Token Environment Variable (optional)", node.VectorTokenEnvVarName, v => { node.VectorTokenEnvVarName = v; _onNodeChanged?.Invoke(node); });
+                _scroll.Add(new Button(() => IndexExternalRagAsync(node)) { text = "Index Document into Collection" });
+                _scroll.Add(new Label("Index once, then retrieve from the existing collection. Use a new collection when replacing or deleting document chunks."));
             }
 
             AddIntField("Top K Passages", node.TopK, v => { node.TopK = Mathf.Clamp(v, 1, 20); _onNodeChanged?.Invoke(node); });
@@ -655,24 +669,34 @@ namespace XRAI.Toolkit.Studio.Editor
             _scroll.Add(testBox);
         }
 
+        private async void IndexExternalRagAsync(WorkflowNode node)
+        {
+            try
+            {
+                int count = await WorkflowRunner.IndexExternalRagDocumentAsync(node, CancellationToken.None);
+                SetNodeTestResult(node.NodeId, $"Indexed {count} chunk(s) to {node.VectorBackend}.", false);
+            }
+            catch (Exception ex)
+            {
+                SetNodeTestResult(node.NodeId, $"Indexing failed ({ex.GetType().Name}). Check service, file, model and token configuration.", true);
+            }
+            Render(node);
+        }
+
         private async void TestRagAsync(WorkflowNode node)
         {
-            if (string.IsNullOrWhiteSpace(node.DocumentPath) || !File.Exists(node.DocumentPath))
+            try
             {
-                SetNodeTestResult(node.NodeId, "Select an existing .txt/.md/.csv/.json/.pdf document first.", true);
-                Render(node);
-                return;
+                var ret = await WorkflowRunner.ExecuteRagNodeAsync(node, "safety power operation", CancellationToken.None);
+                if (ret == null || !ret.Supported || ret.Status != KnowledgeRetrievalStatus.Succeeded)
+                    SetNodeTestResult(node.NodeId, $"Retrieval did not return evidence ({ret?.Status.ToString() ?? "unavailable"}).", true);
+                else
+                    SetNodeTestResult(node.NodeId, $"Retrieved {ret.Evidence.Count} chunk(s) using {node.RetrievalMode}.", false);
             }
-            DocumentIngestionResult ing = DocumentIngestionService.IngestFile(node.DocumentPath, node.KnowledgeBaseId, node.ChunkSize, node.ChunkOverlap);
-            if (!ing.Success)
+            catch (Exception ex)
             {
-                SetNodeTestResult(node.NodeId, ing.ErrorMessage, true);
-                Render(node);
-                return;
+                SetNodeTestResult(node.NodeId, $"Retrieval failed ({ex.GetType().Name}). Check service settings.", true);
             }
-            var kp = new InMemoryKnowledgeProvider(ing.Chunks);
-            KnowledgeRetrievalResult ret = await kp.RetrieveAsync(new KnowledgeQuery { KnowledgeBaseId = node.KnowledgeBaseId, QueryText = "safety power operation", TopK = node.TopK }, CancellationToken.None);
-            SetNodeTestResult(node.NodeId, $"Ingested {ing.Chunks.Count} chunk(s). Sample hits: {ret.Evidence.Count}", false);
             Render(node);
         }
 

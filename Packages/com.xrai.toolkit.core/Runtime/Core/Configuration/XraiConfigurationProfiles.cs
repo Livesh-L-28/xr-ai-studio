@@ -79,6 +79,9 @@ namespace XRAI.Toolkit.Runtime.Configuration
         public float minScoreThreshold = 0.0f;
         public int maxEvidenceTokens = 1000;
         public EmbeddingProviderProfileAsset embeddingProfile;
+        public string vectorBackend = "faiss";
+        public string vectorServiceUrl = string.Empty;
+        public string vectorTokenEnvVarName = string.Empty;
     }
 
     [CreateAssetMenu(fileName = "SceneContextProfile", menuName = "XR AI Toolkit/Profiles/Scene Context Profile")]

@@ -139,7 +139,10 @@ namespace XRAI.Toolkit.Studio.Editor
                 case "speech_to_text": return !string.IsNullOrWhiteSpace(Model.SttEndpointUrl);
                 case "text_to_speech": return !string.IsNullOrWhiteSpace(Model.TtsEndpointUrl);
                 case "audio_output": return !string.IsNullOrWhiteSpace(Model.AudioSourceObjectName);
-                case "rag": return !string.IsNullOrWhiteSpace(Model.DocumentPath) || XRAI.Toolkit.Runtime.XraiToolkitServices.KnowledgeProvider != null;
+                case "rag":
+                    if (Model.RetrievalMode == "external_rag")
+                        return !string.IsNullOrWhiteSpace(Model.VectorServiceUrl) || XRAI.Toolkit.Runtime.XraiToolkitServices.KnowledgeProvider != null;
+                    return !string.IsNullOrWhiteSpace(Model.DocumentPath) || XRAI.Toolkit.Runtime.XraiToolkitServices.KnowledgeProvider != null;
                 case "approved_action": return !string.IsNullOrWhiteSpace(Model.ApprovedActionId);
                 default: return true;
             }

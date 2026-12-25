@@ -97,9 +97,18 @@ namespace XRAI.Toolkit.Runtime.Workflow
                     if (!string.Equals(n.ProviderMode, "mock", StringComparison.OrdinalIgnoreCase) && string.IsNullOrWhiteSpace(n.EndpointUrl))
                         report.Errors.Add("LLM node requires an Endpoint URL.");
                 }
-                if (n.NodeType == "rag" && !string.IsNullOrWhiteSpace(n.DocumentPath) && !File.Exists(n.DocumentPath))
+                if (n.NodeType == "rag" && n.RetrievalMode != "external_rag" && !string.IsNullOrWhiteSpace(n.DocumentPath) && !File.Exists(n.DocumentPath))
                 {
                     report.Errors.Add($"RAG document not found: '{n.DocumentPath}'.");
+                }
+                if (n.NodeType == "rag" && n.RetrievalMode == "external_rag" && !string.IsNullOrWhiteSpace(n.VectorServiceUrl))
+                {
+                    if (!Uri.TryCreate(n.VectorServiceUrl, UriKind.Absolute, out var vectorUri) ||
+                        (vectorUri.Scheme != Uri.UriSchemeHttp && vectorUri.Scheme != Uri.UriSchemeHttps))
+                        report.Errors.Add("External RAG needs an HTTP(S) vector service URL.");
+                    if (string.IsNullOrWhiteSpace(n.KnowledgeBaseId) || string.IsNullOrWhiteSpace(n.EmbeddingModel) ||
+                        string.IsNullOrWhiteSpace(n.EmbeddingEndpointUrl))
+                        report.Errors.Add("External RAG needs a collection, embedding endpoint and model.");
                 }
                 if (n.NodeType == "input_router")
                 {
@@ -491,9 +500,27 @@ namespace XRAI.Toolkit.Runtime.Workflow
             if (ragNode != null)
             {
                 var sw = Stopwatch.StartNew();
-                KnowledgeRetrievalResult ret = await ExecuteRagNodeAsync(ragNode, queryText, cancellationToken).ConfigureAwait(false);
+                KnowledgeRetrievalResult ret;
+                try
+                {
+                    ret = await ExecuteRagNodeAsync(ragNode, queryText, cancellationToken).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    result.LifecycleState = WorkflowLifecycleState.Cancelled;
+                    result.ErrorMessage = "RAG retrieval cancelled or timed out.";
+                    return result;
+                }
+                catch (Exception)
+                {
+                    RecordTrace(result, onTrace, ragNode, "Failed", sw.Elapsed.TotalMilliseconds, "RAG backend failed; verify endpoint, credentials, and embedding configuration.");
+                    result.LifecycleState = WorkflowLifecycleState.Failed;
+                    result.ErrorMessage = "RAG backend failed. Check the vector and embedding service settings.";
+                    return result;
+                }
                 sw.Stop();
-                if (ret == null || !ret.Supported)
+                if (ret == null || !ret.Supported ||
+                    (ret.Status != KnowledgeRetrievalStatus.Succeeded && ret.Status != KnowledgeRetrievalStatus.Empty))
                 {
                     RecordTrace(result, onTrace, ragNode, "Failed", sw.Elapsed.TotalMilliseconds, "RAG provider unavailable or document missing.");
                     result.ErrorMessage = "RAG retrieval failed: configure a valid DocumentPath or IKnowledgeProvider.";
@@ -503,6 +530,13 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 {
                     result.Citations.AddRange(ret.Evidence);
                     contextSnapshot.Properties["retrieved_evidence"] = SystemPromptAssembler.FormatUntrustedEvidenceBlock(ret.Evidence);
+                }
+                if (ragNode.RetrievalMode == "external_rag" && (ret.Evidence == null || ret.Evidence.Count == 0))
+                {
+                    RecordTrace(result, onTrace, ragNode, "Failed", sw.Elapsed.TotalMilliseconds, "No grounded evidence available.");
+                    result.LifecycleState = WorkflowLifecycleState.Failed;
+                    result.ErrorMessage = "No relevant evidence was retrieved from the configured knowledge base.";
+                    return result;
                 }
                 RecordTrace(result, onTrace, ragNode, "Succeeded", sw.Elapsed.TotalMilliseconds,
                     $"Mode={ragNode.RetrievalMode}, Chunks={ret.Evidence?.Count ?? 0}");
@@ -816,28 +850,59 @@ namespace XRAI.Toolkit.Runtime.Workflow
             return WorkflowErrorCategory.ProviderUnavailable;
         }
 
-        private static async Task<KnowledgeRetrievalResult> ExecuteRagNodeAsync(WorkflowNode ragNode, string queryText, CancellationToken ct)
+        public static async Task<int> IndexExternalRagDocumentAsync(WorkflowNode ragNode, CancellationToken ct = default)
+        {
+            var ingested = IngestRagDocument(ragNode);
+            if (!ingested.Success) throw new InvalidOperationException(ingested.ErrorMessage);
+            using (var adapter = CreateVectorAdapter(ragNode))
+            {
+                var provider = new ExternalVectorKnowledgeProvider(adapter,
+                    new OllamaEmbeddingProvider(ragNode.EmbeddingEndpointUrl, ragNode.EmbeddingModel), ragNode.RetrievalThreshold);
+                return await provider.IndexChunksAsync(ragNode.KnowledgeBaseId, ingested.Chunks, ct).ConfigureAwait(false);
+            }
+        }
+
+        private static HttpFaissVectorAdapter CreateVectorAdapter(WorkflowNode node) =>
+            new HttpFaissVectorAdapter(node.VectorServiceUrl, timeout: TimeSpan.FromSeconds(Math.Max(1f, node.TimeoutSeconds)),
+                backend: node.VectorBackend, tokenEnvVar: node.VectorTokenEnvVarName);
+
+        private static DocumentIngestionResult IngestRagDocument(WorkflowNode node)
+        {
+            ChunkingStrategy strategy = ChunkingStrategy.FixedSize;
+            if (string.Equals(node.ChunkingMode, "sentence", StringComparison.OrdinalIgnoreCase)) strategy = ChunkingStrategy.Sentence;
+            else if (string.Equals(node.ChunkingMode, "paragraph", StringComparison.OrdinalIgnoreCase)) strategy = ChunkingStrategy.Paragraph;
+            return DocumentIngestionService.IngestFile(node.DocumentPath, node.KnowledgeBaseId, node.ChunkSize, node.ChunkOverlap, strategy);
+        }
+
+        public static async Task<KnowledgeRetrievalResult> ExecuteRagNodeAsync(WorkflowNode ragNode, string queryText, CancellationToken ct)
         {
             IKnowledgeProvider kp = XraiToolkitServices.KnowledgeProvider;
+            string mode = (ragNode.RetrievalMode ?? "lexical").Trim().ToLowerInvariant();
+            if (mode == "external_rag")
+            {
+                var query = new KnowledgeQuery { KnowledgeBaseId = ragNode.KnowledgeBaseId, QueryText = queryText, TopK = ragNode.TopK };
+                if (string.IsNullOrWhiteSpace(ragNode.VectorServiceUrl))
+                    return kp != null && kp.SupportsDirectRetrieval ? await kp.RetrieveAsync(query, ct).ConfigureAwait(false) : null;
+                using (var adapter = CreateVectorAdapter(ragNode))
+                {
+                    var provider = new ExternalVectorKnowledgeProvider(adapter,
+                        new OllamaEmbeddingProvider(ragNode.EmbeddingEndpointUrl, ragNode.EmbeddingModel), ragNode.RetrievalThreshold);
+                    return await provider.RetrieveAsync(query, ct).ConfigureAwait(false);
+                }
+            }
             List<KnowledgeEvidence> localChunks = null;
 
             if (!string.IsNullOrWhiteSpace(ragNode.DocumentPath) && File.Exists(ragNode.DocumentPath))
             {
-                ChunkingStrategy strat = ChunkingStrategy.FixedSize;
-                if (string.Equals(ragNode.ChunkingMode, "sentence", StringComparison.OrdinalIgnoreCase)) strat = ChunkingStrategy.Sentence;
-                else if (string.Equals(ragNode.ChunkingMode, "paragraph", StringComparison.OrdinalIgnoreCase)) strat = ChunkingStrategy.Paragraph;
-
-                DocumentIngestionResult ingested = DocumentIngestionService.IngestFile(
-                    ragNode.DocumentPath, ragNode.KnowledgeBaseId, ragNode.ChunkSize, ragNode.ChunkOverlap, strat);
+                DocumentIngestionResult ingested = IngestRagDocument(ragNode);
                 if (!ingested.Success) return null;
                 localChunks = ingested.Chunks;
             }
 
-            string mode = (ragNode.RetrievalMode ?? "lexical").Trim().ToLowerInvariant();
             if (mode == "semantic" || mode == "hybrid")
             {
                 if (localChunks == null) return kp != null ? await kp.RetrieveAsync(new KnowledgeQuery { KnowledgeBaseId = ragNode.KnowledgeBaseId, QueryText = queryText, TopK = ragNode.TopK }, ct).ConfigureAwait(false) : null;
-                var embedder = new OllamaEmbeddingProvider("http://127.0.0.1:11434", ragNode.EmbeddingModel);
+                var embedder = new OllamaEmbeddingProvider(ragNode.EmbeddingEndpointUrl, ragNode.EmbeddingModel);
                 var vecIndex = new VectorKnowledgeIndex(embedder, ragNode.RetrievalThreshold);
                 await vecIndex.IndexChunksAsync(localChunks, ct).ConfigureAwait(false);
                 if (mode == "semantic")

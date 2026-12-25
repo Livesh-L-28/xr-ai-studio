@@ -46,3 +46,6 @@ Services/VoiceServices/models/
 .env.*
 *.key
 *.pem
+
+# Local vector database state
+.xrai-vector-data/

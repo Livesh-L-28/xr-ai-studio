@@ -10,6 +10,7 @@ namespace XRAI.Toolkit.Runtime.Knowledge
         public string ChunkId = string.Empty;
         public string Content = string.Empty;
         public double Score;
+        public Dictionary<string, string> Metadata = new Dictionary<string, string>();
         public string Source = string.Empty; // "lexical", "semantic", "hybrid_rrf"
     }
 
@@ -54,6 +55,7 @@ namespace XRAI.Toolkit.Runtime.Knowledge
                         ChunkId = orig.ChunkId,
                         Content = orig.Content,
                         Score = kv.Value,
+                        Metadata = new Dictionary<string, string>(orig.Metadata ?? new Dictionary<string, string>()),
                         Source = "hybrid_rrf"
                     };
                 })

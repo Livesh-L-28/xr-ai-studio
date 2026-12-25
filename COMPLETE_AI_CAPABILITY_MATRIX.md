@@ -32,7 +32,7 @@ Status Legend: `Not implemented` | `In development` | `Implemented but unverifie
 | B03 | OCR for scanned documents | Not implemented | Optional external service |
 | B04 | Fixed, recursive, sentence, semantic, parent-child chunking | Implemented but unverified | `DocumentIngestionService.cs` |
 | B05 | Local & cloud embedding providers | Live-provider verified (`all-minilm:22m`, 384-dim) | `EmbeddingAndVectorIndex.cs` |
-| B06 | FAISS, Chroma, Qdrant, pgvector adapters | Not implemented | Optional external adapters |
+| B06 | FAISS, Chroma, Qdrant, pgvector adapters | In development — 3 real engines tested; pgvector live + Unity tests pending | `Services/xrai_vector_service.py`, `ExternalVectorKnowledgeProvider.cs`, `Services/tests/test_vector_service.py` |
 | B07 | Dense, sparse, lexical & hybrid retrieval | Runtime verified (RRF) | `HybridRetrievalAndRrfService.cs` |
 | B08 | Cross-encoder & provider-based reranking | Not implemented | Backlog M3 |
 | B09 | Query rewriting, expansion & decomposition | Not implemented | Backlog M3 |

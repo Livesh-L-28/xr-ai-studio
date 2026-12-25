@@ -143,6 +143,10 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string RetrievalMode = "lexical"; // lexical | semantic | hybrid | external_rag
         public string ChunkingMode = "fixed"; // fixed | sentence | paragraph
         public string EmbeddingModel = "all-minilm:22m";
+        public string EmbeddingEndpointUrl = "http://127.0.0.1:11434";
+        public string VectorBackend = "faiss";
+        public string VectorServiceUrl = string.Empty; // Empty = explicitly registered external IKnowledgeProvider
+        public string VectorTokenEnvVarName = string.Empty; // Name only, never a credential
         public int ChunkSize = 400;
         public int ChunkOverlap = 60;
         public float RetrievalThreshold = 0.0f;

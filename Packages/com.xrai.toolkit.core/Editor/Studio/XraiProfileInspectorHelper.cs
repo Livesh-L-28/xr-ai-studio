@@ -293,6 +293,15 @@ namespace XRAI.Toolkit.Studio.Editor
                     node.ChunkSize = kb.chunkSizeChars;
                     node.ChunkOverlap = kb.chunkOverlapChars;
                     node.TopK = kb.topK;
+                    node.RetrievalThreshold = kb.minScoreThreshold;
+                    node.VectorBackend = kb.vectorBackend;
+                    node.VectorServiceUrl = kb.vectorServiceUrl;
+                    node.VectorTokenEnvVarName = kb.vectorTokenEnvVarName;
+                    if (kb.embeddingProfile != null)
+                    {
+                        node.EmbeddingModel = kb.embeddingProfile.model;
+                        node.EmbeddingEndpointUrl = kb.embeddingProfile.endpointUrl;
+                    }
                     break;
                 case SystemPromptTemplateAsset sp:
                     node.SystemRole = sp.assistantRole;
@@ -352,6 +361,10 @@ namespace XRAI.Toolkit.Studio.Editor
                     kb.chunkSizeChars = node.ChunkSize;
                     kb.chunkOverlapChars = node.ChunkOverlap;
                     kb.topK = node.TopK;
+                    kb.minScoreThreshold = node.RetrievalThreshold;
+                    kb.vectorBackend = node.VectorBackend;
+                    kb.vectorServiceUrl = node.VectorServiceUrl;
+                    kb.vectorTokenEnvVarName = node.VectorTokenEnvVarName;
                     break;
                 case SystemPromptTemplateAsset sp:
                     sp.assistantRole = node.SystemRole;
