@@ -1,0 +1,10 @@
+# Lightweight core backend dependencies for XR AI Studio 2.0 optional local services
+# Heavy GPU/ML packages (torch, ultralytics, transformers, diffusers, faster-whisper, kokoro-onnx)
+# can be installed separately into isolated venvs as needed.
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.8.0
+httpx>=0.27.0
+pillow>=10.4.0
+pypdf>=5.0.0
+python-docx>=1.1.2
