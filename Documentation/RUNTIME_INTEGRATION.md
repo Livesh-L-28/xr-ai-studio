@@ -1,0 +1,33 @@
+# Current framework runtime integration
+
+This guide describes the development branch. The protected `v0.1.0` tag is an earlier developer preview and does not contain these changes. The development packages remain acceptance pending; use the local package artifacts identified in `ReleaseValidation/current/package-manifest.json` when reproducing validation.
+
+## Install the actual local package
+
+In Unity6000.3.5f2, use Package Manager **Add package from tarball** and select `ReleaseValidation/current/packages/com.xrai.toolkit.core-0.1.0.tgz`. Install into a new project without copying the development project's Assets, Library or ProjectSettings. The core package requires neither Python nor a database. The separate VR Builder adapter needs its documented licensed prerequisites; the XR Interaction Toolkit adapter requires the pinned XRIT dependency. An identical version string does not prove identical package contents: record the manifest SHA256.
+
+## Configure providers
+
+Use `ollama`, `openai_compatible`, `gemini`, `claude` or `azure_openai` as the workflow's provider mode, matching the mode offered by its Inspector. Configure the model/deployment and endpoint explicitly. Cloud credentials come from the environment variable named in configuration; asset files contain the variable name only. Azure also requires the API version. A discovery result only proves the model-list protocol succeeded; it does not prove generation or account access. Live cloud account acceptance is separate from protocol tests.
+
+Direct components use `AiAssistantComponent.ConfigureProvider` and `AskAsync`. Retain the task and handle failed, cancelled and clarification statuses. `CancelActiveRequest` covers both attached knowledge retrieval and generation; superseded or destroyed components suppress late callbacks. Model providers must cooperate with cancellation to release their underlying work.
+
+## Parse and retrieve documents
+
+Local text formats work without an optional backend. For DOCX, HTML and compressed text PDFs, start the optional processing service using its isolated requirements and set a RAG node's **Optional Document Parser URL** to its `/ingest/document` endpoint. Set **Parser Credential Environment Variable** to the name containing its configured token. The service receives only the explicitly selected document, with a12MiB client upload limit. Remote endpoints require HTTPS; loopback HTTP is supported. Parsing errors produce failed ingestion, with no fabricated text. Scanned documents require an actual OCR provider and are not made readable by text parsing alone.
+
+The workflow routes extracted text through the same chunking and citation pipeline before lexical/semantic/hybrid retrieval or external vector indexing. Empty parser configuration selects the existing local parser. No parsing fallback silently substitutes model-generated content.
+
+External vector mode configures collection, engine, vector service, embedding endpoint/model and credential variable. Index explicitly before retrieval. Metadata filters constrain selection before top-k; they do not authorize access. Server-side caller/document permissions remain a separate deployment requirement. Lexical query expansion and overlap reranking are deterministic text operations, not cross-encoder inference. Evidence character limits preserve document/chunk citation fields.
+
+## Approve tools and actions
+
+Native tool execution is opt-in for supported Ollama/OpenAI-compatible providers. Register a handler with an argument schema and explicitly allow its execution. Advertising a tool is not authorization. Configure bounded model rounds, calls and deadlines. A trusted host supplies `WorkflowRunner.ToolApprovalHandler` when a handler requires confirmation. The callback must collect actual user approval for the specific call; never approve merely because a model requested the tool. Unity action tools require the trusted host synchronization context documented by native-tool policy.
+
+For structured approved actions, the host's `WorkflowRunner.ActionApprovalHandler` returns a token issued by the active dispatcher's `AuthorizationService` after user confirmation. Tokens bind request, action, target and parameters and are consumed once. Serialized workflow confirmation flags do not authorize execution. Model output must never issue its own token. A handler that times out or fails after beginning a side effect requires state inspection before retry; automatic replay is unsafe.
+
+## Optional local services
+
+Use `Services/VoiceServices/setup_voice.py` with its manifests to create a new owned environment/model directory. Requests never download voice models. The health response distinguishes running service from loaded/ready engines. Use `Services/PgvectorValidation` only for a new isolated validation cluster, preserving existing PostgreSQL services. Keep models, data, credentials and environments outside source distributions.
+
+The current acceptance evidence distinguishes real CPU voice synthesis/recognition, live Python database tests, Unity runtime checks and physical microphone/headset execution. A passing APK build establishes compilation/packaging, not headset compatibility. Consult `AUTONOMOUS_RESUME.md` and `CURRENT_ACCEPTANCE.json` for remaining requirement-level gates.

@@ -1,30 +1,191 @@
-# XR AI Studio 2.0 — Autonomous Resume State
+# XR AI Studio 2.0 — current autonomous execution queue
 
-**Workspace:** `C:\projects\XR_AI_STUDIO_NEXT`  
-**Branch:** `development/xr-ai-studio-next`  
-**Published Preview Branch:** `https://github.com/Livesh-L-28/xr-ai-studio/tree/development-preview` (at `6ce3980`; local commits ahead through `f1264a3`, not pushed)  
-**Unity:** `6000.3.5f2`  
-**Hardware:** `NVIDIA GeForce RTX 5060 Laptop GPU` (`8,151 MiB VRAM`, `444.32 GB` free disk)  
-**Protected Workspaces / `main` / Tag `v0.1.0`:** Untouched
+Workspace: `C:\projects\XR_AI_STUDIO_NEXT`
+Branch: `development/xr-ai-studio-next`
+Starting checkpoint: `365b4fe`
+Release decision: **BLOCKED — not production-ready.** No release was published.
 
-## Verified Evidence
-- **EditMode Suite:** **122 / 122 passed** (0 failed, 0 skipped, 30.54s, `EXIT=0`) — `UnityDevProject/VectorPatch_EditMode_Results.xml`
-- **PlayMode Suite:** **7 / 7 passed** (0 failed, 0 skipped, 0.31s, `EXIT=0`) — `UnityDevProject/VectorPatch_PlayMode_Results.xml`
-- **Windows x64 Build:** `Result=Succeeded, TotalErrors=0, TotalSize=90,070,301 bytes` — `UnityDevProject/Builds/Win64/XraiAiStudio2.exe`
-- **Android ARM64 IL2CPP Build:** `Result=Succeeded, TotalErrors=0, APK=27,976,646 bytes` — `UnityDevProject/Builds/Android/XraiAiStudio2.apk` *(physical Android/XR headset verification pending)*
-- **Vector Databases (`Services/.venv-vector`):**
-  - **FAISS:** `ok` (all assertions + clean Windows `faiss.sqlite3` teardown via `contextlib.closing` in `c53dfa6`)
-  - **Qdrant:** `ok` (all assertions + clean teardown)
-  - **ChromaDB:** `ok` (verified persistent across subprocess restarts + clean Windows delete in `f1264a3`)
-  - **PostgreSQL / pgvector:** `skipped` (external PostgreSQL server with `pgvector` not installed/running on this machine)
-- **GPU & Local AI Services:**
-  - `Services/.venv-gpu`: **PyTorch `2.11.0+cu128`**, CUDA matmul verified on RTX 5060; **YOLO11n CUDA** FastAPI endpoint (`Services/xrai_yolo_service.py`, `LatencyMs=1461.98`, `PeakVramMb=66.4`)
-  - `Services/.venv`: **FastAPI backend** (`Services/xrai_fastapi_service.py`, `/health`, `/vision/inspect`, `/ingest/document`, `/mcp`)
-  - **Ollama (`http://127.0.0.1:11434`):** `llama3.2:3b` (3/3 valid, ~160–193 ms warm), `qwen3:4b` (live JSON test passing via `StructuredJsonExtractor`), `all-minilm:22m` (384-dim embeddings)
+## Current work
 
-## Genuine Remaining External / Optional Work
-1. Live **PostgreSQL/pgvector** test instance (code implemented, server not installed).
-2. Optional local Python backends for **OCR**, **VLM**, **classification**, **segmentation**, **Faster Whisper**, and **Kokoro ONNX** wired to real models.
-3. Cloud LLM live HTTP tests (**Gemini**, **Claude**, **Azure OpenAI**) requiring user-supplied API keys.
-4. Physical **Android/XR headset** testing for `XraiAiStudio2.apk` and live microphone/speaker latency profiling.
-5. Full graphical acceptance pass across all **17 management interfaces** and **13 standalone Unity scenes**.
+Resumed 2026-12-28 from uncommitted work at `365b4fe`. Preserved the two pre-existing changed prefabs locally; distributable packages intentionally use their committed public contents. Integrated prior staged management operations and retained all other valid unfinished changes. `main`, `v0.1.0`, development-preview and other projects remain protected.
+
+Added dedicated Gemini/Claude/Azure HTTP generation, SSE, environment credentials and runtime/editor/Quick Builder routing with protocol coverage. Added opt-in bounded Ollama/OpenAI-native tool continuation with registry authorization, argument schemas and trusted host approval. Live native-tool acceptance is pending the current actual-model run; injected transport tests do not establish live cloud acceptance.
+
+Connected bounded lexical query expansion, reranking and evidence budgets to workflow/component/editor retrieval. Local lexical/semantic filters now run before top-k. Fixed cross-document fusion identity and duplicate agentic evidence sufficiency. This does not establish model-based rewriting, cross-encoder reranking or complete advanced RAG acceptance.
+
+Removed workflow API automatic human approval; failed/unauthorized tools fail the application. Structured workflow actions now consume the existing request/parameter-bound approval tokens rather than trusting serialized confirmation. Vision observations now reach model context as untrusted data; missing vision handlers fail explicitly. Assistant cancellation/lifecycle repairs cover retrieval through generation and superseded requests.
+
+Real CPU Kokoro/Whisper HTTP acceptance passed six transcriptions at 16/44.1/48 kHz, malformed input, readiness and restart. Added isolated reproducible installer/model hashes/dependency lock. Isolated PostgreSQL18.6/pgvector1.0.0 passed all four real engines with no skips, eight-worker concurrency, outage detection and persistence across restart; existing PostgreSQL service was untouched. Live full Python acceptance is being rerun with that prerequisite. Neither result establishes Unity end-to-end, GPU, microphone/speaker or sustained workload acceptance.
+
+Added a separate optional XR Interaction Toolkit3.0.11 adapter; clean-package compatibility validation is in progress. Core remains independent. Replaced echo-only Unity CI with actual optional licensed test execution and release-tool regression checks. Release evidence now binds source/archive/input/invocation hashes and fails closed for missing XML, stale evidence or incomplete binaries. Service packaging includes required JSON manifests/PowerShell installers.
+
+The preserved package snapshot built Windows and Android ARM64 IL2CPP on 2026-12-28. Later source changes require fresh packaged builds. First new EditMode run:204/205 passed, no skips; one new cancellation test incorrectly asserted exact exception type and was corrected to accept its derived task-cancellation type. New security/lifecycle/native/adapter changes still require current Unity acceptance.
+
+Fresh evidence: `ReleaseValidation/current/evidence`; adapter isolation: `ReleaseValidation/current/XritAdapterCompatibility`; real voice: `evidence/voice/voice-live-acceptance.json`; isolated database: `evidence/pgvector-final/pgvector-live-acceptance.json`. Historical results are not acceptance of later source edits.
+
+## Immediate executable queue
+
+1. Finish current native-tool/live-model and XRIT compatibility runs; fix every failure. Await all package-source workers before packaging. Run fresh `package`, `refresh-project`, EditMode, PlayMode, Windows and Android stages with the hardened tools, preserving failures/history. Do not suppress live-provider failures.
+2. Validate Unity end-to-end voice and all four live vector backends; Python backend passes alone are partial evidence. Complete authoritative document permission enforcement and atomic document replacement/versioning.
+3. Complete model/provider-based reranking/query transformations, agentic/graph RAG runtime execution and the remaining per-ID software gaps. Dedicated cloud code and limited native tools are implemented; credentialed cloud acceptance and unsupported native providers remain pending.
+4. Execute all13 original templates with real configured providers and feature-specific assertions; accept all17 original management interfaces and all four development approaches. The user reconciled17management interfaces and authorized derived per-ID criteria in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; implement and accept them without reducing grouped scope.
+5. Complete sustained AI/GPU/database/network/cancellation/security tests and measured operating limits. Existing processing/voice/database runs establish only their recorded workload scope.
+6. Finish optional adapter acceptance: XRIT current clean tests; VR Builder needs its licensed prerequisite packages; physical devices and audio hardware remain separate gates.
+7. Finish onboarding/API/SDK/extensions documentation and full source/service/build release bundle; verify distributable inputs, manifests, licenses and checksums. Create meaningful local commits preserving user prefab changes. Only push the development branch to GitHub after every mandatory acceptance gate passes under the latest user authorization; never push main/tags or publish a GitHub release.
+
+## External prerequisites (do not block unrelated implementation)
+
+- Live cloud account credentials are unavailable; implement and test protocol behavior before credentialed acceptance.
+- Physical Android/XR devices and microphone/speaker acceptance remain unverified. APK generation does not prove device compatibility.
+- VR Builder prerequisite packages are not in the clean core project and are not redistributed. Optional adapter acceptance requires authorized copies.
+
+## Requirement-by-requirement queue (124 entries)
+
+Grouped definitions below are copied from `COMPLETE_AI_CAPABILITY_MATRIX.md`; the repository groups several IDs rather than defining each separately. The user authorized derived per-ID functional criteria, now saved in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; use that specification with the full grouped matrix scope. No inferred per-ID requirement is presented as authoritative.
+
+| ID | Authoritative definition/group | Next action |
+|---|---|---|
+| A01 | Local LLM: Ollama, llama.cpp, LM Studio | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A02 | Cloud providers: OpenAI, Gemini, Claude, Azure OpenAI | Dedicated cloud runtime/protocol integration implemented; run credentialed success/failure/recovery acceptance for each provider. |
+| A03 | Inference servers: vLLM & OpenAI-compatible | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A04 | Model discovery & capability detection | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A05 | Model routing (task/quality/latency/cost) | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A06 | Multi-model workflows | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A07 | JSON & structured schema enforcement | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A08 | Native provider function calling | Bounded native Ollama/OpenAI loop implemented; fix/verify actual local-model continuation and unsupported-provider gates before full acceptance. |
+| A09 | Streaming text generation | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A10 | Provider-specific reasoning controls | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A11 | Complete model parameter configuration | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A12 | Retries, timeouts, cancellation & fallback | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A13 | Externally fine-tuned models & adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A14 | Token tracking, cost budgets & request limits | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| A15 | Prompt caching where supported | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B01 | PDF, TXT, CSV, JSON, DOCX, Markdown, HTML ingestion | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B02 | File, folder, website, API, database sources | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B03 | OCR for scanned documents | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B04 | Fixed, recursive, sentence, semantic, parent-child chunking | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B05 | Local & cloud embedding providers | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B06 | FAISS, Chroma, Qdrant, pgvector adapters | All four Python engines passed actual PostgreSQL/pgvector restart/concurrency; verify Unity end-to-end against each real service. |
+| B07 | Dense, sparse, lexical & hybrid retrieval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B08 | Cross-encoder & provider-based reranking | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B09 | Query rewriting, expansion & decomposition | Bounded lexical query expansion integrated; implement/accept actual provider query rewriting and decomposition where required. |
+| B10 | Context compression | Evidence character budgets integrated with citation identity preservation; verify real-provider context compression and token budgeting. |
+| B11 | Metadata & permission filtering | Local lexical/semantic and server-side vector filters tested; complete authoritative caller permissions beyond client selection filters. |
+| B12 | Agentic RAG | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B13 | Graph RAG | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B14 | KB import, update, delete, versioning, reindexing | Verify Unity inspector deletion/reindex live with all engines and implement remaining import/versioning acceptance; deletion/upsert is not atomic document replacement. |
+| B15 | Citations, evidence grounding & abstention | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| B16 | Retrieval relevance, recall & faithfulness evaluation | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C01 | Goal-driven single agents | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C02 | Specialized multi-agent systems | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C03 | Supervisor agents | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C04 | Bounded multi-step planning | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C05 | Registered tool calling | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C06 | Agent-specific memory | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C07 | Human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C08 | Structured agent communication | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C09 | Iteration, time, token & cost limits | Validate strict orchestration step/time limits with live providers plus token/cost enforcement and ignored-cancellation behavior. |
+| C10 | Agent execution tracing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C11 | Real MCP integration | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| C12 | Reusable agent templates | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D01 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D02 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D03 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D04 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D05 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D06 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D07 | VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D08 | Spatial grounding | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D09 | Gesture, Image Generation, Video frame understanding | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D10 | Gesture, Image Generation, Video frame understanding | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| D11 | Gesture, Image Generation, Video frame understanding | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E01 | Local/cloud STT & TTS | Real CPU Whisper HTTP transcriptions passed at three input formats; complete Unity/multilingual/streaming/hardware/sustained acceptance. |
+| E02 | Local/cloud STT & TTS | Real CPU Kokoro synthesis/readiness/restart passed; complete Unity output lifecycle/hardware/GPU/streaming acceptance. |
+| E03 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E04 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E05 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E06 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E07 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E08 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E09 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E10 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E11 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| E12 | Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F01 | Registered scene objects, selection, highlighting | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F02 | Registered scene objects, selection, highlighting | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F03 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F04 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F05 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F06 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F07 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F08 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F09 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F10 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| F11 | Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT | Optional XRIT adapter implemented; finish clean dependency/lifecycle tests and authorized VR Builder compatibility; device acceptance separate. |
+| G01 | Short-term & persistent memory | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G02 | Short-term & persistent memory | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G03 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G04 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G05 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G06 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Validate isolation across sessions/users and persistent stores; component default-session regression covers only part of this grouped specification. |
+| G07 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G08 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G09 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| G10 | Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H01 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H02 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H03 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H04 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H05 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H06 | REST API, C# functions, Unity Events, DB, Webhooks, MCP | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H07 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H08 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H09 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H10 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H11 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H12 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| H13 | Triggers, branches, switches, loops, parallel, subworkflows, human approval | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I01 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | New workflow tool and token-bound action permission regressions added; execute current packaged security tests and broader security acceptance. |
+| I02 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I03 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I04 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I05 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I06 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I07 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I08 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I09 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I10 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I11 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| I12 | Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J01 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J02 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J03 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J04 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J05 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J06 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J07 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J08 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J09 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J10 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J11 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+| J12 | Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles | Inspect exact per-ID specification and runtime/editor integration; execute real-provider success, failure and recovery acceptance. |
+
+## Interruption checkpoint — 2026-12-28 current session
+
+Parallel workers hit usage limit. Latest core archive SHA256:2f443c3d9aa1a07f4e22f28c392320d3a89ab68e57b74d8c426ff8e80241ce06. Fresh packaged EditMode236/236 passed, zero skips (EditMode-validation.json). PlayMode→Windows→Android serial runner was started and remains in progress at interruption; inspect processes and current evidence before starting another Unity run. Original exec session87468 may remain pollable. Preserve it and collect its result.
+
+All22 Python service tests passed with real isolated pgvector and zero skips; source/log hashes in evidence/python-live-all/pgvector-live-acceptance.json. Actual native Ollama tool/continuation passed; standalone protocol43/43. XRIT10/10 PlayMode passed against an earlier core snapshot; rerun Tools/xrit_validation.py prepare --refresh and Tools/run_xrit_validation.ps1 after the main Unity run releases the slot. Core/source package unchanged after the current passing EditMode snapshot.
+
+Unfinished worker tasks: (1) checkpoint-bundle implementation staged by release_gates but NOT confirmed applied/tested; inspect .codex-work/ReleaseGates and latest Tools/release_validation.py before continuing; (2) Unity live four-vector/voice end-to-end orchestration staged by voice_validation but NOT confirmed integrated/run; inspect .codex-work and do not count it as accepted; (3) original17-management-interface/four-approach/template functional audit assigned but worker ended before delivering findings. Existing outstanding mandatory gates still apply. Native tools limited to Ollama/OpenAI-compatible, cloud live credentials unavailable. Main-thread dispatch and uncooperative callbacks in general workflow paths remain to review. No final source commit or bundle has been created yet; preserve user prefab changes and commit only appropriate source. No remote push/release authorized until every mandatory gate passes.
+
+Next executable action: inspect current PlayMode/Windows/Android process and evidence; collect result and fix any failures. Then finish independent live Unity service acceptance and current-core XRIT run, update current evidence/trackers, make meaningful local checkpoint commit excluding the two protected prefab modifications, and validate source/services/build artifact bundling. Continue remaining124/13/17/4 queue; do not claim full completion from suite totals.
+
+## Latest user-reconciled acceptance and current work
+
+The user supplied the final17interface baseline and authorized deriving individual capability acceptance from A01–J12. FRAMEWORK_ACCEPTANCE_SPECIFICATION.md and Documentation/CURRENT_ACCEPTANCE.json now persist all124 obligations,13template demonstrations,17interfaces and4approaches. This supersedes prior uncertainty about missing interface definitions; it does not mark any new functionality accepted.
+
+Collected existing core snapshot2f443c3d tests/builds without restart:236/236 EditMode,8/8PlayMode,Windows passed,Android ARM64 IL2CPP passed; current-core XRIT10/10passed with source snapshots matching. Preserve their evidence. Subsequent functional gaps now changed core, so only affected tests are being run first; final release must validate the later artifact identity.
+
+Implemented optional real processing-service DOCX/HTML/PDF parsing through workflow/vector ingestion,explicit credentials/editor controls and bounded upload/response/deadline; new HttpDocumentParser tests. Added template failure/budget/evidence wiring fixes and PCM16 WAVvalidation through cloud worker. Current packaged core9349c5b77bf9d104674577a9cb8b1d75181c2849f3a21a4ea6a08815b31545fa undergoing focused tests in evidence/focused-ingestion-templates. Independent live service validation prepared9actual cases including document processing; wait focused Unityslot before starting. Voice worker owns orchestrator/run; cloud worker stages17interface operations only until snapshot completes.
+
+Checkpoint-bundle command implemented with23passing focused packaging tests; requires committedsource and current validated4Unitygates, excludes protected userprefab edits,credentials,environments/models and validates all payload checksums. Final release remains blocked by124/13/17/4mandatory work; no push performed.

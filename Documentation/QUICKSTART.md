@@ -1,5 +1,7 @@
 # XR AI Studio Quickstart
 
+The instructions below originally target the protected developer-preview tag. For the current development implementation, install the actual local tarball and follow [Runtime integration](RUNTIME_INTEGRATION.md). The final production release is not approved yet.
+
 ## 1. Basic AI Chatbot (5 Minutes)
 1. Install `com.xrai.toolkit.core` via **Window > Package Manager > + > Add package from git URL...**:
    `https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.toolkit.core#v0.1.0`
