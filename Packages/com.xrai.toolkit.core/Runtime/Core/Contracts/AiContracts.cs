@@ -194,6 +194,17 @@ namespace XRAI.Toolkit.Runtime.Contracts
 
         [JsonProperty("latency_ms")]
         public double LatencyMs { get; set; }
+
+        // Ollama reports these values in nanoseconds. Providers convert them to
+        // milliseconds so diagnostics can separate cold model load from inference.
+        [JsonProperty("model_load_duration_ms", NullValueHandling = NullValueHandling.Ignore)]
+        public double? ModelLoadDurationMs { get; set; }
+
+        [JsonProperty("prompt_evaluation_duration_ms", NullValueHandling = NullValueHandling.Ignore)]
+        public double? PromptEvaluationDurationMs { get; set; }
+
+        [JsonProperty("generation_duration_ms", NullValueHandling = NullValueHandling.Ignore)]
+        public double? GenerationDurationMs { get; set; }
     }
 
     [Serializable]

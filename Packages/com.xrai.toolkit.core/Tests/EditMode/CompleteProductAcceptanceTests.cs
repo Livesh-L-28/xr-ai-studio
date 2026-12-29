@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,6 +14,7 @@ using XRAI.Toolkit.Runtime.Actions;
 using XRAI.Toolkit.Runtime.Contracts;
 using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Prompts;
+using XRAI.Toolkit.Runtime.Providers;
 using XRAI.Toolkit.Runtime.Validation;
 using XRAI.Toolkit.Runtime.Voice;
 using XRAI.Toolkit.Runtime.Workflow;
@@ -128,6 +130,52 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             WorkflowValidationReport val = WorkflowValidator.Validate(g);
             Assert.IsFalse(val.IsValid);
             Assert.IsTrue(val.Errors[0].Contains("cycle", StringComparison.OrdinalIgnoreCase));
+        }
+
+        [Test]
+        public void OllamaProvider_ReportsModelLoadAndGenerationDurationsSeparately()
+        {
+            var portProbe = new TcpListener(IPAddress.Loopback, 0);
+            portProbe.Start();
+            int port = ((IPEndPoint)portProbe.LocalEndpoint).Port;
+            portProbe.Stop();
+
+            using (var listener = new HttpListener())
+            {
+                listener.Prefixes.Add($"http://127.0.0.1:{port}/");
+                listener.Start();
+                Task server = Task.Run(async () =>
+                {
+                    HttpListenerContext context = await listener.GetContextAsync();
+                    const string json = "{\"model\":\"qwen3:4b\",\"message\":{\"role\":\"assistant\",\"content\":\"ready\"},\"done\":true,\"load_duration\":900000000,\"prompt_eval_count\":4,\"prompt_eval_duration\":100000000,\"eval_count\":5,\"eval_duration\":250000000}";
+                    byte[] bytes = Encoding.UTF8.GetBytes(json);
+                    context.Response.ContentType = "application/json";
+                    context.Response.ContentLength64 = bytes.Length;
+                    await context.Response.OutputStream.WriteAsync(bytes, 0, bytes.Length);
+                    context.Response.Close();
+                });
+
+                var provider = new OllamaLlmProvider(new LlmGenerationOptions
+                {
+                    ProviderKind = LlmProviderKind.Ollama,
+                    EndpointUrl = $"http://127.0.0.1:{port}",
+                    Model = "qwen3:4b",
+                    TimeoutSeconds = 5,
+                    DisableReasoning = true
+                });
+                var response = Task.Run(() => provider.QueryAsync(new AiQueryRequest
+                {
+                    ContractVersion = "1.0",
+                    RequestId = Guid.NewGuid().ToString("N"),
+                    Question = "Reply ready."
+                }, CancellationToken.None)).GetAwaiter().GetResult();
+                server.GetAwaiter().GetResult();
+
+                Assert.AreEqual(AiRequestStatus.Succeeded, response.Status, response.Error?.Message);
+                Assert.AreEqual(900d, response.ModelLoadDurationMs);
+                Assert.AreEqual(100d, response.PromptEvaluationDurationMs);
+                Assert.AreEqual(250d, response.GenerationDurationMs);
+            }
         }
 
         [Test]

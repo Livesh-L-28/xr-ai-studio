@@ -9,9 +9,30 @@
       "requirement": "Local LLM: Ollama, llama.cpp, LM Studio",
       "historical_status_not_current_acceptance": "Live-provider verified (Ollama) / Contract-tested (OpenAI-compat)",
       "source_reference": "`OllamaLlmProvider.cs`, `OpenAiCompatibleLlmProvider.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "ollama-live-metrics-20261229-123329",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "result": "PASSED",
+          "model": "qwen3:4b",
+          "actual_inference_calls": 2,
+          "streaming_call": {
+            "model_load_ms": 4624.2,
+            "prompt_evaluation_ms": 123.8,
+            "generation_ms": 2475.2,
+            "wall_ms": 7369.3
+          },
+          "warm_non_streaming_call": {
+            "model_load_ms": 28.7,
+            "prompt_evaluation_ms": 42.1,
+            "generation_ms": 2196.2,
+            "wall_ms": 2291.5
+          },
+          "evidence": "ReleaseValidation/current/evidence/ollama-live-metrics-20261229-123329/Unity.log"
+        }
+      ],
+      "next_action": "Complete live model discovery/capability, reconnect, failure/recovery and restart acceptance for Ollama, llama.cpp, and LM Studio/OpenAI-compatible servers.",
       "functional_acceptance_obligation": "Local LLM: Ollama, llama.cpp, LM Studio; Run actual supported local providers; model discovery, generation, shutdown and reconnect.",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
@@ -21,7 +42,7 @@
       "requirement": "Cloud providers: OpenAI, Gemini, Claude, Azure OpenAI",
       "historical_status_not_current_acceptance": "Not implemented (OpenAI-compat only)",
       "source_reference": "Requires dedicated HTTP adapters & user credentials",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiCloudHttpProviderTests.cs"
       ],
@@ -95,7 +116,7 @@
       "requirement": "Native provider function calling",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M2",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiNativeToolCallingTests.cs"
       ],
@@ -253,7 +274,7 @@
       "requirement": "FAISS, Chroma, Qdrant, pgvector adapters",
       "historical_status_not_current_acceptance": "In development — 3 real engines tested; pgvector live + Unity tests pending",
       "source_reference": "`Services/xrai_vector_service.py`, `ExternalVectorKnowledgeProvider.cs`, `Services/tests/test_vector_service.py`",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "ReleaseValidation/current/evidence/pgvector-final/pgvector-live-acceptance.json"
       ],
@@ -291,7 +312,7 @@
       "requirement": "Query rewriting, expansion & decomposition",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M3",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiConfiguredRetrievalTests.cs"
       ],
@@ -305,7 +326,7 @@
       "requirement": "Context compression",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M3",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiConfiguredRetrievalTests.cs"
       ],
@@ -319,7 +340,7 @@
       "requirement": "Metadata & permission filtering",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M3",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiConfiguredRetrievalTests.cs"
       ],
@@ -673,7 +694,7 @@
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "ReleaseValidation/current/evidence/voice/voice-live-acceptance.json"
       ],
@@ -687,7 +708,7 @@
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "ReleaseValidation/current/evidence/voice/voice-live-acceptance.json"
       ],
@@ -941,7 +962,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.xrit.toolkit/README.md"
       ],
@@ -1233,7 +1254,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiWorkflowBoundaryTests.cs"
       ],
@@ -1463,8 +1484,16 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "result": "PASSED",
+          "scope": "312/312 EditMode. Actual Ollama load, prompt-evaluation, generation, and end-to-end durations reach workflow results and monitoring records. Throughput/resource limits remain unmeasured.",
+          "evidence": "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449/results.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Latency/throughput monitoring",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1475,8 +1504,16 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "result": "PASSED",
+          "scope": "Token/cost tracking remains; local Ollama phase timings were added and surfaced. GPU/CPU/memory metrics and budget-limit acceptance are outstanding.",
+          "evidence": "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449/results.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Token/cost/resource monitoring",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1518,17 +1555,22 @@
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     }
   ],
-  "last_resumed_date": "2026-12-28",
+  "last_resumed_date": "2026-12-29",
   "management_interfaces": [
     {
       "id": "M01",
       "name": "AI Model Manager",
       "functional_acceptance": "Discover actual model availability/capabilities; select/configure models, persist/reload, execute inference and diagnose missing/incompatible models.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1536,11 +1578,16 @@
       "id": "M02",
       "name": "Provider Manager",
       "functional_acceptance": "Configure local/cloud endpoints and credential variable names; execute actual health/discovery/generation; persist/reload routing/fallback; display failures honestly.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1548,11 +1595,16 @@
       "id": "M03",
       "name": "Knowledge Base & RAG Manager",
       "functional_acceptance": "Ingest all supported document formats, configure embeddings/chunking/retrieval/reranking, persist collections, filter/index/query/delete/version/reindex and inspect citations.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1560,11 +1612,16 @@
       "id": "M04",
       "name": "Agent Manager",
       "functional_acceptance": "Create/configure reusable roles,providers,memory,supervision and budgets; execute actual multi-agent runs, inspect traces and handle approval/failure/cancellation.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1572,11 +1629,16 @@
       "id": "M05",
       "name": "Tools & MCP Manager",
       "functional_acceptance": "Register/configure/discover REST,C#,Unity,DB,webhook,MCP tools; manage schemas/allowlists/approval, execute permitted tools and inspect audit/failures.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1584,11 +1646,16 @@
       "id": "M06",
       "name": "Scene & XR Context Manager",
       "functional_acceptance": "Register/bind scene objects,safe state,selection,spatial/XR context; persist configuration; inspect live context and adapter lifecycle/failure.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1596,11 +1663,16 @@
       "id": "M07",
       "name": "Memory Manager",
       "functional_acceptance": "Inspect/edit/export/delete real session and persistent memory; manage semantic/episodic/user context,budgets,summaries and isolation.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1608,11 +1680,16 @@
       "id": "M08",
       "name": "Voice & Audio Manager",
       "functional_acceptance": "Configure/install optional STT/TTS,models,devices,VAD/PTT/streaming/output; execute actual audio, cancel/interrupt, persist settings and diagnose unavailable hardware.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1620,11 +1697,16 @@
       "id": "M09",
       "name": "Vision & Multimodal Manager",
       "functional_acceptance": "Configure/capture image,camera,video inputs and actual detection/classification/segmentation/OCR/VLM providers; execute and inspect grounded outputs/failures.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1632,11 +1714,16 @@
       "id": "M10",
       "name": "System Prompt & Structured Output Manager",
       "functional_acceptance": "Create/edit/version/persist prompts and structured schemas; execute actual generation/validation and show malformed/unsafe output decisions.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1644,11 +1731,16 @@
       "id": "M11",
       "name": "Evaluation Manager",
       "functional_acceptance": "Create/import datasets,configure comparisons/metrics,execute evaluations,inspect/export results and failures with model/prompt/data provenance.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1656,11 +1748,16 @@
       "id": "M12",
       "name": "Monitoring & Diagnostics Manager",
       "functional_acceptance": "Inspect actual requests/traces,latency,tokens,cost/resources,service errors and audit; filter/export redacted diagnostics and confirm recovery.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1668,11 +1765,16 @@
       "id": "M13",
       "name": "Deployment Manager",
       "functional_acceptance": "Configure/persist deployment constraints/platforms/endpoints/budgets/versions; validate deployment and build artifacts, diagnose incompatible configuration.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1680,11 +1782,16 @@
       "id": "M14",
       "name": "AI Service Manager",
       "functional_acceptance": "Detect hardware/dependencies/models; provision isolated services,configure ports,own start/stop/health/recovery and persist reproducible installation settings.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1692,11 +1799,16 @@
       "id": "M15",
       "name": "Workflow & Template Manager",
       "functional_acceptance": "Create/edit/validate/save/reload/reuse/run workflows and all13 original templates; preserve typed ports and real provider/service bindings.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1704,11 +1816,16 @@
       "id": "M16",
       "name": "Reusable Configuration Profile Manager",
       "functional_acceptance": "Create/edit/validate/save/reload/apply reusable versioned provider,memory,knowledge,scene,voice,action,deployment profiles with effective-value diagnostics.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     },
@@ -1716,11 +1833,16 @@
       "id": "M17",
       "name": "Security & Governance Manager",
       "functional_acceptance": "Configure permissions,credentials,retention/redaction/rate limits/injection boundaries; test denied/approved/revoked access,inspect audit and safely recover.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
           "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
         }
       ]
     }
@@ -1730,7 +1852,7 @@
       "id": "P01",
       "name": "Quick Builder",
       "functional_acceptance": "Create a real configured application,generate components/workflow,execute intended features,edit configuration,save/reopen and reuse in another scene/project; preserve credentials as environment references.",
-      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1746,22 +1868,28 @@
       "id": "P02",
       "name": "Drag-and-drop visual workflows",
       "functional_acceptance": "Add/connect typed nodes,configure live services,validate,execute,inspect output/trace,edit/save/reload/reuse; reject incompatible ports and surface required-node failures.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": []
     },
     {
       "id": "P03",
       "name": "Direct Unity GameObject components",
       "functional_acceptance": "Assemble reusable assistant/knowledge/memory/context/voice/action components without editor-global hidden state; execute,edit/save prefab or scene,reload/reuse; verify isolation,cancellation and destruction lifecycle.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": []
     },
     {
       "id": "P04",
       "name": "Developer SDK with natural-language-assisted workflow generation",
       "functional_acceptance": "Use documented public APIs/extensions and NL-generated workflow JSON through allowlisted schema/graph validation; execute real provider workflow,edit/version/save/reload/reuse; reject unsafe code,unknown tools/nodes/edges and invalid generated configuration.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Actual Ollama natural-language workflow generation, validation, asset persistence/reload and runtime execution passed in the full suite; complete edit/reuse/security acceptance remains pending."
+        }
+      ]
     }
   ],
   "validation_runs": [
@@ -1935,6 +2063,91 @@
       "result": "PASSED",
       "scope": "Full current-package PlayMode suite including saved-workflow event trigger and destroy-time subscription cleanup.",
       "evidence": "ReleaseValidation/current/evidence/playmode-final-package-20261229-120624"
+    },
+    {
+      "run_id": "editmode-telemetry-final-20261229-123449",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "scope": "Fresh isolated Unity project installed from the exact telemetry-live core UPM archive; full EditMode including real Ollama and telemetry assertions.",
+      "total": 312,
+      "passed": 312,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "duration_seconds": 52.2392969,
+      "evidence": "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449"
+    },
+    {
+      "run_id": "playmode-telemetry-final-20261229-123619",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "scope": "Full clean-package PlayMode suite.",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "duration_seconds": 0.3430197,
+      "evidence": "ReleaseValidation/current/evidence/playmode-telemetry-final-20261229-123619"
+    },
+    {
+      "run_id": "ollama-live-metrics-20261229-123329",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "scope": "Actual qwen3:4b via local Ollama; streaming and non-streaming requests with phase timing assertions.",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "metrics": {
+        "run_id": "ollama-live-metrics-20261229-123329",
+        "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+        "result": "PASSED",
+        "model": "qwen3:4b",
+        "actual_inference_calls": 2,
+        "streaming_call": {
+          "model_load_ms": 4624.2,
+          "prompt_evaluation_ms": 123.8,
+          "generation_ms": 2475.2,
+          "wall_ms": 7369.3
+        },
+        "warm_non_streaming_call": {
+          "model_load_ms": 28.7,
+          "prompt_evaluation_ms": 42.1,
+          "generation_ms": 2196.2,
+          "wall_ms": 2291.5
+        },
+        "evidence": "ReleaseValidation/current/evidence/ollama-live-metrics-20261229-123329/Unity.log"
+      },
+      "evidence": "ReleaseValidation/current/evidence/ollama-live-metrics-20261229-123329"
+    },
+    {
+      "run_id": "windows-telemetry-build-20261229-123844",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "platform": "Windows x64",
+      "result": "PASSED",
+      "duration_seconds": 42.51,
+      "player": "CleanUnityProject-TelemetryLive/Builds/Win64/XRAI_Studio_Examples.exe",
+      "evidence": "ReleaseValidation/current/evidence/windows-telemetry-build-20261229-123844"
+    },
+    {
+      "run_id": "android-telemetry-build-20261229-123945",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "platform": "Android ARM64 IL2CPP",
+      "result": "PASSED",
+      "duration_seconds": 155.89,
+      "apk_sha256": "89ae9e6a62a76d78d473d1e7f29dd635341d92404fc594d63dff6b6aa557f2d9",
+      "apk_bytes": 28364678,
+      "arm64_native_lib_count": 6,
+      "device_execution_verified": false,
+      "evidence": "ReleaseValidation/current/evidence/android-telemetry-build-20261229-123945"
+    },
+    {
+      "run_id": "python-tools-tests-20261229",
+      "scope": "Python release tooling unit tests; command: python -m unittest discover -s Tools\\tests -v.",
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED"
     }
   ]
 }

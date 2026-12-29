@@ -14,6 +14,9 @@ namespace XRAI.Toolkit.Runtime.Providers
         public int TotalTokens => PromptTokens + CompletionTokens;
         public double EstimatedCostUsd;
         public double LatencyMs;
+        public double? ModelLoadDurationMs;
+        public double? PromptEvaluationDurationMs;
+        public double? GenerationDurationMs;
         public DateTime TimestampUtc = DateTime.UtcNow;
     }
 
@@ -53,7 +56,8 @@ namespace XRAI.Toolkit.Runtime.Providers
             }
         }
 
-        public TokenUsageRecord Record(string requestId, string providerId, string model, int promptTokens, int completionTokens, double latencyMs)
+        public TokenUsageRecord Record(string requestId, string providerId, string model, int promptTokens, int completionTokens, double latencyMs,
+            double? modelLoadDurationMs = null, double? promptEvaluationDurationMs = null, double? generationDurationMs = null)
         {
             double cost = EstimateCost(model, promptTokens, completionTokens);
             var rec = new TokenUsageRecord
@@ -65,6 +69,9 @@ namespace XRAI.Toolkit.Runtime.Providers
                 CompletionTokens = Math.Max(0, completionTokens),
                 EstimatedCostUsd = cost,
                 LatencyMs = Math.Max(0, latencyMs),
+                ModelLoadDurationMs = modelLoadDurationMs,
+                PromptEvaluationDurationMs = promptEvaluationDurationMs,
+                GenerationDurationMs = generationDurationMs,
                 TimestampUtc = DateTime.UtcNow
             };
             lock (_lock) { _records.Add(rec); }

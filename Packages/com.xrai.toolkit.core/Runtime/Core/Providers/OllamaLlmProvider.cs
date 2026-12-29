@@ -177,6 +177,9 @@ namespace XRAI.Toolkit.Runtime.Providers
             }
 
             var sw = Stopwatch.StartNew();
+            double? modelLoadDurationMs = null;
+            double? promptEvaluationDurationMs = null;
+            double? generationDurationMs = null;
             using (var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
             {
                 float timeoutSec = _options.TimeoutSeconds > 0 ? _options.TimeoutSeconds : 30f;
@@ -224,6 +227,12 @@ namespace XRAI.Toolkit.Runtime.Providers
                                         {
                                             LastPromptTokens = chunk["prompt_eval_count"]?.Value<int>() ?? 0;
                                             LastCompletionTokens = chunk["eval_count"]?.Value<int>() ?? 0;
+                                            double? loadMs = ReadDurationMilliseconds(chunk, "load_duration");
+                                            double? promptMs = ReadDurationMilliseconds(chunk, "prompt_eval_duration");
+                                            double? generationMs = ReadDurationMilliseconds(chunk, "eval_duration");
+                                            modelLoadDurationMs = loadMs;
+                                            promptEvaluationDurationMs = promptMs;
+                                            generationDurationMs = generationMs;
                                             break;
                                         }
                                     }
@@ -252,7 +261,10 @@ namespace XRAI.Toolkit.Runtime.Providers
                                     ResponseOrigin = "ollama_local",
                                     VerificationStatus = "llm_unverified",
                                     BackendVerified = false,
-                                    LatencyMs = sw.Elapsed.TotalMilliseconds
+                                    LatencyMs = sw.Elapsed.TotalMilliseconds,
+                                    ModelLoadDurationMs = modelLoadDurationMs,
+                                    PromptEvaluationDurationMs = promptEvaluationDurationMs,
+                                    GenerationDurationMs = generationDurationMs
                                 };
                             }
 
@@ -278,6 +290,9 @@ namespace XRAI.Toolkit.Runtime.Providers
 
                         LastPromptTokens = obj["prompt_eval_count"]?.Value<int>() ?? 0;
                         LastCompletionTokens = obj["eval_count"]?.Value<int>() ?? 0;
+                        modelLoadDurationMs = ReadDurationMilliseconds(obj, "load_duration");
+                        promptEvaluationDurationMs = ReadDurationMilliseconds(obj, "prompt_eval_duration");
+                        generationDurationMs = ReadDurationMilliseconds(obj, "eval_duration");
 
                         return new AiQueryResponse
                         {
@@ -291,7 +306,10 @@ namespace XRAI.Toolkit.Runtime.Providers
                             ResponseOrigin = "ollama_local",
                             VerificationStatus = "llm_unverified",
                             BackendVerified = false,
-                            LatencyMs = sw.Elapsed.TotalMilliseconds
+                            LatencyMs = sw.Elapsed.TotalMilliseconds,
+                            ModelLoadDurationMs = modelLoadDurationMs,
+                            PromptEvaluationDurationMs = promptEvaluationDurationMs,
+                            GenerationDurationMs = generationDurationMs
                         };
                         }
                     }
@@ -309,6 +327,14 @@ namespace XRAI.Toolkit.Runtime.Providers
                     return BuildError(request, AiRequestStatus.Failed, "TRANSPORT_ERROR", ex.Message, sw.Elapsed.TotalMilliseconds);
                 }
             }
+        }
+
+        private static double? ReadDurationMilliseconds(JToken source, string propertyName)
+        {
+            JToken value = source?[propertyName];
+            return value == null || value.Type == JTokenType.Null
+                ? (double?)null
+                : value.Value<double>() / 1_000_000d;
         }
 
         private static bool TryNormalizeBaseUrl(string raw, out string baseUrl, out string error)

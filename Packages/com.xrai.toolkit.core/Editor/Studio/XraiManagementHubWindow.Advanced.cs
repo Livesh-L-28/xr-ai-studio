@@ -235,7 +235,10 @@ namespace XRAI.Toolkit.Studio.Editor
             _content.Add(new Label("Runtime recorded tokens: " + (tracker?.GetTotalTokens() ?? 0)));
             _content.Add(new Label("Runtime estimated cost USD: " + (tracker?.GetTotalCostUsd() ?? 0)));
             foreach (var record in (tracker?.GetRecords() ?? Array.Empty<XRAI.Toolkit.Runtime.Providers.TokenUsageRecord>()).Reverse().Take(20))
-                _content.Add(new Label(ToolkitDiagnosticRegistry.RedactSensitive(record.ProviderId + " | " + record.Model + " | tokens=" + record.TotalTokens + " | ms=" + record.LatencyMs)));
+                _content.Add(new Label(ToolkitDiagnosticRegistry.RedactSensitive(record.ProviderId + " | " + record.Model + " | tokens=" + record.TotalTokens +
+                    " | total_ms=" + record.LatencyMs + " | load_ms=" + (record.ModelLoadDurationMs?.ToString("F1") ?? "n/a") +
+                    " | prompt_ms=" + (record.PromptEvaluationDurationMs?.ToString("F1") ?? "n/a") +
+                    " | generation_ms=" + (record.GenerationDurationMs?.ToString("F1") ?? "n/a"))));
             _content.Add(new Button(() => RebuildContent()) { text = "Refresh Actual Runtime Records" });
         }
 

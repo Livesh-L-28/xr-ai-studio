@@ -267,3 +267,15 @@ The final clean install, Windows and Android package gates are validated for thi
 
 
 Final exact-package PlayMode result: on source commit `279dae02ff8aec9cf134d732edae0b304c2d539f`, core UPM SHA `d046947c838bd07a6e2a78c9d8ab67cb7e5751ec935d12b8c8766d659355c483`, the clean-project full PlayMode suite passed 9/9 with zero skips. Evidence `ReleaseValidation/current/evidence/playmode-final-package-20261229-120624`.
+
+## Current execution update 2026-12-29 — live Ollama diagnosis and candidate regression
+
+The live timeout investigation ran against the installed local Ollama service without changing model choice or timeout values. Direct cold qwen3:4b `/api/chat` completed in 12.58 s: Ollama reported 9.12 s model load, 0.114 s prompt evaluation, and 3.25 s generation (313 tokens). The exact previously failing two-request Qwen Unity test then passed in isolation (1/1). A separate protected Unity test process targeting `C:\AC_Remote_XR\Unity` was observed during this investigation; it was left untouched.
+
+`OllamaLlmProvider` now parses Ollama load, prompt-evaluation, and generation durations for streaming and non-streaming responses. `WorkflowRunner` exposes them in `WorkflowExecutionResult`; token/latency records and Monitoring & Diagnostics display the component durations. A local HTTP contract test verifies ns-to-ms conversion. The live Qwen test asserts telemetry propagation in both modes. Deadlines and model settings were not increased or replaced.
+
+Exact candidate core UPM archive: `ReleaseValidation/current/packages/com.xrai.toolkit.core-0.1.0-telemetry-live-20261229.tgz`, SHA256 `282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895`. In isolated project `CleanUnityProject-TelemetryLive`, full EditMode passed 312/312, zero failures/skips (52.24 s); full PlayMode passed 9/9, zero failures/skips. Live Qwen passed 1/1 with first call 4.624 s load, 0.124 s prompt evaluation, 2.475 s generation and second call 0.029 s load, 0.042 s prompt evaluation, 2.196 s generation. The prior seven failures did not reproduce with this run; their exact cause is not established, so keep the prior failure evidence and do not claim a proven root cause.
+
+The same archive produced a Windows x64 player (Unity exit 0, 42.51 s) and an Android ARM64 IL2CPP APK (Unity exit 0, 155.89 s, 28,364,678 bytes, SHA256 `89ae9e6a62a76d78d473d1e7f29dd635341d92404fc594d63dff6b6aa557f2d9`; six ARM64 native libraries and APK CRC verified). No physical Android/XR device execution. Python tooling tests passed 23/23. Detailed entries are in `Documentation/CURRENT_ACCEPTANCE.json`.
+
+These are fresh package regression and platform results, not completion of the 124/13/17/4 functional acceptance. The ledger remains at zero fully accepted capabilities and production-ready remains false. The candidate source edits are uncommitted; both user prefab edits remain untouched. No package release or GitHub push occurred.

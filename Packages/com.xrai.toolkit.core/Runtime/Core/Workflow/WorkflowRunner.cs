@@ -48,6 +48,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string MemorySummary { get; set; } = string.Empty;
         public int PromptTokens { get; set; }
         public int CompletionTokens { get; set; }
+        public double? ModelLoadDurationMs { get; set; }
+        public double? PromptEvaluationDurationMs { get; set; }
+        public double? GenerationDurationMs { get; set; }
         public double TotalDurationMs { get; set; }
         public StructuredAiPayload StructuredPayload { get; set; }
         public byte[] SynthesizedAudioWav { get; set; }
@@ -669,6 +672,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 ? await streamingProvider.QueryStreamingAsync(req, onTokenDelta, cancellationToken).ConfigureAwait(false)
                 : await provider.QueryAsync(req, cancellationToken).ConfigureAwait(false);
             llmSw.Stop();
+            result.ModelLoadDurationMs = resp?.ModelLoadDurationMs;
+            result.PromptEvaluationDurationMs = resp?.PromptEvaluationDurationMs;
+            result.GenerationDurationMs = resp?.GenerationDurationMs;
 
             if (provider is OllamaLlmProvider ol)
             {
@@ -691,7 +697,10 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 llmNode.Model ?? "unknown",
                 result.PromptTokens,
                 result.CompletionTokens,
-                llmSw.Elapsed.TotalMilliseconds);
+                llmSw.Elapsed.TotalMilliseconds,
+                result.ModelLoadDurationMs,
+                result.PromptEvaluationDurationMs,
+                result.GenerationDurationMs);
 
             if (resp != null && !string.IsNullOrEmpty(resp.RequestId) && !string.Equals(resp.RequestId, requestId, StringComparison.Ordinal))
             {

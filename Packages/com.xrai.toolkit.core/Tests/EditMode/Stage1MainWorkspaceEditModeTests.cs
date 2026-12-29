@@ -169,6 +169,10 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             // 1. Explain AI in two sentences (streaming)
             WorkflowExecutionResult r1 = Task.Run(() => WorkflowRunner.ExecuteAsync(graph, "Explain artificial intelligence in two sentences.")).GetAwaiter().GetResult();
             Assert.IsTrue(r1.Succeeded, r1.ErrorMessage);
+            Assert.IsNotNull(r1.ModelLoadDurationMs, "Ollama must report model loading separately from request latency.");
+            Assert.IsNotNull(r1.PromptEvaluationDurationMs, "Ollama must report prompt evaluation separately from generation.");
+            Assert.IsNotNull(r1.GenerationDurationMs, "Ollama must report generation duration.");
+            Console.WriteLine($"XRAI_OLLAMA_TIMING model={llm.Model} load_ms={r1.ModelLoadDurationMs:F1} prompt_ms={r1.PromptEvaluationDurationMs:F1} generation_ms={r1.GenerationDurationMs:F1} total_ms={r1.TotalDurationMs:F1}");
             Assert.IsFalse(r1.Answer.Contains("<think>", StringComparison.OrdinalIgnoreCase));
             Assert.IsFalse(r1.Answer.Contains("</think>", StringComparison.OrdinalIgnoreCase));
             Assert.IsFalse(string.IsNullOrWhiteSpace(r1.Answer));
@@ -177,6 +181,9 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             llm.Streaming = false;
             WorkflowExecutionResult r2 = Task.Run(() => WorkflowRunner.ExecuteAsync(graph, "What is 15 multiplied by 12? Reply with the number.")).GetAwaiter().GetResult();
             Assert.IsTrue(r2.Succeeded, r2.ErrorMessage);
+            Assert.IsNotNull(r2.ModelLoadDurationMs, "Non-streaming Ollama responses must report model loading duration.");
+            Assert.IsNotNull(r2.GenerationDurationMs, "Non-streaming Ollama responses must report generation duration.");
+            Console.WriteLine($"XRAI_OLLAMA_TIMING model={llm.Model} load_ms={r2.ModelLoadDurationMs:F1} prompt_ms={r2.PromptEvaluationDurationMs:F1} generation_ms={r2.GenerationDurationMs:F1} total_ms={r2.TotalDurationMs:F1}");
             Assert.AreNotEqual(r1.RequestId, r2.RequestId);
             Assert.AreEqual("What is 15 multiplied by 12? Reply with the number.", r2.SubmittedQuestion);
             StringAssert.Contains("180", r2.Answer);
