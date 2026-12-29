@@ -1525,119 +1525,204 @@
       "name": "AI Model Manager",
       "functional_acceptance": "Discover actual model availability/capabilities; select/configure models, persist/reload, execute inference and diagnose missing/incompatible models.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M02",
       "name": "Provider Manager",
       "functional_acceptance": "Configure local/cloud endpoints and credential variable names; execute actual health/discovery/generation; persist/reload routing/fallback; display failures honestly.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M03",
       "name": "Knowledge Base & RAG Manager",
       "functional_acceptance": "Ingest all supported document formats, configure embeddings/chunking/retrieval/reranking, persist collections, filter/index/query/delete/version/reindex and inspect citations.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M04",
       "name": "Agent Manager",
       "functional_acceptance": "Create/configure reusable roles,providers,memory,supervision and budgets; execute actual multi-agent runs, inspect traces and handle approval/failure/cancellation.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M05",
       "name": "Tools & MCP Manager",
       "functional_acceptance": "Register/configure/discover REST,C#,Unity,DB,webhook,MCP tools; manage schemas/allowlists/approval, execute permitted tools and inspect audit/failures.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M06",
       "name": "Scene & XR Context Manager",
       "functional_acceptance": "Register/bind scene objects,safe state,selection,spatial/XR context; persist configuration; inspect live context and adapter lifecycle/failure.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M07",
       "name": "Memory Manager",
       "functional_acceptance": "Inspect/edit/export/delete real session and persistent memory; manage semantic/episodic/user context,budgets,summaries and isolation.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M08",
       "name": "Voice & Audio Manager",
       "functional_acceptance": "Configure/install optional STT/TTS,models,devices,VAD/PTT/streaming/output; execute actual audio, cancel/interrupt, persist settings and diagnose unavailable hardware.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M09",
       "name": "Vision & Multimodal Manager",
       "functional_acceptance": "Configure/capture image,camera,video inputs and actual detection/classification/segmentation/OCR/VLM providers; execute and inspect grounded outputs/failures.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M10",
       "name": "System Prompt & Structured Output Manager",
       "functional_acceptance": "Create/edit/version/persist prompts and structured schemas; execute actual generation/validation and show malformed/unsafe output decisions.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M11",
       "name": "Evaluation Manager",
       "functional_acceptance": "Create/import datasets,configure comparisons/metrics,execute evaluations,inspect/export results and failures with model/prompt/data provenance.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M12",
       "name": "Monitoring & Diagnostics Manager",
       "functional_acceptance": "Inspect actual requests/traces,latency,tokens,cost/resources,service errors and audit; filter/export redacted diagnostics and confirm recovery.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M13",
       "name": "Deployment Manager",
       "functional_acceptance": "Configure/persist deployment constraints/platforms/endpoints/budgets/versions; validate deployment and build artifacts, diagnose incompatible configuration.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M14",
       "name": "AI Service Manager",
       "functional_acceptance": "Detect hardware/dependencies/models; provision isolated services,configure ports,own start/stop/health/recovery and persist reproducible installation settings.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M15",
       "name": "Workflow & Template Manager",
       "functional_acceptance": "Create/edit/validate/save/reload/reuse/run workflows and all13 original templates; preserve typed ports and real provider/service bindings.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M16",
       "name": "Reusable Configuration Profile Manager",
       "functional_acceptance": "Create/edit/validate/save/reload/apply reusable versioned provider,memory,knowledge,scene,voice,action,deployment profiles with effective-value diagnostics.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "M17",
       "name": "Security & Governance Manager",
       "functional_acceptance": "Configure permissions,credentials,retention/redaction/rate limits/injection boundaries; test denied/approved/revoked access,inspect audit and safely recover.",
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Named navigation surface and tab opens; functional acceptance remains pending."
+        }
+      ]
     }
   ],
   "development_approaches": [
@@ -1645,8 +1730,17 @@
       "id": "P01",
       "name": "Quick Builder",
       "functional_acceptance": "Create a real configured application,generate components/workflow,execute intended features,edit configuration,save/reopen and reuse in another scene/project; preserve credentials as environment references.",
-      "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
-      "current_evidence": []
+      "status": "IMPLEMENTED_PARTIALLY_VERIFIED_ACCEPTANCE_PENDING",
+      "current_evidence": [
+        {
+          "run_id": "builder-manager-recheck-20261229-115814",
+          "scope": "Template-backed application asset create, reload, explicit provider/model/prompt settings persist, path/duplicate guards. Live application execution and reuse across scenes/projects remain pending."
+        },
+        {
+          "run_id": "builder-manager-final-20261229-115954",
+          "scope": "Same Quick Builder asset creation/configuration persistence and path-protection checks on normalized final source. Live provider execution/reuse across scenes remain pending."
+        }
+      ]
     },
     {
       "id": "P02",
@@ -1782,6 +1876,34 @@
       "skipped": 0,
       "result": "FAILED_MODEL_TIMEOUT",
       "evidence": "ReleaseValidation/current/evidence/sdk-focused-20261229-112838"
+    },
+    {
+      "run_id": "builder-manager-recheck-20261229-115814",
+      "source_archive_sha256": "a26cc9004f9281522f1080a5be87b43280d68538e0132adba66e70b4266c71a2",
+      "scope": "Quick Builder reusable application asset creation/save/reload/configuration/path guards; all 17 accepted manager names visible and HubTab views open.",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/builder-manager-recheck-20261229-115814"
+    },
+    {
+      "run_id": "builder-manager-compile-20261229-115653",
+      "scope": "Initial Quick Builder package compile; missing System.IO import. Superseded by successful normalized source run.",
+      "result": "FAILED_COMPILE",
+      "evidence": "ReleaseValidation/current/evidence/builder-manager-20261229-115653"
+    },
+    {
+      "run_id": "builder-manager-final-20261229-115954",
+      "source_archive_sha256": "d046947c838bd07a6e2a78c9d8ab67cb7e5751ec935d12b8c8766d659355c483",
+      "scope": "Normalized final Quick Builder application asset persistence and all-17 named manager surface/tab checks.",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/builder-manager-final-20261229-115954"
     }
   ]
 }

@@ -35,16 +35,25 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
         }
 
         [Test]
-        public void ManagementHub_InstantiatesAndExercisesAllElevenTabs()
+        public void ManagementHub_ExposesAllSeventeenNamedSurfacesAndOpensEveryTab()
         {
             var win = ScriptableObject.CreateInstance<XraiManagementHubWindow>();
             try
             {
                 win.CreateGUI();
-                foreach (XraiManagementHubWindow.HubTab tab in Enum.GetValues(typeof(XraiManagementHubWindow.HubTab)))
+                string[] expected =
                 {
+                    "1. AI Model Manager", "2. Provider Manager", "3. Knowledge Base & RAG",
+                    "4. Agent Manager", "5. Tools & MCP", "6. Scene & XR Context",
+                    "7. Memory Manager", "8. Voice & Audio", "9. Vision & Multimodal",
+                    "10. System Prompt & Structured Output", "11. Evaluation Manager",
+                    "12. Monitoring & Diagnostics", "13. Deployment Manager", "14. AI Service Manager",
+                    "15. Workflow & Template", "16. Reusable Config Profiles", "17. Security & Governance"
+                };
+                var labels = win.rootVisualElement.Query<Button>().ToList().Select(button => button.text).ToList();
+                foreach (string label in expected) CollectionAssert.Contains(labels, label, "Missing named management surface: " + label);
+                foreach (XraiManagementHubWindow.HubTab tab in Enum.GetValues(typeof(XraiManagementHubWindow.HubTab)))
                     Assert.DoesNotThrow(() => XraiManagementHubWindow.ShowTab(tab), $"Failed opening HubTab '{tab}'");
-                }
             }
             finally
             {

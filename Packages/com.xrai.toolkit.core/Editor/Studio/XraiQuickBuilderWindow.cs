@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 using XRAI.Toolkit.Runtime.Configuration;
@@ -211,15 +212,50 @@ namespace XRAI.Toolkit.Studio.Editor
                 "Save reusable XR AI Studio Application Asset");
             if (string.IsNullOrWhiteSpace(path)) return;
 
+            try
+            {
+                var asset = CreateApplicationAssetAtPath(tpl, path);
+                Selection.activeObject = asset;
+                _statusMessage = $"Created XraiApplicationAsset at {path}.";
+            }
+            catch (Exception ex)
+            {
+                _statusMessage = "Application asset was not created: " + ex.Message;
+            }
+        }
+
+        /// <summary>Creates a reusable, template-backed application asset at a caller-selected project path.</summary>
+        public static XraiApplicationAsset CreateApplicationAssetAtPath(ApplicationTemplateDefinition template, string assetPath)
+        {
+            if (template == null || string.IsNullOrWhiteSpace(template.TemplateId) || string.IsNullOrWhiteSpace(assetPath))
+                throw new ArgumentException("An available registered template and an Assets-relative path are required.");
+            if (!assetPath.StartsWith("Assets/", StringComparison.Ordinal) || assetPath.Contains("..") ||
+                !assetPath.EndsWith(".asset", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("Application assets must use a project-relative Assets/*.asset path.");
+            if (!ApplicationTemplateRegistry.TryGet(template.TemplateId, out var registered) || !registered.IsAvailable)
+                throw new InvalidOperationException("The requested application template is not registered and available.");
+            if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath) != null)
+                throw new InvalidOperationException("An asset already exists at the requested path.");
+            string directory = Path.GetDirectoryName(assetPath)?.Replace('\\', '/');
+            if (string.IsNullOrWhiteSpace(directory) || !AssetDatabase.IsValidFolder(directory))
+                throw new InvalidOperationException("Create the destination Assets folder before creating the application.");
+
             var asset = ScriptableObject.CreateInstance<XraiApplicationAsset>();
-            asset.DisplayName = tpl.DisplayName;
-            asset.TemplateId = tpl.TemplateId;
-            asset.Description = tpl.Description;
-            asset.EmbeddedWorkflowJson = ApplicationTemplateRegistry.Build(tpl.TemplateId).ToJson();
-            AssetDatabase.CreateAsset(asset, path);
-            AssetDatabase.SaveAssets();
-            Selection.activeObject = asset;
-            _statusMessage = $"Created XraiApplicationAsset at {path}.";
+            try
+            {
+                asset.DisplayName = registered.DisplayName;
+                asset.TemplateId = registered.TemplateId;
+                asset.Description = registered.Description;
+                asset.EmbeddedWorkflowJson = ApplicationTemplateRegistry.Build(registered.TemplateId).ToJson();
+                AssetDatabase.CreateAsset(asset, assetPath);
+                AssetDatabase.SaveAssets();
+                return asset;
+            }
+            catch
+            {
+                if (asset != null) UnityEngine.Object.DestroyImmediate(asset);
+                throw;
+            }
         }
     }
 }
