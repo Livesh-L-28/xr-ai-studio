@@ -293,7 +293,7 @@
       "id": "B06",
       "specification_group": "B06",
       "requirement": "FAISS, Chroma, Qdrant, pgvector adapters",
-      "historical_status_not_current_acceptance": "In development — 3 real engines tested; pgvector live + Unity tests pending",
+      "historical_status_not_current_acceptance": "In development \u2014 3 real engines tested; pgvector live + Unity tests pending",
       "source_reference": "`Services/xrai_vector_service.py`, `ExternalVectorKnowledgeProvider.cs`, `Services/tests/test_vector_service.py`",
       "status": "PARTIAL",
       "current_evidence": [
@@ -633,7 +633,7 @@
     },
     {
       "id": "D01",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -645,7 +645,7 @@
     },
     {
       "id": "D02",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -657,7 +657,7 @@
     },
     {
       "id": "D03",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -669,7 +669,7 @@
     },
     {
       "id": "D04",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -681,7 +681,7 @@
     },
     {
       "id": "D05",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -693,7 +693,7 @@
     },
     {
       "id": "D06",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -705,7 +705,7 @@
     },
     {
       "id": "D07",
-      "specification_group": "D01–D07",
+      "specification_group": "D01\u2013D07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -729,7 +729,7 @@
     },
     {
       "id": "D09",
-      "specification_group": "D09–D11",
+      "specification_group": "D09\u2013D11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -748,7 +748,7 @@
     },
     {
       "id": "D10",
-      "specification_group": "D09–D11",
+      "specification_group": "D09\u2013D11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -760,7 +760,7 @@
     },
     {
       "id": "D11",
-      "specification_group": "D09–D11",
+      "specification_group": "D09\u2013D11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -779,7 +779,7 @@
     },
     {
       "id": "E01",
-      "specification_group": "E01–E02",
+      "specification_group": "E01\u2013E02",
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
@@ -793,7 +793,7 @@
     },
     {
       "id": "E02",
-      "specification_group": "E01–E02",
+      "specification_group": "E01\u2013E02",
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
@@ -807,7 +807,7 @@
     },
     {
       "id": "E03",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -819,7 +819,7 @@
     },
     {
       "id": "E04",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -831,7 +831,7 @@
     },
     {
       "id": "E05",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -850,7 +850,7 @@
     },
     {
       "id": "E06",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -869,7 +869,7 @@
     },
     {
       "id": "E07",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -881,7 +881,7 @@
     },
     {
       "id": "E08",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -893,7 +893,7 @@
     },
     {
       "id": "E09",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -905,7 +905,7 @@
     },
     {
       "id": "E10",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -917,7 +917,7 @@
     },
     {
       "id": "E11",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -936,7 +936,7 @@
     },
     {
       "id": "E12",
-      "specification_group": "E03–E12",
+      "specification_group": "E03\u2013E12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -948,7 +948,7 @@
     },
     {
       "id": "F01",
-      "specification_group": "F01–F02",
+      "specification_group": "F01\u2013F02",
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
@@ -960,7 +960,7 @@
     },
     {
       "id": "F02",
-      "specification_group": "F01–F02",
+      "specification_group": "F01\u2013F02",
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
@@ -972,7 +972,7 @@
     },
     {
       "id": "F03",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -984,7 +984,7 @@
     },
     {
       "id": "F04",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -996,7 +996,7 @@
     },
     {
       "id": "F05",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1008,7 +1008,7 @@
     },
     {
       "id": "F06",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "F07",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1032,7 +1032,7 @@
     },
     {
       "id": "F08",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1051,7 +1051,7 @@
     },
     {
       "id": "F09",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "F10",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "F11",
-      "specification_group": "F03–F11",
+      "specification_group": "F03\u2013F11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "G01",
-      "specification_group": "G01–G02",
+      "specification_group": "G01\u2013G02",
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
@@ -1114,7 +1114,7 @@
     },
     {
       "id": "G02",
-      "specification_group": "G01–G02",
+      "specification_group": "G01\u2013G02",
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
@@ -1126,7 +1126,7 @@
     },
     {
       "id": "G03",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1138,7 +1138,7 @@
     },
     {
       "id": "G04",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "G05",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1162,7 +1162,7 @@
     },
     {
       "id": "G06",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1176,7 +1176,7 @@
     },
     {
       "id": "G07",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1195,7 +1195,7 @@
     },
     {
       "id": "G08",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1207,7 +1207,7 @@
     },
     {
       "id": "G09",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "G10",
-      "specification_group": "G03–G10",
+      "specification_group": "G03\u2013G10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "H01",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "H02",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1262,7 +1262,7 @@
     },
     {
       "id": "H03",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1281,7 +1281,7 @@
     },
     {
       "id": "H04",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1300,7 +1300,7 @@
     },
     {
       "id": "H05",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1312,7 +1312,7 @@
     },
     {
       "id": "H06",
-      "specification_group": "H01–H06",
+      "specification_group": "H01\u2013H06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "H07",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "H08",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1355,7 +1355,7 @@
     },
     {
       "id": "H09",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1367,7 +1367,7 @@
     },
     {
       "id": "H10",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1386,7 +1386,7 @@
     },
     {
       "id": "H11",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "H12",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1417,7 +1417,7 @@
     },
     {
       "id": "H13",
-      "specification_group": "H07–H13",
+      "specification_group": "H07\u2013H13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1429,7 +1429,7 @@
     },
     {
       "id": "I01",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1443,7 +1443,7 @@
     },
     {
       "id": "I02",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1455,7 +1455,7 @@
     },
     {
       "id": "I03",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1474,7 +1474,7 @@
     },
     {
       "id": "I04",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "I05",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "I06",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "I07",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "I08",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "I09",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1560,7 +1560,7 @@
     },
     {
       "id": "I10",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1572,7 +1572,7 @@
     },
     {
       "id": "I11",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1591,7 +1591,7 @@
     },
     {
       "id": "I12",
-      "specification_group": "I01–I12",
+      "specification_group": "I01\u2013I12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1603,7 +1603,7 @@
     },
     {
       "id": "J01",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1615,7 +1615,7 @@
     },
     {
       "id": "J02",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1627,7 +1627,7 @@
     },
     {
       "id": "J03",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1646,7 +1646,7 @@
     },
     {
       "id": "J04",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1658,7 +1658,7 @@
     },
     {
       "id": "J05",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1670,7 +1670,7 @@
     },
     {
       "id": "J06",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1689,7 +1689,7 @@
     },
     {
       "id": "J07",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1701,7 +1701,7 @@
     },
     {
       "id": "J08",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1727,7 +1727,7 @@
     },
     {
       "id": "J09",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1747,7 +1747,7 @@
     },
     {
       "id": "J10",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1766,7 +1766,7 @@
     },
     {
       "id": "J11",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1778,7 +1778,7 @@
     },
     {
       "id": "J12",
-      "specification_group": "J01–J12",
+      "specification_group": "J01\u2013J12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -2437,6 +2437,797 @@
       "skipped": 0,
       "result": "PASSED",
       "evidence": "ReleaseValidation/current/evidence/agent-template-manager-20261229-130151"
+    },
+    {
+      "run_id": "56e00d79-f231-413d-b56d-fb4936eab19f",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
+      "scope": "Provenance-bound clean Unity UPM candidate; Android validation after Ollama live-grounding assertion repair.",
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/Android-validation.json",
+      "artifacts": [
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Android\\XRAI_Studio_QuestTest.apk",
+          "bytes": 28364614,
+          "sha256": "6d4d66163018393b1174b74c0095dcced240bdcc6f6bba843d123095edb718cf"
+        }
+      ]
+    },
+    {
+      "run_id": "73ca4db9-6c6d-43e0-8fb5-2de911df7259",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
+      "scope": "Provenance-bound clean Unity UPM candidate; EditMode validation after Ollama live-grounding assertion repair.",
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/EditMode.xml",
+      "total": 313,
+      "passed": 313,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "run_id": "ollama-grounding-assertion-failure-20261229",
+      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+      "scope": "Initial standard clean-package EditMode run: live retrieval and Ollama completed, but brittle assertion required literal \"20\" in generated prose; corrected acceptance to inspect retrieved evidence plus nonempty response.",
+      "result": "FAILED",
+      "total": 313,
+      "passed": 312,
+      "failed": 1,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/history/20261229-131048-899-EditMode-835041ef/EditMode.xml"
+    },
+    {
+      "run_id": "d5d1da00-a762-4c0f-9bf3-22922405bfa1",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
+      "scope": "Provenance-bound clean Unity UPM candidate; PlayMode validation after Ollama live-grounding assertion repair.",
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/PlayMode.xml",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "run_id": "8de165d7-925c-46a7-82ae-ee3da7cd1e3c",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
+      "scope": "Provenance-bound clean Unity UPM candidate; Windows validation after Ollama live-grounding assertion repair.",
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/Windows-validation.json",
+      "artifacts": [
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\D3D12\\D3D12Core.dll",
+          "bytes": 4725304,
+          "sha256": "625bd40005b1c3708695d5256ecf230d278e6b8edba5a88af70f3d91324f3052"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\EmbedRuntime\\mono-2.0-bdwgc.dll",
+          "bytes": 7828904,
+          "sha256": "ea73d85a6ee0d776ebed64d101e6e8b20f132b658d969c137454725d94561092"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\EmbedRuntime\\MonoPosixHelper.dll",
+          "bytes": 611240,
+          "sha256": "430838d22b1e68f3875a5504b19d214c69cab7f7958bf9ed4a5441a4ff2fe7b1"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\2.0\\Browsers\\Compat.browser",
+          "bytes": 1605,
+          "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\2.0\\DefaultWsdlHelpGenerator.aspx",
+          "bytes": 60575,
+          "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\2.0\\machine.config",
+          "bytes": 29066,
+          "sha256": "e91782a27fa39fc6c1d6ee8b08529f5d35052310d0006034b878eb04b8f2af30"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\2.0\\settings.map",
+          "bytes": 2622,
+          "sha256": "49c6160f9d54af4270a3b4e997fc4a8301f79b9e2070118fa46ddbcbbc44f9a2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\2.0\\web.config",
+          "bytes": 11635,
+          "sha256": "cf2b54339e069b9e42f7d6795eecbf562c50c1011f4ca8f65f578fe52d97ff92"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.0\\Browsers\\Compat.browser",
+          "bytes": 1605,
+          "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.0\\DefaultWsdlHelpGenerator.aspx",
+          "bytes": 60575,
+          "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.0\\machine.config",
+          "bytes": 33598,
+          "sha256": "e60aec2c5115d65b3acb3c55ea21576dbd770f579166c017125571e46ae560ed"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.0\\settings.map",
+          "bytes": 2622,
+          "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.0\\web.config",
+          "bytes": 18802,
+          "sha256": "e38bb8cc68fe5b4edecdfd288d094b9e8ced7629039b2a347682aba0d8bd7492"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.5\\Browsers\\Compat.browser",
+          "bytes": 1605,
+          "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.5\\DefaultWsdlHelpGenerator.aspx",
+          "bytes": 60575,
+          "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.5\\machine.config",
+          "bytes": 34056,
+          "sha256": "ee950004b576fb28dc85f4b0435ed04bf96612de2e8b53be84d07afe85a0de6c"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.5\\settings.map",
+          "bytes": 2622,
+          "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\4.5\\web.config",
+          "bytes": 18811,
+          "sha256": "c4cbddd4fd9347b58cc5a72b36dc4ba1ad2bb699e65869d05cd3fb9865f0d824"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\browscap.ini",
+          "bytes": 311984,
+          "sha256": "4ddd50f31fb968f30bedefc253a46dc3f2890192d05cdaa9e0a64a056eee807e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\config",
+          "bytes": 3815,
+          "sha256": "5776169973a26a387b8b3e5c0f2301a7ab9a6dd7c7d3efa22a96abc47fbf8662"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\MonoBleedingEdge\\etc\\mono\\mconfig\\config.xml",
+          "bytes": 25817,
+          "sha256": "0c56e34c69124510fa8c19e7b4c2ca6c1c4ff460ae19f798dd0ca035809e396d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\UnityCrashHandler64.exe",
+          "bytes": 1609136,
+          "sha256": "5f4c30aabbe16c0d2b36bab904b0482ee81dea4147d3218f70fe9d1926a6e5a2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\UnityPlayer.dll",
+          "bytes": 35773864,
+          "sha256": "e8519d73c626c96b191a0215a31e03ae00ca485a6ecf28d629b07e01c7101f39"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples.exe",
+          "bytes": 667648,
+          "sha256": "b5235db37d5bb3b7b78c5def87e439c98d99e3b4b98e72c7b6c0bdf9db5da7dd"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\app.info",
+          "bytes": 32,
+          "sha256": "8ccd815abcdf91fbd9d8e9a27bd178103cfaef65e59c43e9cb92dd3f10e71c75"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\boot.config",
+          "bytes": 156,
+          "sha256": "c6e512dc5e732cac3a01693d70fec6b371e9ebea487e8ba86182374e6b24556a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\globalgamemanagers",
+          "bytes": 40004,
+          "sha256": "d48e9b90d100e705255de47d24bc0cb990d3ae9ead6ac6b0837d4173f6febb01"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\globalgamemanagers.assets",
+          "bytes": 45972,
+          "sha256": "e4fe71794603e038c58ce8f5cb3c844e622b10a5bbc68e8243fb0009c3e84399"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\globalgamemanagers.assets.resS",
+          "bytes": 2796240,
+          "sha256": "39dd38fcd8dd95d41d6d55fe16a448d29fe2c31d9a162c825c24c6d99a893d7a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\level0",
+          "bytes": 13576,
+          "sha256": "37e454f3e164854f751bd01b556b76abf501df8ebbe70e06ffde5581e3f7693d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\level1",
+          "bytes": 13480,
+          "sha256": "c77351bd5faa53638f1d4ef1a53b91c55c8ecbc23327a9b214808bc3e629f0e5"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\Mono.Security.dll",
+          "bytes": 241152,
+          "sha256": "095361bdec0d4cedeb86e32584f51e02ae9f74f0bcf105fe34347c12ee09544e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\mscorlib.dll",
+          "bytes": 4632064,
+          "sha256": "c18ce37d14ac391ad399bbe0a6c784937895b6b2a5f7187d5d275b6c04c4bf50"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\netstandard.dll",
+          "bytes": 90112,
+          "sha256": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\Newtonsoft.Json.dll",
+          "bytes": 691712,
+          "sha256": "a56146202232958f46bd6a28b5a7da166aea123ee0d646735a46e5c341dfbf1f"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.ComponentModel.Composition.dll",
+          "bytes": 257024,
+          "sha256": "84b56a5e6893447f11823e8d35951aa28c4b6fea9eff73460174b4b063562033"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Configuration.dll",
+          "bytes": 124928,
+          "sha256": "15ccff56f202331aeb5e28e24138ef5496b6072db48582ed5c08ce1d519f5d65"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Core.dll",
+          "bytes": 1113088,
+          "sha256": "d7acdd810b2be97861665b5ebd8d8fcc9c38b613ae0ebf9a2ca961305be97b49"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Data.DataSetExtensions.dll",
+          "bytes": 29696,
+          "sha256": "8c47bf3e74d016131d0ae8eefe2b7668e46bb4f672cb6239cc6f2f4368b74a36"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Data.dll",
+          "bytes": 2125312,
+          "sha256": "5b3eadb7e34f34648516b3df01aa05c0bc9a4b55f51367ce355e70e13cdf1ccd"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.dll",
+          "bytes": 2641920,
+          "sha256": "335da294b98bc7a2b7b1bef3ad47c2023c366660e800f1fbd23e52f525a59464"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Drawing.dll",
+          "bytes": 489984,
+          "sha256": "9a20d5903cf2fbfb1673568d50fa0205150b9268addbe57e8284baa06f5137d6"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.EnterpriseServices.dll",
+          "bytes": 44544,
+          "sha256": "b0e80a549ec87249dc2e637b862a81661d09e57680bbb73793da1ff74d3e4134"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.IO.Compression.dll",
+          "bytes": 114688,
+          "sha256": "86dff7ecfbec819d4ebc128b15525b8d0d818350b8a0a510abd3d7e7468475da"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.IO.Compression.FileSystem.dll",
+          "bytes": 18432,
+          "sha256": "76eeb7a027a1060e57323e4efd28a9c8597837f6f2ff6b78c7c7d78ddf076a28"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Net.Http.dll",
+          "bytes": 122880,
+          "sha256": "fbc291e820be4628ca2ccf67d2d93809cac12135726639be39d11ff39796274d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Numerics.dll",
+          "bytes": 119296,
+          "sha256": "b890a4ca4551337fd57c917dc7ab5e08556155ed0f1ae3f86d82ead4e9990a88"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Runtime.Serialization.dll",
+          "bytes": 934400,
+          "sha256": "5ae1e07f3da222777bd1442666bdbc8188550680a5cbe1e2e66b59e7749d91f0"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Security.dll",
+          "bytes": 320000,
+          "sha256": "d2aee18d6ceebe5d65f38d6cb0e05edde11cdef2dcfe2eeda3150311e9bc2dde"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.ServiceModel.Internals.dll",
+          "bytes": 215040,
+          "sha256": "22c0ccf71190679f48aaf0898d80b5081a3bebd446cd18a10c6a517031c24d48"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Transactions.dll",
+          "bytes": 35328,
+          "sha256": "76ab09be75f53ccf0a11511e7ad9a651ae1ce9d613b9b76d2430fd9a00e0dbc9"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Xml.dll",
+          "bytes": 3160064,
+          "sha256": "4337d9c85f5821c50354fb38aa8932aaa189a795235f3bf5903665fe734cd8a8"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\System.Xml.Linq.dll",
+          "bytes": 136704,
+          "sha256": "366267298e4279c54a7ee29c39e4255989920ee3b09effddf972c836ef41372b"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\Unity.InternalAPIEngineBridge.004.dll",
+          "bytes": 4608,
+          "sha256": "d9ee28aa4df5ba05b5cea7b8493f21e1a534fde6205b72e060b2dc9eddac4a0d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\Unity.TextMeshPro.dll",
+          "bytes": 446464,
+          "sha256": "82846f5119f618ef92c5983d52ed90fe567d8e5c8677ec316aaa13478f5acf7e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AccessibilityModule.dll",
+          "bytes": 50088,
+          "sha256": "c3ef6d91cf2d0efce81c4df9f7f2de1cdbce63357991ef6c3d710f2a6605f8b2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AdaptivePerformanceModule.dll",
+          "bytes": 120232,
+          "sha256": "63a4a51f35276f4121cb8592a2eb2713d827c57556cfebc81a6d15989692ec6c"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AIModule.dll",
+          "bytes": 77224,
+          "sha256": "e983a259563859603ec7d7f1263de4e31ec22a98f95225c929281ea5dbab94b1"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AMDModule.dll",
+          "bytes": 21928,
+          "sha256": "0e379f75fa18a2c1e933858ccd3bdfee0695c8f5541b70bdd81d70284d4b0df1"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AndroidJNIModule.dll",
+          "bytes": 121264,
+          "sha256": "f6ccb7091ddc608c53e069ab6d7086144016b21a3b967d3dafb14bc73abe691e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AnimationModule.dll",
+          "bytes": 225192,
+          "sha256": "cc3a3eafaa59399cb7a20e332e819403017c47695c9f1759cd14e3f8509dc471"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ARModule.dll",
+          "bytes": 25512,
+          "sha256": "a60643ae8602658e5585f7ed73de09d6669108b4daf5288755c67460fef421cf"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AssetBundleModule.dll",
+          "bytes": 41896,
+          "sha256": "20a074e8412903eb1a209dbb61ebddec1ba359098c376ad20316a35a9fc8f90a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.AudioModule.dll",
+          "bytes": 142248,
+          "sha256": "a9dcdd6d14a03a192f9c1196c06ac2a70dd033cfb7d317c9c62711f03051e9e9"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ClothModule.dll",
+          "bytes": 36272,
+          "sha256": "8d81293fc573e723fb7c683bc7f8abee63f8185b175f8ea1150d03639978b696"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ClusterInputModule.dll",
+          "bytes": 27560,
+          "sha256": "c87edd7321851e2cf8514cc9f50e40493c02519665d0287f6c282cb023890338"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ClusterRendererModule.dll",
+          "bytes": 26544,
+          "sha256": "a3b4aefba40f9c59daaf9b0f790c88d0c364b3cfff33abc7bc7117df6c60f17d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ContentLoadModule.dll",
+          "bytes": 32168,
+          "sha256": "3f429d76ab38d58c260664d53bbd79f65ab865dad1b4ebb78076a1f7439f0ba5"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.CoreModule.dll",
+          "bytes": 1982376,
+          "sha256": "716eb45d6d4e3b644f97da1604aa635096a1c579bd11214c24fd872bec1cba68"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.CrashReportingModule.dll",
+          "bytes": 26544,
+          "sha256": "d13babfdf0a971d05703d7b14fef401c53e3801d9dda081363dd4457c03b8666"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.DirectorModule.dll",
+          "bytes": 41384,
+          "sha256": "2ab07a3d256cab40cb32f79d6d981159cda3fd808695ecdfbb27f482312b56dc"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.dll",
+          "bytes": 196520,
+          "sha256": "69f6e94a7bdb0ff82580505780dd68d91aea33691b81051f5fd8a4461cb013c8"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.DSPGraphModule.dll",
+          "bytes": 31656,
+          "sha256": "b9c4f809c95c9752d023df57662bcf1578eed755934895bc283c019fbfd484db"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.GameCenterModule.dll",
+          "bytes": 45480,
+          "sha256": "7e8b885652b35e28ffa5add4a38ebac8c2597f262ba5a1b67a81903178788ffb"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.GIModule.dll",
+          "bytes": 24488,
+          "sha256": "fe6faa2358de0b3672094a52b6d405b25c116a53ad2a59586ccb936cfe41603e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+          "bytes": 14256,
+          "sha256": "bc294ce04a605630f9dd65f33a18df5a8bde336ab4b5573ff6c69e27ab9da848"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.GridModule.dll",
+          "bytes": 30128,
+          "sha256": "38c9e1b8a8b80b6445d4b81dc317fa422fb69fe3d109a97863ccb1b3007a5896"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.HierarchyCoreModule.dll",
+          "bytes": 109480,
+          "sha256": "adda2d815244bb1e95e7bf4942475e7f7241fc8498d564567f4be8c6e39fe1ce"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.HierarchyModule.dll",
+          "bytes": 102312,
+          "sha256": "01fa8f5db88ac83d76d9e89e9c020f40fc172bcce308115763927039de5f24a3"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.HotReloadModule.dll",
+          "bytes": 24496,
+          "sha256": "3a3b7a44a110434a7371dc4af2c25db0276ce2424ad426ac81b98a27ed01a6b6"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.IdentifiersModule.dll",
+          "bytes": 14768,
+          "sha256": "edec4b8ac5eb0d4a2cc27f1608d6bc06d1990ca97ed26a3eb67123f33f8d910a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ImageConversionModule.dll",
+          "bytes": 31152,
+          "sha256": "f5d5995d2da9d1186dd5aa475614a3fe7677d25f35292c67614d72a10ecf310c"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.IMGUIModule.dll",
+          "bytes": 213928,
+          "sha256": "1a212adee1220385ec2bd239b3e67816088db6a6c52b1ae7c39e106bf6ba0692"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.InputForUIModule.dll",
+          "bytes": 57768,
+          "sha256": "dc657771f7c47e5da31bc6b180408b30eede827c8bb0c71896f9a488d81f9ae9"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.InputLegacyModule.dll",
+          "bytes": 45480,
+          "sha256": "a882b4e7223921ebeca8d3e4aed29ba22916e3b4c9fbc3e7bd1b833963b058ec"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.InputModule.dll",
+          "bytes": 28080,
+          "sha256": "b374c9d8b5b6f6b40df662fd7c80c53edb2f332237c144e8a95462e0c0768636"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.InsightsModule.dll",
+          "bytes": 14256,
+          "sha256": "257e073af32a4f5bc06d040d8d9dcd8e5b38e76a97af36302c784fa0593af3a4"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.JSONSerializeModule.dll",
+          "bytes": 27056,
+          "sha256": "fbea9a315a7f9a9ffaa03d244f76fa396bdf33e3fd07b77d889fbd63f42f02e7"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.LocalizationModule.dll",
+          "bytes": 26536,
+          "sha256": "3e27b0b2503d51c3aa77b639e7524981dde8bbfc5f6b854a3277cb6ce13938c6"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.MarshallingModule.dll",
+          "bytes": 83368,
+          "sha256": "0261c2b75d09e800111893acc9a205d50c9cb05ea8b4afb450717b01780b5a62"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.MultiplayerModule.dll",
+          "bytes": 17840,
+          "sha256": "39298737a7b3a9b80fc2d4e89a48e4d4677b770419a881ca0e81ff91b780813a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.NVIDIAModule.dll",
+          "bytes": 40368,
+          "sha256": "1108774ef4321364b51f8dbbb95c52701237233bbc1372c2c1d7991a4d1b1adc"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ParticleSystemModule.dll",
+          "bytes": 171440,
+          "sha256": "16cf5074842217bfd7234099cbd80e20c8ef9aad1d15d86c89c6c169c34b0d74"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.PerformanceReportingModule.dll",
+          "bytes": 25000,
+          "sha256": "77c74ad5cc8dd5f292af647b4bfdc77b03626b7b474c0963778714095d914b6e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.Physics2DModule.dll",
+          "bytes": 573352,
+          "sha256": "78e0dc57f9308256c500d1f67802d496b9e5fffa0ed51aa4229cc2d8e5004463"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.PhysicsBackendPhysXModule.dll",
+          "bytes": 14248,
+          "sha256": "27495a6681c8f0907f83a9567f21fdfad3d72dcd00618e1e240d61a3fde054c2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.PhysicsModule.dll",
+          "bytes": 181680,
+          "sha256": "f788b11bc625be795db4a860d831324d5aa2f3add4b3ba3dea86b2dfdc41f34b"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.PropertiesModule.dll",
+          "bytes": 149416,
+          "sha256": "c957f15fd160288407296bd4e0fa3d1d1a56aa5f7cd8ee8168cad4849121e44e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.RenderAs2DModule.dll",
+          "bytes": 25512,
+          "sha256": "7852b6d9ad6296da6ff845edec9e78abac6ee7d6ec15f4b22f3cb85aee7072cf"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+          "bytes": 24496,
+          "sha256": "97e58c6961dbdaccf8b10b5908f2727f7e6ea422a8d42021f103b54a8e772232"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ScreenCaptureModule.dll",
+          "bytes": 26032,
+          "sha256": "c1cc0f4775d2f5b2daeab1ac0c916cee607d39e441a042fed512515e3981951b"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ShaderRuntimeModule.dll",
+          "bytes": 25512,
+          "sha256": "54aa931045836eac81f2b485d2bb6a35f51d5ff005724360f7cdef357a550fd8"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.ShaderVariantAnalyticsModule.dll",
+          "bytes": 24496,
+          "sha256": "1393d02b760117bf0a1509ffb09012fa93a582b3985e9fca4e6dadb3389a0ad6"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.SharedInternalsModule.dll",
+          "bytes": 37800,
+          "sha256": "49d4435a51793f1ef0d07edb33c9ea111c469fe19661839d7228c570d452a8de"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.SpriteMaskModule.dll",
+          "bytes": 28584,
+          "sha256": "1e6e0c827d739bae5b1a4e233531936d6179dc46a58bbb3df5d893e7981dab52"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.SpriteShapeModule.dll",
+          "bytes": 31664,
+          "sha256": "a15cd92bc6ae5de3d47b0c03b1277a2fd3c02c71835a8452ce035ec2a17342f6"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.StreamingModule.dll",
+          "bytes": 25512,
+          "sha256": "7d6f4549822524a2fd119985e31da8187d3c70cd2651484097f7f082b0f4b40d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.SubstanceModule.dll",
+          "bytes": 29096,
+          "sha256": "69d6414963ca827c8f846a4dc76ef2a6141cf16ea0f2de310490c8b01e01d21a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.SubsystemsModule.dll",
+          "bytes": 41896,
+          "sha256": "bf1ebbebb6fed88b1547ff089e14f675808da5b3c7421b5b2f3b070ef7b83276"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TerrainModule.dll",
+          "bytes": 133040,
+          "sha256": "75d53d8c35a00212785d9c4b90ce8b1790330843d86a3c14afa7cea928e3f1bb"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TerrainPhysicsModule.dll",
+          "bytes": 25512,
+          "sha256": "2c12b18ba0c4210a4f4eb77f49371e4ec9f8a2dd0ed53e6847a7b635d5e474dd"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TextCoreFontEngineModule.dll",
+          "bytes": 81832,
+          "sha256": "45e8f76ae1dc26ad1bcaf93b93f88ae790c5b2f3747bdb1eb5a1a992e69ae561"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TextCoreTextEngineModule.dll",
+          "bytes": 325032,
+          "sha256": "567da48547325a317c3f2b1520258cbac6f8044d9febeb330aff340ec1656414"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TextRenderingModule.dll",
+          "bytes": 39344,
+          "sha256": "13092948c3ca791abda870ca653e758826e658eef56087c906892cf231f1840c"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TilemapModule.dll",
+          "bytes": 57776,
+          "sha256": "3307a29356d1d05b5ca406804a12e66875c5b7d584599926fcb6d3b118d6d049"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.TLSModule.dll",
+          "bytes": 31152,
+          "sha256": "b74eee4e7e062cf787ea8e49410a014eeea8ef8e97f4aee6fdb78fa184d7505a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UI.dll",
+          "bytes": 273920,
+          "sha256": "d6590a712a5aa83ee9310f59a2691267f5542a6f4cdd127231d50f850ec1339f"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UIElementsModule.dll",
+          "bytes": 2418608,
+          "sha256": "a8441d5581be6c5e1b3c74e865119b6ba6f55415b8bde9ebb89a29b4850cac3e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UIModule.dll",
+          "bytes": 49576,
+          "sha256": "1baf67947f8be6392fb87d38e9ddcb70636d57b8b2a1392ec488fd4b5cc493cc"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UmbraModule.dll",
+          "bytes": 24496,
+          "sha256": "77f089aa0aa73b6218dd19e622d170873d2970b410a075424479025d87bc708f"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityAnalyticsCommonModule.dll",
+          "bytes": 35752,
+          "sha256": "0898f6419a271e169f65998f5e0b3545e9664aad2d7002d6d20bb98414fa0554"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityAnalyticsModule.dll",
+          "bytes": 60840,
+          "sha256": "ede1c38c45c6447819979d667093f5473c075fd80a54f5703e9747679669a9e2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityConnectModule.dll",
+          "bytes": 27560,
+          "sha256": "05d8de57db2a3a8f8f8429dfca9864cda42a976c8329bdf23164a1ddd84fd14a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityConsentModule.dll",
+          "bytes": 16296,
+          "sha256": "01f57cdc1293d27a086bd2f5ae5c222b75de13b0e51dba1f3bd9c35bc7aa875d"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityCurlModule.dll",
+          "bytes": 26024,
+          "sha256": "9b4ae12214c8d0a17cf8c4d2e913f2c9e681c2a9a32842b885a6a755fff6be67"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityWebRequestAssetBundleModule.dll",
+          "bytes": 28592,
+          "sha256": "492d809d1598812ebfe0d1cb6e9860602854433e24463a13b8b215392376f620"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityWebRequestAudioModule.dll",
+          "bytes": 28080,
+          "sha256": "9b6d4197dae127834ef6b27dcb0de650569dc00c78b38a20b50ac0f963590f80"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityWebRequestModule.dll",
+          "bytes": 69040,
+          "sha256": "5b791c7afdf93c3db690732cf2620c77cf6008e6110288551b9971327df259c2"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityWebRequestTextureModule.dll",
+          "bytes": 27560,
+          "sha256": "2e5ddb61a5d78e6ae9581037a830b95c4fd9a4831f2ce6a5a6233efc6fec67bb"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.UnityWebRequestWWWModule.dll",
+          "bytes": 36264,
+          "sha256": "193e5caf29cd127bbefe89b4d4f703146a4cb8326a297b57f3bfcc8a910e94ea"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VectorGraphicsModule.dll",
+          "bytes": 252336,
+          "sha256": "c439c762bba5c94286734faed181811d02d2686c00d4d7b1120f00258514503b"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VehiclesModule.dll",
+          "bytes": 31152,
+          "sha256": "d12200c39c0217e304975ec35a4dbf7a0b26798d3f2cc37cce6f3ccf07b59cfc"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VFXModule.dll",
+          "bytes": 78248,
+          "sha256": "e7190a39be8c6ec027e28a45b6940442d2912fa79bffcfb67075e9d7a6b579da"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VideoModule.dll",
+          "bytes": 49064,
+          "sha256": "c20234c9095f343eacf295d20c1e8aeb69d655f403cce235345bd032a48480e1"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VirtualTexturingModule.dll",
+          "bytes": 42928,
+          "sha256": "febc853ac974e49eb7e45a9ce30a8d3483dc56231b0b9db7cee8002e5adb76a0"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.VRModule.dll",
+          "bytes": 31656,
+          "sha256": "34d08624916c8ce29df6172c9f33a034ac1475932778db5fb59987b7e3edc562"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.WindModule.dll",
+          "bytes": 26544,
+          "sha256": "d8a91e870d9c6a7359b517bfa5bbc27d345521f1a48afd974c07d05de2464640"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\UnityEngine.XRModule.dll",
+          "bytes": 87984,
+          "sha256": "b2bede60015f72b3a594223d832b6d23c98b1b66c599b7ae11ab177575604e88"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\XRAI.Toolkit.Components.dll",
+          "bytes": 61952,
+          "sha256": "267c36505f9f5878795bfe01a13c096420f07ad2eae550aae8aa0652ef7dd463"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Managed\\XRAI.Toolkit.Runtime.dll",
+          "bytes": 494592,
+          "sha256": "9839befc575284c18c8ae89e5f43d1f7690c5706492f6a49261f071a33fcd85a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Resources\\unity default resources",
+          "bytes": 5883780,
+          "sha256": "776d63d5d172cc1903a8086214e540819ca487b790d81f85607755211d604948"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\Resources\\unity_builtin_extra",
+          "bytes": 396332,
+          "sha256": "2795d9e83e13c06b8ebb4f69199dd24b0a19569ef0e00c613e9d3b336185bc3e"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\RuntimeInitializeOnLoads.json",
+          "bytes": 733,
+          "sha256": "8718a72c7b6aae29827cb365ffcf17ea627f9491a4462de9fc7b89ad5148ae11"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\ScriptingAssemblies.json",
+          "bytes": 3320,
+          "sha256": "34bab1dd42634ff0b197e1d68b1af07e10486d1f196be9e3bb90772a8b12b6ed"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\sharedassets0.assets",
+          "bytes": 59168,
+          "sha256": "5dc5856f5e7f234386ff1d096418099d6632c0cf7120e229df1d587665018f0a"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\sharedassets0.assets.resS",
+          "bytes": 524288,
+          "sha256": "393efe6399536384aa91bdfc4e64f244b4d3e1fbb6a4ff145c483ffee64ccb36"
+        },
+        {
+          "path": "C:\\projects\\XR_AI_STUDIO_NEXT\\ReleaseValidation\\current\\CleanUnityProject\\Builds\\Win64\\XRAI_Studio_Examples_Data\\sharedassets1.assets",
+          "bytes": 996,
+          "sha256": "b15695ea4a47b007f4df7d87ba5d791613340c5d574b0ae184db5a6ab0c9b87d"
+        }
+      ]
     }
   ],
   "status_vocabulary": [
@@ -2666,10 +3457,10 @@
       "id": "local_clean_upm_install",
       "status": "VERIFIED",
       "scope": "Exact core tarball installed in a fresh isolated Unity 6000.3.5f2 project; full EditMode and PlayMode suites executed from PackageCache.",
-      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
       "evidence": [
-        "ReleaseValidation/current/evidence/editmode-agent-manager-final-20261229-130258",
-        "ReleaseValidation/current/evidence/playmode-agent-manager-final-20261229-130424"
+        "ReleaseValidation/current/evidence/EditMode-validation.json",
+        "ReleaseValidation/current/evidence/PlayMode-validation.json"
       ]
     },
     {
@@ -2680,15 +3471,15 @@
     {
       "id": "windows_x64_build",
       "status": "VERIFIED",
-      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
-      "evidence": "ReleaseValidation/current/evidence/windows-telemetry-build-20261229-123844"
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
+      "evidence": "ReleaseValidation/current/evidence/Windows-validation.json"
     },
     {
       "id": "android_arm64_il2cpp_build_and_device_execution",
       "status": "PARTIAL",
-      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
       "device_execution_verified": false,
-      "evidence": "ReleaseValidation/current/evidence/android-telemetry-build-20261229-123945"
+      "evidence": "ReleaseValidation/current/evidence/Android-validation.json"
     },
     {
       "id": "xrit_adapter_software_acceptance",

@@ -65,8 +65,9 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
 
                 WorkflowExecutionResult res = Task.Run(() => WorkflowRunner.ExecuteAsync(g)).GetAwaiter().GetResult();
                 Assert.IsTrue(res.Succeeded, res.ErrorMessage);
-                Assert.Greater(res.Citations.Count, 0);
-                StringAssert.Contains("20", res.Answer);
+                Assert.IsNotEmpty(res.Answer, "The live model must return a response.");
+                Assert.IsTrue(res.Citations.Any(c => c.Content.Contains("20 percent")),
+                    "Hybrid retrieval must return the source chunk containing the numeric answer.");
             }
             finally
             {

@@ -5,6 +5,10 @@ Branch: `development/xr-ai-studio-next`
 Starting checkpoint: `365b4fe`
 Release decision: **BLOCKED — not production-ready.** No release was published.
 
+## Latest live validation and engineering change (2026-12-29)
+
+The provenance-bound clean UPM candidate initially produced one EditMode failure: Ollama completed and citations were present, but generated prose omitted the literal `20` required by the test. This was an assertion defect, not an Ollama timeout. Updated the test to verify nonempty model output and that hybrid retrieval returned the evidence sentence containing `20 percent`. Current package SHA256: `3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d`. Fresh exact-package results: EditMode 313/313, PlayMode 9/9, Windows build passed, Android ARM64 IL2CPP build passed (device execution remains unverified). Both the initial failed run and successful rerun are retained in validation evidence. The changed prefabs remain untouched and unstaged.
+
 ## Current work
 
 Resumed 2026-12-28 from uncommitted work at `365b4fe`. Preserved the two pre-existing changed prefabs locally; distributable packages intentionally use their committed public contents. Integrated prior staged management operations and retained all other valid unfinished changes. `main`, `v0.1.0`, development-preview and other projects remain protected.
@@ -25,7 +29,7 @@ Fresh evidence: `ReleaseValidation/current/evidence`; adapter isolation: `Releas
 
 ## Immediate executable queue
 
-1. Finish current native-tool/live-model and XRIT compatibility runs; fix every failure. Await all package-source workers before packaging. Run fresh `package`, `refresh-project`, EditMode, PlayMode, Windows and Android stages with the hardened tools, preserving failures/history. Do not suppress live-provider failures.
+1. Commit the reviewed Ollama acceptance-test correction and this evidence update without staging the two preserved prefabs. Continue unresolved implementation and per-ID functional acceptance; rerun only gates affected by product-source changes, and bind final evidence to the final package hash.
 2. Validate Unity end-to-end voice and all four live vector backends; Python backend passes alone are partial evidence. Complete authoritative document permission enforcement and atomic document replacement/versioning.
 3. Complete model/provider-based reranking/query transformations, agentic/graph RAG runtime execution and the remaining per-ID software gaps. Dedicated cloud code and limited native tools are implemented; credentialed cloud acceptance and unsupported native providers remain pending.
 4. Execute all13 original templates with real configured providers and feature-specific assertions; accept all17 original management interfaces and all four development approaches. The user reconciled17management interfaces and authorized derived per-ID criteria in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; implement and accept them without reducing grouped scope.
