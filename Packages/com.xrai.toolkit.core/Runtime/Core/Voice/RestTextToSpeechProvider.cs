@@ -17,6 +17,7 @@ namespace XRAI.Toolkit.Runtime.Voice
     public sealed class RestTextToSpeechProvider : ITextToSpeechProvider
     {
         private static readonly HttpClient SharedClient = new HttpClient();
+        private readonly HttpClient _client;
         private readonly string _endpointUrl;
         private readonly ICredentialProvider _credentialProvider;
         private readonly VoiceConfiguration _config;
@@ -26,8 +27,10 @@ namespace XRAI.Toolkit.Runtime.Voice
         public RestTextToSpeechProvider(
             string endpointUrl,
             VoiceConfiguration config = null,
-            ICredentialProvider credentialProvider = null)
+            ICredentialProvider credentialProvider = null,
+            HttpClient httpClient = null)
         {
+            _client = httpClient ?? SharedClient;
             _endpointUrl = endpointUrl ?? string.Empty;
             _config = config ?? new VoiceConfiguration();
             _credentialProvider = credentialProvider;
@@ -83,7 +86,7 @@ namespace XRAI.Toolkit.Runtime.Voice
                         }
                         reqMsg.Content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
 
-                        using (HttpResponseMessage resp = await SharedClient.SendAsync(reqMsg, cts.Token).ConfigureAwait(false))
+                        using (HttpResponseMessage resp = await _client.SendAsync(reqMsg, cts.Token).ConfigureAwait(false))
                         {
                             byte[] rawBytes = await resp.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
                             sw.Stop();
@@ -118,7 +121,7 @@ namespace XRAI.Toolkit.Runtime.Voice
                                 wavBytes = Convert.FromBase64String(b64);
                             }
 
-                            if (wavBytes == null || wavBytes.Length < 44)
+                            if (!WaveAudioValidator.IsSupportedPcm16(wavBytes))
                             {
                                 return new VoiceResult
                                 {

@@ -26,6 +26,7 @@ namespace XRAI.Toolkit.Runtime.Configuration
                 opts.EndpointUrl = profile.endpointUrl;
                 opts.Model = profile.model;
                 opts.BearerEnvVarName = profile.bearerEnvVarName;
+                opts.AzureApiVersion = profile.azureApiVersion;
                 opts.Temperature = profile.temperature;
                 opts.TopP = profile.topP;
                 opts.MaxTokens = profile.maxOutputTokens;
@@ -45,6 +46,9 @@ namespace XRAI.Toolkit.Runtime.Configuration
                     {
                         case "ollama": opts.ProviderKind = LlmProviderKind.Ollama; break;
                         case "openai_compatible": opts.ProviderKind = LlmProviderKind.OpenAiCompatible; break;
+                        case "gemini": opts.ProviderKind = LlmProviderKind.Gemini; break;
+                        case "claude": opts.ProviderKind = LlmProviderKind.Claude; break;
+                        case "azure_openai": opts.ProviderKind = LlmProviderKind.AzureOpenAi; break;
                         case "rest": opts.ProviderKind = LlmProviderKind.GenericRest; break;
                         case "mock": opts.ProviderKind = LlmProviderKind.Mock; break;
                     }
@@ -68,6 +72,7 @@ namespace XRAI.Toolkit.Runtime.Configuration
                     opts.TimeoutSeconds = node.TimeoutSeconds;
                     opts.DisableReasoning = node.DisableReasoning;
                     opts.StructuredJsonOutput = node.StructuredJsonOutput;
+                    opts.AzureApiVersion = node.AzureApiVersion;
                 }
                 if (!string.IsNullOrWhiteSpace(node.BearerEnvVarName))
                 {
@@ -94,11 +99,11 @@ namespace XRAI.Toolkit.Runtime.Configuration
             bool useNode = node != null && (node.OverrideProfileSettings || profile == null);
             string kbId = useNode ? node.KnowledgeBaseId : (!string.IsNullOrWhiteSpace(profile.knowledgeBaseId) ? profile.knowledgeBaseId : node?.KnowledgeBaseId ?? "kb-local");
             string mode = useNode ? node.RetrievalMode : (!string.IsNullOrWhiteSpace(profile.retrievalMode) ? profile.retrievalMode : "lexical");
-            string chunking = node != null && !string.IsNullOrWhiteSpace(node.ChunkingMode) ? node.ChunkingMode : "fixed";
+            string chunking = useNode ? node.ChunkingMode : (!string.IsNullOrWhiteSpace(profile?.chunkingMode) ? profile.chunkingMode : "fixed");
             int chunkSize = useNode ? node.ChunkSize : profile.chunkSizeChars;
             int chunkOverlap = useNode ? node.ChunkOverlap : profile.chunkOverlapChars;
             int topK = useNode ? node.TopK : profile.topK;
-            string emb = node != null && !string.IsNullOrWhiteSpace(node.EmbeddingModel) ? node.EmbeddingModel : (profile?.embeddingProfile != null ? profile.embeddingProfile.model : "all-minilm:22m");
+            string emb = useNode && !string.IsNullOrWhiteSpace(node.EmbeddingModel) ? node.EmbeddingModel : (profile?.embeddingProfile != null ? profile.embeddingProfile.model : "all-minilm:22m");
             return (kbId, mode, chunking, chunkSize, chunkOverlap, topK, emb);
         }
 

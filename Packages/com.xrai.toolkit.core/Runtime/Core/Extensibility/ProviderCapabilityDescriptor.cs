@@ -140,6 +140,15 @@ namespace XRAI.Toolkit.Runtime.Extensibility
                 DefaultContextWindowTokens = 8192,
                 DocumentationNote = "Works with OpenAI, LM Studio, vLLM, and llama.cpp compatible HTTP endpoints."
             });
+            foreach (var entry in new[] { ("gemini", "Gemini", "GEMINI_API_KEY"), ("claude", "Claude", "ANTHROPIC_API_KEY"), ("azure_openai", "Azure OpenAI", "AZURE_OPENAI_API_KEY") })
+                Register(new ProviderCapabilityDescriptor
+                {
+                    ProviderId = entry.Item1, DisplayName = entry.Item2, Category = XraiProviderCategory.Llm,
+                    RequiresApiKey = true, ApiKeyEnvVarName = entry.Item3, SupportsStreaming = true,
+                    SupportsStructuredOutput = true, SupportsVision = true, SupportsToolCalling = false,
+                    SupportsModelDiscovery = entry.Item1 != "azure_openai",
+                    DocumentationNote = "Native HTTP execution; configure the provider root endpoint and a supported model/deployment. Cloud live acceptance requires credentials. Structured JSON is validated locally; no JSON Schema guarantee."
+                });
             Register(new ProviderCapabilityDescriptor
             {
                 ProviderId = "generic_rest",

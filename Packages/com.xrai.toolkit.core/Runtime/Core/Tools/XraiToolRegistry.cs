@@ -21,6 +21,7 @@ namespace XRAI.Toolkit.Runtime.Tools
         public string DisplayName = string.Empty;
         public string Description = string.Empty;
         public XraiToolKind Kind = XraiToolKind.CSharpFunction;
+        public string ParametersJsonSchema = "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}";
         public bool RequiresHumanConfirmation = true;
         public bool IsAllowedByDefault;
         public int TimeoutSeconds = 15;
@@ -91,6 +92,12 @@ namespace XRAI.Toolkit.Runtime.Tools
                 if (allowed) _allowedToolIds.Add(toolId.Trim());
                 else _allowedToolIds.Remove(toolId.Trim());
             }
+        }
+
+        public bool IsExecutionAllowed(string toolId)
+        {
+            if (string.IsNullOrWhiteSpace(toolId)) return false;
+            lock (_lock) return _tools.ContainsKey(toolId) && _allowedToolIds.Contains(toolId);
         }
 
         public IReadOnlyList<XraiToolDescriptor> ListTools()

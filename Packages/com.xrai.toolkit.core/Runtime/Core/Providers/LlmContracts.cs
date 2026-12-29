@@ -10,7 +10,10 @@ namespace XRAI.Toolkit.Runtime.Providers
         Mock,
         GenericRest,
         Ollama,
-        OpenAiCompatible
+        OpenAiCompatible,
+        Gemini,
+        Claude,
+        AzureOpenAi
     }
 
     [Serializable]
@@ -30,6 +33,7 @@ namespace XRAI.Toolkit.Runtime.Providers
         public bool StructuredJsonOutput = false;
         public bool DisableReasoning = true;
         public string[] StopSequences = Array.Empty<string>();
+        public string AzureApiVersion = "2024-10-21";
         public string BearerEnvVarName = "XRAI_AI_BEARER_TOKEN";
     }
 

@@ -27,6 +27,7 @@ namespace XRAI.Toolkit.Components
         [TextArea(2, 4)] [SerializeField] private string systemPrompt = "You are a helpful XR assistant.";
         [SerializeField] private string sessionId = "sess-quick-1";
         [SerializeField] private string knowledgeBaseId = string.Empty;
+        [SerializeField] private string azureApiVersion = "2024-10-21";
         [SerializeField] private string bearerEnvVarName = "XRAI_AI_BEARER_TOKEN";
         [SerializeField] private float timeoutSeconds = 30f;
 
@@ -40,6 +41,16 @@ namespace XRAI.Toolkit.Components
         private readonly ReliableAiExecutor _executor = new ReliableAiExecutor(maxConcurrent: 1, maxQueueDepth: 8);
         private CancellationTokenSource _cts;
         private bool _isAlive = true;
+
+        public string SessionId
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(sessionId) || sessionId == "sess-quick-1")
+                    sessionId = "sess-" + Guid.NewGuid().ToString("N");
+                return sessionId;
+            }
+        }
 
         public string LastAnswer { get; private set; } = string.Empty;
         public string LastError { get; private set; } = string.Empty;
@@ -107,85 +118,160 @@ namespace XRAI.Toolkit.Components
 
         public void Ask(string question) => _ = AskAsync(question);
 
-        public Task<AiQueryResponse> AskAsync(string question) => AskAsync(question, null);
+        public Task<AiQueryResponse> AskAsync(string question) => RunRequestAsync(question, null, true);
+
+        public Task<AiQueryResponse> AskAsync(string question, System.Collections.Generic.IReadOnlyList<KnowledgeEvidence> evidence)
+            => RunRequestAsync(question, evidence, false);
 
         public void CancelActiveRequest()
         {
-            if (_cts != null && !_cts.IsCancellationRequested)
+            try { _cts?.Cancel(); }
+            catch (AggregateException) { /* A provider's cancellation callback must not prevent cleanup. */ }
+        }
+
+        private bool IsCurrent(CancellationTokenSource request) => _isAlive && this != null && ReferenceEquals(_cts, request);
+
+        private async Task<AiQueryResponse> RunRequestAsync(string question,
+            System.Collections.Generic.IReadOnlyList<KnowledgeEvidence> evidence, bool retrieveKnowledge)
+        {
+            if (!_isAlive || this == null) return new AiQueryResponse { Status = AiRequestStatus.Cancelled };
+            var previous = _cts;
+            var current = new CancellationTokenSource();
+            _cts = current;
+            IsBusy = true;
+            LastError = string.Empty;
+            try { previous?.Cancel(); }
+            catch (AggregateException) { }
+            var token = current.Token;
+            string requestSession = SessionId;
+            try
             {
-                _cts.Cancel();
+                AiQueryResponse response;
+                try
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (retrieveKnowledge)
+                    {
+                        var knowledge = GetComponent<AiKnowledgeAssistantComponent>();
+                        if (knowledge != null && knowledge.isActiveAndEnabled)
+                        {
+                            var retrieved = await AwaitRequestAsync(knowledge.RetrieveAsync(question, token), token);
+                            token.ThrowIfCancellationRequested();
+                            if (!IsCurrent(current)) throw new OperationCanceledException(token);
+                            if (retrieved == null || !retrieved.Supported || retrieved.Status != KnowledgeRetrievalStatus.Succeeded || retrieved.Evidence == null || retrieved.Evidence.Count == 0)
+                            {
+                                response = new AiQueryResponse { Status = AiRequestStatus.ClarificationRequired,
+                                    SessionId = requestSession,
+                                    ClarificationQuestion = "No supporting document evidence was found. Provide a relevant document or clarify the question." };
+                                return PublishResponse(response, current, requestSession);
+                            }
+                            evidence = retrieved.Evidence;
+                        }
+                    }
+
+                    token.ThrowIfCancellationRequested();
+                    if (!IsCurrent(current)) throw new OperationCanceledException(token);
+                    IAiAssistantProvider provider = CreateProvider();
+                    XrContextSnapshot snap = XraiToolkitServices.ContextProvider != null
+                        ? XraiToolkitServices.ContextProvider.CaptureContext(requestSession, gameObject.name, "quick_ask")
+                        : new XrContextSnapshot { SessionId = requestSession, KnowledgeBaseId = knowledgeBaseId };
+                    if (snap == null) throw new InvalidOperationException("Context provider returned no snapshot.");
+                    var prior = SessionMemoryStore.GetTurns(requestSession);
+                    if (prior.Count > 0)
+                        snap.Properties["conversation_history"] = Newtonsoft.Json.JsonConvert.SerializeObject(prior);
+                    if (evidence != null && evidence.Count > 0)
+                    {
+                        var sb = new System.Text.StringBuilder();
+                        foreach (KnowledgeEvidence item in evidence)
+                            if (item != null) sb.AppendLine($"[{item.SourceTitle} #{item.ChunkId}]: {item.Content}");
+                        snap.Properties["retrieved_evidence"] = sb.ToString().Trim();
+                    }
+                    var request = new AiQueryRequest { SessionId = requestSession, KnowledgeBaseId = knowledgeBaseId,
+                        Question = question ?? string.Empty, Context = snap };
+                    token.ThrowIfCancellationRequested();
+                    if (!IsCurrent(current)) throw new OperationCanceledException(token);
+                    SessionMemoryStore.AppendTurn(requestSession, "user", request.Question);
+                    response = await AwaitRequestAsync(_executor.ExecuteAsync(new RequestBoundProvider(provider), request,
+                        new RetryPolicy { MaxRetries = 1 }, () => IsCurrent(current) && !token.IsCancellationRequested, token), token);
+                    token.ThrowIfCancellationRequested();
+                    if (!IsCurrent(current)) throw new OperationCanceledException(token);
+                    if (response == null) throw new InvalidOperationException("Assistant provider returned no response.");
+                }
+                catch (OperationCanceledException)
+                {
+                    response = new AiQueryResponse { Status = AiRequestStatus.Cancelled, SessionId = requestSession };
+                }
+                catch (Exception)
+                {
+                    // Runtime/configuration failures must not expose credentials or provider payloads.
+                    response = new AiQueryResponse { Status = AiRequestStatus.Failed, SessionId = requestSession,
+                        Error = new AiError { Code = "ASSISTANT_REQUEST_FAILED", Message = "Assistant request failed. Verify provider and knowledge configuration." } };
+                }
+                return PublishResponse(response, current, requestSession);
+            }
+            finally
+            {
+                // A superseded operation must never clear a newer operation's busy state.
+                if (ReferenceEquals(_cts, current)) { IsBusy = false; _cts = null; }
+                current.Dispose();
             }
         }
 
-        public async Task<AiQueryResponse> AskAsync(string question, System.Collections.Generic.IReadOnlyList<KnowledgeEvidence> evidence)
+        private AiQueryResponse PublishResponse(AiQueryResponse response, CancellationTokenSource current, string requestSession)
         {
-            CancelActiveRequest();
-            _cts?.Dispose();
-            _cts = new CancellationTokenSource();
-            IsBusy = true;
-
-            IAiAssistantProvider provider = CreateProvider();
-            XrContextSnapshot snap = XraiToolkitServices.ContextProvider != null
-                ? XraiToolkitServices.ContextProvider.CaptureContext(sessionId, gameObject.name, "quick_ask")
-                : new XrContextSnapshot { SessionId = sessionId, KnowledgeBaseId = knowledgeBaseId };
-
-            var prior = SessionMemoryStore.GetTurns(sessionId);
-            if (prior.Count > 0)
-            {
-                snap.Properties["conversation_history"] = Newtonsoft.Json.JsonConvert.SerializeObject(prior);
-            }
-
-            if (evidence != null && evidence.Count > 0)
-            {
-                var sb = new System.Text.StringBuilder();
-                foreach (KnowledgeEvidence ev in evidence)
-                {
-                    sb.AppendLine($"[{ev.SourceTitle} #{ev.ChunkId}]: {ev.Content}");
-                }
-                snap.Properties["retrieved_evidence"] = sb.ToString().Trim();
-            }
-
-            var req = new AiQueryRequest
-            {
-                SessionId = sessionId,
-                KnowledgeBaseId = knowledgeBaseId,
-                Question = question ?? string.Empty,
-                Context = snap
-            };
-            SessionMemoryStore.AppendTurn(sessionId, "user", req.Question);
-
-            AiQueryResponse resp = await _executor.ExecuteAsync(
-                provider,
-                req,
-                new RetryPolicy { MaxRetries = 1 },
-                () => _isAlive && this != null,
-                _cts.Token);
-
+            if (!IsCurrent(current)) return response;
             IsBusy = false;
-            if (!_isAlive || this == null) return resp;
-
-            if (resp.Status == AiRequestStatus.Succeeded)
+            if (response.Status == AiRequestStatus.Succeeded)
             {
-                LastAnswer = resp.Answer;
-                SessionMemoryStore.AppendTurn(sessionId, "assistant", resp.Answer);
-                OnResponse?.Invoke(resp.Answer);
-                OnCompleted?.Invoke();
+                LastAnswer = response.Answer;
+                SessionMemoryStore.AppendTurn(requestSession, "assistant", response.Answer);
+                InvokeListener(() => OnResponse?.Invoke(response.Answer));
+                if (IsCurrent(current) && !current.IsCancellationRequested) InvokeListener(() => OnCompleted?.Invoke());
             }
-            else if (resp.Status == AiRequestStatus.ClarificationRequired)
-            {
-                OnClarification?.Invoke(resp.ClarificationQuestion);
-            }
-            else if (resp.Status == AiRequestStatus.Cancelled)
-            {
-                OnCancelled?.Invoke();
-            }
+            else if (response.Status == AiRequestStatus.ClarificationRequired)
+                InvokeListener(() => OnClarification?.Invoke(response.ClarificationQuestion));
+            else if (response.Status == AiRequestStatus.Cancelled)
+                InvokeListener(() => OnCancelled?.Invoke());
             else
             {
-                LastError = resp.Error?.Message ?? resp.Status.ToString();
-                OnError?.Invoke(LastError);
+                LastError = response.Error?.Message ?? response.Status.ToString();
+                InvokeListener(() => OnError?.Invoke(LastError));
             }
-            return resp;
+            return response;
         }
+
+        private static void InvokeListener(Action listener)
+        {
+            try { listener(); }
+            catch (Exception) { Debug.LogWarning("An assistant event listener failed."); }
+        }
+
+        private static async Task<T> AwaitRequestAsync<T>(Task<T> operation, CancellationToken token)
+        {
+            var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            using (token.Register(() => cancelled.TrySetResult(true)))
+            {
+                if (await Task.WhenAny(operation, cancelled.Task) != operation)
+                {
+                    // Observe late faults from providers that ignore cancellation.
+                    _ = operation.ContinueWith(task => { var ignored = task.Exception; }, CancellationToken.None,
+                        TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+                    throw new OperationCanceledException(token);
+                }
+                token.ThrowIfCancellationRequested();
+                return await operation;
+            }
+        }
+
+        private sealed class RequestBoundProvider : IAiAssistantProvider
+        {
+            private readonly IAiAssistantProvider _inner;
+            public RequestBoundProvider(IAiAssistantProvider inner) => _inner = inner;
+            public string ProviderName => _inner.ProviderName;
+            public Task<AiQueryResponse> QueryAsync(AiQueryRequest request, CancellationToken token)
+                => AwaitRequestAsync(_inner.QueryAsync(request, token), token);
+        }
+
 
         private IAiAssistantProvider CreateProvider()
         {
@@ -200,12 +286,16 @@ namespace XRAI.Toolkit.Components
                 Model = model,
                 SystemPrompt = systemPrompt,
                 TimeoutSeconds = timeoutSeconds,
+                AzureApiVersion = azureApiVersion,
                 BearerEnvVarName = bearerEnvVarName
             };
             return providerKind switch
             {
                 LlmProviderKind.Ollama => new OllamaLlmProvider(opts),
                 LlmProviderKind.OpenAiCompatible => new OpenAiCompatibleLlmProvider(opts, new EnvCred(bearerEnvVarName)),
+                LlmProviderKind.Gemini => new GeminiLlmProvider(opts, new EnvCred(bearerEnvVarName)),
+                LlmProviderKind.Claude => new ClaudeLlmProvider(opts, new EnvCred(bearerEnvVarName)),
+                LlmProviderKind.AzureOpenAi => new AzureOpenAiLlmProvider(opts, new EnvCred(bearerEnvVarName)),
                 LlmProviderKind.GenericRest => new RestAiAssistantProvider(new AiRuntimeConfiguration { EndpointUrl = endpointUrl, TimeoutSeconds = timeoutSeconds, KnowledgeBaseId = knowledgeBaseId }, new EnvCred(bearerEnvVarName)),
                 _ => new MockAiAssistantProvider()
             };

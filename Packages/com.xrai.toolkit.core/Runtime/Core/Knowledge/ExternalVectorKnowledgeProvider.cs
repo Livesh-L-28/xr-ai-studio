@@ -66,13 +66,20 @@ namespace XRAI.Toolkit.Runtime.Knowledge
             if (query == null) throw new ArgumentNullException(nameof(query));
             if (string.IsNullOrWhiteSpace(query.KnowledgeBaseId))
                 throw new ArgumentException("Knowledge base ID is required.");
-            // The current external protocol has no server-side metadata filter.
-            // Do not return unfiltered results when a caller requests permissions or filters.
-            if (query.Filters != null && query.Filters.Count > 0)
-                throw new NotSupportedException("This vector service does not support metadata/permission filters.");
+            var managed = _database as IManagedVectorDatabaseAdapter;
+            bool filtered = query.Filters != null && query.Filters.Count > 0;
+            if (filtered && managed == null)
+                throw new NotSupportedException("The configured vector adapter does not support server-side metadata filters.");
             var vector = await _embeddings.EmbedAsync(query.QueryText, ct).ConfigureAwait(false);
             ValidateEmbedding(vector);
-            var matches = await _database.QueryAsync(query.KnowledgeBaseId, vector, Math.Max(1, Math.Min(100, query.TopK)), ct).ConfigureAwait(false);
+            int topK = Math.Max(1, Math.Min(100, query.TopK));
+            var matches = filtered
+                ? await managed.QueryFilteredAsync(query.KnowledgeBaseId, vector, topK, query.Filters, ct).ConfigureAwait(false)
+                : await _database.QueryAsync(query.KnowledgeBaseId, vector, topK, ct).ConfigureAwait(false);
+            // Fail closed if an outdated or incompatible server ignores filters.
+            if (filtered && matches.Any(item => item == null || item.Metadata == null ||
+                query.Filters.Any(filter => !item.Metadata.TryGetValue(filter.Key, out var value) || value != filter.Value)))
+                throw new InvalidOperationException("Vector service returned evidence outside the requested metadata filters.");
             var evidence = matches.Where(x => x != null && x.Score >= _threshold).Select(x => new KnowledgeEvidence
             {
                 DocumentId = x.DocumentId, ChunkId = x.ChunkId, Content = x.Content,

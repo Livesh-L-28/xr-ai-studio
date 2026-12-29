@@ -49,3 +49,12 @@ Services/VoiceServices/models/
 
 # Local vector database state
 .xrai-vector-data/
+
+# Isolated local validation and optional environments
+.venv-*/
+UnityDevProject/
+ReleaseValidation/current/
+/*.log
+
+# Optional local cross-encoder assets
+Services/.rerank-model/

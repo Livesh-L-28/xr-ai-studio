@@ -19,7 +19,7 @@ namespace XRAI.Toolkit.Runtime.Templates
     }
 
     /// <summary>
-    /// Unified, extensible registry of the 12 XR AI Studio 2.0 application templates.
+    /// Unified, extensible registry of the 13 XR AI Studio 2.0 application templates.
     /// Templates requiring unimplemented runtime nodes are explicitly marked IsAvailable = false.
     /// All available templates emit WorkflowGraphs validated strictly against WorkflowComponentRegistry.
     /// </summary>
@@ -89,7 +89,7 @@ namespace XRAI.Toolkit.Runtime.Templates
                 {
                     var g = CreateBaseChatGraph("AI Chatbot", "Helpful Assistant", "Be concise and accurate.");
                     var llm = g.Nodes.Find(n => n.NodeType == "llm");
-                    var mem = new WorkflowNode { NodeType = "memory", Title = "Memory", PositionX = 400, PositionY = 300, SessionId = "chatbot-default" };
+                    var mem = new WorkflowNode { NodeType = "memory", Title = "Memory", PositionX = 400, PositionY = 300, SessionId = string.Empty };
                     g.Nodes.Add(mem);
                     g.Edges.Add(new WorkflowEdge { FromNodeId = mem.NodeId, FromPortId = "memory_out", ToNodeId = llm.NodeId, ToPortId = "memory_in" });
                     g.Edges.Add(new WorkflowEdge { FromNodeId = llm.NodeId, FromPortId = "response_out", ToNodeId = mem.NodeId, ToPortId = "response_in" });
@@ -153,7 +153,16 @@ namespace XRAI.Toolkit.Runtime.Templates
                 Category = "Characters",
                 Description = "In-character NPC with personality prompt and conversational memory.",
                 RequiredCapabilities = { "llm" },
-                BuildWorkflow = () => CreateBaseChatGraph("Intelligent NPC", "Guide NPC", "Stay in character as a friendly, knowledgeable virtual guide.")
+                BuildWorkflow = () =>
+                {
+                    var graph = CreateBaseChatGraph("Intelligent NPC", "Guide NPC", "Stay in character as a friendly, knowledgeable virtual guide.");
+                    var llm = graph.Nodes.Find(node => node.NodeType == "llm");
+                    var memory = new WorkflowNode { NodeType = "memory", Title = "NPC Conversation Memory", SessionId = string.Empty, PositionX = 400, PositionY = 300 };
+                    graph.Nodes.Add(memory);
+                    graph.Edges.Add(new WorkflowEdge { FromNodeId = memory.NodeId, FromPortId = "memory_out", ToNodeId = llm.NodeId, ToPortId = "memory_in" });
+                    graph.Edges.Add(new WorkflowEdge { FromNodeId = llm.NodeId, FromPortId = "response_out", ToNodeId = memory.NodeId, ToPortId = "response_in" });
+                    return graph;
+                }
             });
 
             Register(new ApplicationTemplateDefinition
@@ -219,7 +228,7 @@ namespace XRAI.Toolkit.Runtime.Templates
                     var txt = g.Nodes.Find(n => n.NodeType == "text_input");
                     var llm = g.Nodes.Find(n => n.NodeType == "llm");
                     var rag = new WorkflowNode { NodeType = "rag", Title = "Curriculum RAG", PositionX = 140, PositionY = 280, KnowledgeBaseId = "kb-curriculum" };
-                    var mem = new WorkflowNode { NodeType = "memory", Title = "Learner Memory", PositionX = 400, PositionY = 300, SessionId = "tutor-session" };
+                    var mem = new WorkflowNode { NodeType = "memory", Title = "Learner Memory", PositionX = 400, PositionY = 300, SessionId = string.Empty };
                     g.Nodes.AddRange(new[] { rag, mem });
                     g.Edges.Add(new WorkflowEdge { FromNodeId = txt.NodeId, FromPortId = "text_out", ToNodeId = rag.NodeId, ToPortId = "query_in" });
                     g.Edges.Add(new WorkflowEdge { FromNodeId = rag.NodeId, FromPortId = "evidence_out", ToNodeId = llm.NodeId, ToPortId = "evidence_in" });

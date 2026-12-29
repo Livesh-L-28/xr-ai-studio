@@ -26,7 +26,8 @@ namespace XRAI.Toolkit.Runtime.Knowledge
         {
             if (retrieveStep == null) throw new ArgumentNullException(nameof(retrieveStep));
             var result = new AgenticRagResult();
-            int limit = Math.Max(1, maxAttempts);
+            int limit = Math.Max(1, Math.Min(100, maxAttempts));
+            var seen = new HashSet<string>(StringComparer.Ordinal);
 
             for (int i = 0; i < limit; i++)
             {
@@ -36,7 +37,11 @@ namespace XRAI.Toolkit.Runtime.Knowledge
                 if (hits != null)
                 {
                     foreach (var h in hits)
-                        if (h != null) result.Evidence.Add(h);
+                        if (h != null && !string.IsNullOrWhiteSpace(h.Content))
+                        {
+                            string key = (h.DocumentId ?? "").Length + ":" + h.DocumentId + h.ChunkId;
+                            if (seen.Add(key)) result.Evidence.Add(h);
+                        }
                 }
                 if (result.Evidence.Count >= Math.Max(1, minItemCount))
                 {

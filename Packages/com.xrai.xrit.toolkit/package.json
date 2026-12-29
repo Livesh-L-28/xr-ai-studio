@@ -1,0 +1,13 @@
+{
+  "name": "com.xrai.xrit.toolkit",
+  "version": "0.1.0",
+  "displayName": "XR AI Toolkit - XR Interaction Toolkit Adapter",
+  "description": "Optional, scene-scoped XR Interaction Toolkit hover, selection and grab context integration for XR AI Studio.",
+  "unity": "6000.0",
+  "license": "Apache-2.0",
+  "keywords": ["xr", "ai", "interaction", "context"],
+  "dependencies": {
+    "com.xrai.toolkit.core": "0.1.0",
+    "com.unity.xr.interaction.toolkit": "3.0.11"
+  }
+}

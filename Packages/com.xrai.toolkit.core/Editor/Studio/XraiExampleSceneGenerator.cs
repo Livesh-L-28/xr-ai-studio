@@ -66,11 +66,12 @@ namespace XRAI.Toolkit.Studio.Editor
 
             GameObject chatPanel = XraiPrefabFactory.AddPrefabToActiveScene("ui_chat_panel");
             var assistant = chatPanel.GetComponent<AiAssistantComponent>();
-            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "qwen3:4b",
+            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "llama3.2:3b",
                 "You are an Equipment Assistant. Ground answers in the manual and current equipment state.");
             var kb = chatPanel.AddComponent<AiKnowledgeAssistantComponent>();
             kb.Bind(assistant, "kb-equipment");
-            kb.IngestTextFile(Path.GetFullPath(manualPath));
+            AssetDatabase.ImportAsset(manualPath);
+            kb.BindDocument(AssetDatabase.LoadAssetAtPath<TextAsset>(manualPath));
 
             string scenePath = Path.Combine(ExamplesFolder, "EquipmentAssistantDemo.unity");
             EditorSceneManager.SaveScene(scene, scenePath);
@@ -115,11 +116,12 @@ namespace XRAI.Toolkit.Studio.Editor
 
             GameObject chatPanel = XraiPrefabFactory.AddPrefabToActiveScene("ui_chat_panel");
             var assistant = chatPanel.GetComponent<AiAssistantComponent>();
-            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "qwen3:4b",
+            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "llama3.2:3b",
                 "You are an Office Printer Assistant. Ground answers in the printer manual and observed state.");
             var kb = chatPanel.AddComponent<AiKnowledgeAssistantComponent>();
             kb.Bind(assistant, "kb-printer");
-            kb.IngestTextFile(Path.GetFullPath(manualPath));
+            AssetDatabase.ImportAsset(manualPath);
+            kb.BindDocument(AssetDatabase.LoadAssetAtPath<TextAsset>(manualPath));
 
             string scenePath = Path.Combine(ExamplesFolder, "PrinterAssistantDemo.unity");
             EditorSceneManager.SaveScene(scene, scenePath);
@@ -146,14 +148,15 @@ namespace XRAI.Toolkit.Studio.Editor
 
             GameObject chatPanel = XraiPrefabFactory.AddPrefabToActiveScene("ui_chat_panel");
             var assistant = chatPanel.GetComponent<AiAssistantComponent>();
-            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "qwen3:4b",
+            assistant.ConfigureProvider(LlmProviderKind.Ollama, "http://127.0.0.1:11434", "llama3.2:3b",
                 "You are a friendly Museum Guide NPC. Answer using the exhibit guide.");
             var mem = chatPanel.GetComponent<AiMemoryComponent>();
             var npc = npcBody.AddComponent<AiNpcControllerComponent>();
             npc.Bind(assistant, mem, null, null);
             var kb = chatPanel.AddComponent<AiKnowledgeAssistantComponent>();
             kb.Bind(assistant, "kb-museum");
-            kb.IngestTextFile(Path.GetFullPath(manualPath));
+            AssetDatabase.ImportAsset(manualPath);
+            kb.BindDocument(AssetDatabase.LoadAssetAtPath<TextAsset>(manualPath));
 
             string scenePath = Path.Combine(ExamplesFolder, "NpcAssistantDemo.unity");
             EditorSceneManager.SaveScene(scene, scenePath);
@@ -163,7 +166,7 @@ namespace XRAI.Toolkit.Studio.Editor
         public static void BuildStandaloneExamplePlayer()
         {
             GenerateBothExamples();
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Builds/Win64"));
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Builds/Win64"));
             Directory.CreateDirectory(outDir);
             string exePath = Path.Combine(outDir, "XRAI_Studio_Examples.exe");
             var report = BuildPipeline.BuildPlayer(
@@ -187,7 +190,7 @@ namespace XRAI.Toolkit.Studio.Editor
             GenerateBothExamples();
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Builds/Android"));
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Builds/Android"));
             Directory.CreateDirectory(outDir);
             string apkPath = Path.Combine(outDir, "XRAI_Studio_QuestTest.apk");
             var report = BuildPipeline.BuildPlayer(

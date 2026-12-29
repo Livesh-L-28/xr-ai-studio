@@ -1,38 +1,35 @@
-# External vector retrieval (B06)
+# Optional persistent vector service
 
-The optional vector service supports real FAISS, Chroma, local Qdrant and PostgreSQL/pgvector. The Unity core does not require Python or any of these databases when not using this component. Embeddings are supplied by the configured embedding provider; the vector service does not create them.
+Supported engines are FAISS/SQLite, Chroma, local Qdrant and PostgreSQL/pgvector. Python/database dependencies remain optional and are absent from the Unity core package. The client supplies actual embeddings; the service never synthesizes them.
 
-## Start one engine (Windows PowerShell)
-
-From the repository root:
+Create a separate Python 3.11 environment and install `requirements-vector.txt`. The observed workstation versions are pinned in `requirements-vector.windows-py311.lock.txt`; that lock describes Windows/Python 3.11 and is not a cross-platform compatibility claim. Preserve existing environments.
 
 ```powershell
-py -3.11 -m venv Services\.venv-vector
-& Services\.venv-vector\Scripts\python.exe -m pip install -r Services\requirements-vector.txt
-$env:XRAI_VECTOR_ENGINE = "faiss"  # faiss, chroma, qdrant, pgvector
+$env:XRAI_VECTOR_ENGINE = 'faiss' # chroma, qdrant, pgvector
 $env:XRAI_VECTOR_DATA_DIR = "$PWD\.xrai-vector-data"
 & Services\.venv-vector\Scripts\python.exe -m uvicorn Services.xrai_vector_service:app --host 127.0.0.1 --port 8766
 ```
 
-For pgvector, provision a PostgreSQL database with the `vector` extension first. Set `XRAI_PGVECTOR_DSN` as an environment variable (never put the DSN in Unity assets). The database role needs access to its own schema and the ability to create/use these two XRAI tables. The optional service does not install extensions or change server configuration. Use a separate database or restricted role. Local FAISS stores rows and normalized vectors in SQLite and rebuilds an exact FAISS index for each query; suitable for small collections but not a large-scale indexed service. Chroma and Qdrant use their own persistent local storage.
+Set `XRAI_VECTOR_TOKEN` in the service/Unity environment for bearer authentication. Configure only its environment-variable name in Unity assets. For pgvector set `XRAI_PGVECTOR_DSN`; an administrator must provision PostgreSQL and install the vector extension first. No DSN belongs in a Unity asset or distributable. Tests require an isolated database, not production data.
 
-Set `XRAI_VECTOR_TOKEN` on both service and Unity host if authentication is required; configure its *environment variable name* in the RAG node. Keep the service bound to loopback unless deployed behind an authenticated TLS gateway. Tokens provide service authentication, not multi-user authorization. The current protocol does not support metadata permission filtering; the SDK refuses filtered queries instead of returning unfiltered results.
+`POST /vectors/upsert` persists record IDs/content/embeddings/metadata in one collection. `POST /vectors/query` accepts `collection`, `query_vector`, `top_k`, and optional exact-equality `filters` (string values combined with AND). Filtering occurs before top-k selection. `POST /vectors/delete-document` accepts a collection and `document_id`, deleting all matching chunks. `POST /vectors/delete-collection` removes a collection and its dimension constraint. Every request may include `expected_backend`; mismatches fail with 409. Delete operations are idempotent and return actual deleted counts/booleans.
 
-## Unity (source integrated; Unity compilation and PlayMode verification pending)
+The Unity `HttpFaissVectorAdapter` implements `IManagedVectorDatabaseAdapter` for filtered queries and deletion. `ExternalVectorKnowledgeProvider` forwards filters and fails closed if evidence violates them. The RAG node inspector exposes document and collection deletion with confirmation. Index and retrieval controls use the same configured service.
 
-1. Add a RAG node and choose `external_rag`.
-2. Set Knowledge Base ID (collection), Vector Backend, Vector Service URL (e.g. `http://127.0.0.1:8766`), the embedding endpoint/model (local Ollama), and optional token environment variable.
-3. Choose a document and click **Index Document into Collection**. Then click **Test Retrieval**. Wire the node to LLM evidence input. Runtime queries the existing index and does not need the original document file.
-4. Use distinct collection IDs for distinct embedding models. Do not mix embeddings from different models even when dimensions match. Upserts replace existing IDs, but deleting obsolete chunks/document versions requires a new collection until explicit deletion is implemented. Collection-level permission controls remain an outstanding requirement.
+Authentication to this service is not per-user authorization. Caller-supplied metadata filters do not enforce a trusted permission policy by themselves. Protect collection access in the application/gateway. Collections must not mix embedding models even if dimensions match. Replacing a document with fewer chunks requires explicit removal of stale chunks; atomic document replacement/versioning is still unfinished.
 
-FAISS legacy command `uvicorn Services.xrai_faiss_service:app` remains supported. Engine names are validated on every request made by the new Unity client.
+Operational constraints: FAISS rebuilds an exact index per query; Chroma's compatibility filter path enumerates collection metadata before querying selected IDs. Both need larger-scale benchmarks before production sizing. Local Qdrant is serialized in-process and uses the pinned client's local collection-close workaround to release Windows SQLite files before deletion. Qdrant filter keys must be nonempty and cannot contain quotes. The service supports small local collections; no unmeasured throughput/memory/GPU claim is made.
 
-## Automated verification
+Fresh FAISS/Chroma/Qdrant persistence/filter/delete/reindex tests are in `Services/tests/test_vector_service.py`. Run `python -m unittest discover -s Services/tests -v` from the repository root in the vector environment. pgvector remains skipped without its configured server. Current logs are under `ReleaseValidation/current/evidence`; historical Linux results do not substitute for current workstation evidence.
 
-```powershell
-& Services\.venv-vector\Scripts\python.exe -m unittest discover -s Services/tests -v
+## Trusted caller document scopes
+
+`XRAI_VECTOR_ACCESS_POLICY` optionally contains a JSON array of trusted operator-defined principals. Each entry has exactly `token_env`, `collections`, `document_ids`, and `can_write`. Values reference server-side credential environment variable names; never put this policy under model/client control. Example shape (names only, no credentials):
+
+```json
+[{"token_env":"XRAI_READER_TOKEN","collections":["manuals"],"document_ids":["public-manual"],"can_write":false}]
 ```
 
-The tests execute actual engines (not fake vector stores), using temporary local database directories and FastAPI's in-process HTTP test client. pgvector requires `XRAI_PGVECTOR_DSN` pointing to an isolated test database. Tests generate unique collection IDs; the database can contain test rows afterward, so never point them at a production database.
+When a policy is configured, the legacy shared token cannot bypass it. Collections must be explicit. Document scopes are enforced before ranking; omitted client document filters are narrowed to the server-authorized set. Explicit client requests for disallowed documents/collections return403. Read-only principals cannot write; restricted writers cannot modify/delete other documents or delete an entire collection. A document wildcard must be explicit and stand alone, and collection deletion requires it plus write permission. Missing credentials deny access. Invalid/empty policy configuration refuses startup rather than disabling authorization. With no policy configured, the original single-token local-service mode remains available and is not multi-user document authorization.
 
-Verified on Linux with faiss-cpu 1.16.1, Chroma 1.5.9 and qdrant-client 1.21.0. pgvector test was skipped: the current sandbox prohibits the AF_UNIX socket required to start the isolated PostgreSQL server. Unity is not installed in this environment. C# integration tests are provided but not yet executed in Unity.
+Affected acceptance against actual FAISS,Chroma,Qdrant and isolated PostgreSQL/pgvector: `ReleaseValidation/current/evidence/vector-permissions/pgvector-live-acceptance.json`;6tests passed without skips, including ranking/write/delete scopes,credential bypass attempts,concurrent operations,outage and restart persistence. This does not establish an organization's identity provider or external network perimeter.

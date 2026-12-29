@@ -273,12 +273,16 @@ namespace XRAI.Toolkit.Studio.Editor
             switch (profile)
             {
                 case LlmProviderProfileAsset llm:
-                    node.ProviderMode = llm.providerKind == LlmProviderKind.OpenAiCompatible ? "openai_compatible"
+                    node.ProviderMode = llm.providerKind == LlmProviderKind.Gemini ? "gemini"
+                        : llm.providerKind == LlmProviderKind.Claude ? "claude"
+                        : llm.providerKind == LlmProviderKind.AzureOpenAi ? "azure_openai"
+                        : llm.providerKind == LlmProviderKind.OpenAiCompatible ? "openai_compatible"
                         : llm.providerKind == LlmProviderKind.GenericRest ? "rest"
                         : llm.providerKind == LlmProviderKind.Mock ? "mock" : "ollama";
                     node.EndpointUrl = llm.endpointUrl;
                     node.Model = llm.model;
                     node.BearerEnvVarName = llm.bearerEnvVarName;
+                    node.AzureApiVersion = llm.azureApiVersion;
                     node.Temperature = llm.temperature;
                     node.TopP = llm.topP;
                     node.MaxTokens = llm.maxOutputTokens;
@@ -289,6 +293,10 @@ namespace XRAI.Toolkit.Studio.Editor
                     break;
                 case KnowledgeBaseProfileAsset kb:
                     node.KnowledgeBaseId = kb.knowledgeBaseId;
+                    node.DocumentPath = kb.documentPath;
+                    node.DocumentParserEndpoint = kb.documentParserEndpoint;
+                    node.DocumentParserTokenEnvVar = kb.documentParserTokenEnvVar;
+                    node.ChunkingMode = kb.chunkingMode;
                     node.RetrievalMode = kb.retrievalMode;
                     node.ChunkSize = kb.chunkSizeChars;
                     node.ChunkOverlap = kb.chunkOverlapChars;
@@ -341,12 +349,16 @@ namespace XRAI.Toolkit.Studio.Editor
             switch (profile)
             {
                 case LlmProviderProfileAsset llm:
-                    llm.providerKind = node.ProviderMode == "openai_compatible" ? LlmProviderKind.OpenAiCompatible
+                    llm.providerKind = node.ProviderMode == "gemini" ? LlmProviderKind.Gemini
+                        : node.ProviderMode == "claude" ? LlmProviderKind.Claude
+                        : node.ProviderMode == "azure_openai" ? LlmProviderKind.AzureOpenAi
+                        : node.ProviderMode == "openai_compatible" ? LlmProviderKind.OpenAiCompatible
                         : node.ProviderMode == "rest" ? LlmProviderKind.GenericRest
                         : node.ProviderMode == "mock" ? LlmProviderKind.Mock : LlmProviderKind.Ollama;
                     llm.endpointUrl = node.EndpointUrl;
                     llm.model = node.Model;
                     llm.bearerEnvVarName = node.BearerEnvVarName;
+                    llm.azureApiVersion = node.AzureApiVersion;
                     llm.temperature = node.Temperature;
                     llm.topP = node.TopP;
                     llm.maxOutputTokens = node.MaxTokens;
@@ -357,6 +369,10 @@ namespace XRAI.Toolkit.Studio.Editor
                     break;
                 case KnowledgeBaseProfileAsset kb:
                     kb.knowledgeBaseId = node.KnowledgeBaseId;
+                    kb.documentPath = node.DocumentPath;
+                    kb.documentParserEndpoint = node.DocumentParserEndpoint;
+                    kb.documentParserTokenEnvVar = node.DocumentParserTokenEnvVar;
+                    kb.chunkingMode = node.ChunkingMode;
                     kb.retrievalMode = node.RetrievalMode;
                     kb.chunkSizeChars = node.ChunkSize;
                     kb.chunkOverlapChars = node.ChunkOverlap;

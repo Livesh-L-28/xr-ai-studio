@@ -46,6 +46,7 @@ namespace XRAI.Toolkit.Runtime.Knowledge
                         ChunkId = c.ChunkId,
                         Content = c.Content,
                         Score = (c.Score * 0.5) + (overlap * 0.5),
+                        Metadata = new Dictionary<string, string>(c.Metadata ?? new Dictionary<string, string>()),
                         Source = "reranked"
                     };
                 })

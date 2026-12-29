@@ -126,6 +126,7 @@ namespace XRAI.Toolkit.Studio.Editor
         public float Temperature = 0.2f;
         public int MaxTokens = 512;
         public float TimeoutSeconds = 30f;
+        public string AzureApiVersion = "2024-10-21";
         public string BearerEnvVarName = "XRAI_AI_BEARER_TOKEN";
 
         // B. Document Assistant
@@ -402,12 +403,22 @@ namespace XRAI.Toolkit.Studio.Editor
                     TimeoutSeconds = app.TimeoutSeconds,
                     BearerEnvVarName = app.BearerEnvVarName
                 }, new EnvCred(app.BearerEnvVarName)),
+                LlmProviderKind.Gemini => new GeminiLlmProvider(CloudOptions(app), new EnvCred(app.BearerEnvVarName)),
+                LlmProviderKind.Claude => new ClaudeLlmProvider(CloudOptions(app), new EnvCred(app.BearerEnvVarName)),
+                LlmProviderKind.AzureOpenAi => new AzureOpenAiLlmProvider(CloudOptions(app), new EnvCred(app.BearerEnvVarName)),
                 LlmProviderKind.GenericRest => new RestAiAssistantProvider(
                     new AiRuntimeConfiguration { EndpointUrl = app.EndpointUrl, TimeoutSeconds = app.TimeoutSeconds, KnowledgeBaseId = app.KnowledgeBaseId },
                     new EnvCred(app.BearerEnvVarName)),
                 _ => throw new InvalidOperationException($"Unsupported provider kind: {app.ProviderKind}")
             };
         }
+
+        private static LlmGenerationOptions CloudOptions(AiApplicationDefinition app) => new LlmGenerationOptions
+        {
+            ProviderKind = app.ProviderKind, EndpointUrl = app.EndpointUrl, Model = app.Model,
+            Temperature = app.Temperature, MaxTokens = app.MaxTokens, SystemPrompt = app.SystemPrompt,
+            TimeoutSeconds = app.TimeoutSeconds, BearerEnvVarName = app.BearerEnvVarName, AzureApiVersion = app.AzureApiVersion
+        };
 
         private sealed class EnvCred : ICredentialProvider
         {

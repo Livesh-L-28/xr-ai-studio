@@ -1,0 +1,7 @@
+{
+  "name": "XRAI.Toolkit.XRInteraction",
+  "rootNamespace": "XRAI.Toolkit.XRInteraction",
+  "references": ["XRAI.Toolkit.Runtime", "XRAI.Toolkit.Components", "Unity.XR.Interaction.Toolkit"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

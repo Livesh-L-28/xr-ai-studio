@@ -16,6 +16,14 @@ namespace XRAI.Toolkit.Runtime.Knowledge
     /// <summary>
     /// Adapter interface for external vector databases (FAISS, Chroma, Qdrant, pgvector) (B06).
     /// </summary>
+    public interface IManagedVectorDatabaseAdapter : IVectorDatabaseAdapter
+    {
+        Task<IReadOnlyList<RankedEvidenceItem>> QueryFilteredAsync(string collection, float[] queryVector, int topK,
+            IReadOnlyDictionary<string, string> filters, CancellationToken cancellationToken = default);
+        Task<int> DeleteDocumentAsync(string collection, string documentId, CancellationToken cancellationToken = default);
+        Task<bool> DeleteCollectionAsync(string collection, CancellationToken cancellationToken = default);
+    }
+
     public interface IVectorDatabaseAdapter
     {
         string AdapterName { get; }

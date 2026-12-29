@@ -13,7 +13,7 @@ namespace XRAI.Toolkit.Runtime.Knowledge
     /// <summary>
     /// HTTP vector adapter for the provider-neutral XRAI vector service (backward-compatible FAISS constructor).
     /// </summary>
-    public sealed class HttpFaissVectorAdapter : IVectorDatabaseAdapter, IDisposable
+    public sealed class HttpFaissVectorAdapter : IManagedVectorDatabaseAdapter, IDisposable
     {
         private readonly HttpClient _http;
         private readonly string _baseUrl;
@@ -60,9 +60,16 @@ namespace XRAI.Toolkit.Runtime.Knowledge
 
         public async Task<IReadOnlyList<RankedEvidenceItem>> QueryAsync(string collection, float[] queryVector, int topK, CancellationToken cancellationToken = default)
         {
+            return await QueryFilteredAsync(collection, queryVector, topK, null, cancellationToken).ConfigureAwait(false);
+        }
+
+        public async Task<IReadOnlyList<RankedEvidenceItem>> QueryFilteredAsync(string collection, float[] queryVector, int topK,
+            IReadOnlyDictionary<string, string> filters, CancellationToken cancellationToken = default)
+        {
             var body = new JObject
             {
                 ["collection"] = collection ?? "default",
+                ["filters"] = filters == null ? new JObject() : JObject.FromObject(filters),
                 ["query_vector"] = new JArray(queryVector ?? Array.Empty<float>()),
                 ["top_k"] = Math.Max(1, topK)
             };
@@ -73,6 +80,21 @@ namespace XRAI.Toolkit.Runtime.Knowledge
                 if (item == null || !string.Equals(item.Source, _backend, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("Vector service returned an unexpected backend identity.");
             return results;
+        }
+
+        public async Task<int> DeleteDocumentAsync(string collection, string documentId, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(collection) || string.IsNullOrWhiteSpace(documentId))
+                throw new ArgumentException("Collection and document ID are required.");
+            var result = await PostAsync("delete-document", new JObject { ["collection"] = collection, ["document_id"] = documentId }, cancellationToken).ConfigureAwait(false);
+            return result["deleted"]?.Value<int>() ?? throw new InvalidOperationException("Missing deleted count.");
+        }
+
+        public async Task<bool> DeleteCollectionAsync(string collection, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(collection)) throw new ArgumentException("Collection is required.");
+            var result = await PostAsync("delete-collection", new JObject { ["collection"] = collection }, cancellationToken).ConfigureAwait(false);
+            return result["deleted"]?.Value<bool>() ?? throw new InvalidOperationException("Missing collection deletion result.");
         }
 
         private async Task<JObject> PostAsync(string operation, JObject body, CancellationToken cancellationToken)

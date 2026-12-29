@@ -11,17 +11,29 @@ namespace XRAI.Toolkit.Components
         [SerializeField] private int maxTurns = 10;
         [SerializeField] private bool enablePersistentStorage = false;
 
-        public void RecordUserTurn(string text) => SessionMemoryStore.AppendTurn(sessionId, "user", text, maxTurns);
-        public void RecordAssistantTurn(string text) => SessionMemoryStore.AppendTurn(sessionId, "assistant", text, maxTurns);
-        public IReadOnlyList<ConversationTurn> GetTurns() => SessionMemoryStore.GetTurns(sessionId);
+        private string EffectiveSessionId
+        {
+            get
+            {
+                if (!string.IsNullOrWhiteSpace(sessionId) && sessionId != "sess-quick-1") return sessionId;
+                var assistant = GetComponent<AiAssistantComponent>();
+                if (assistant != null) return assistant.SessionId;
+                sessionId = "sess-" + System.Guid.NewGuid().ToString("N");
+                return sessionId;
+            }
+        }
+
+        public void RecordUserTurn(string text) => SessionMemoryStore.AppendTurn(EffectiveSessionId, "user", text, maxTurns);
+        public void RecordAssistantTurn(string text) => SessionMemoryStore.AppendTurn(EffectiveSessionId, "assistant", text, maxTurns);
+        public IReadOnlyList<ConversationTurn> GetTurns() => SessionMemoryStore.GetTurns(EffectiveSessionId);
 
         public void SaveIfOptedIn(string summary = "")
-            => PersistentMemoryStore.SaveSession(sessionId, SessionMemoryStore.GetTurns(sessionId), summary, enablePersistentStorage, maxTurns);
+            => PersistentMemoryStore.SaveSession(EffectiveSessionId, SessionMemoryStore.GetTurns(EffectiveSessionId), summary, enablePersistentStorage, maxTurns);
 
         public void ClearMemory()
         {
-            SessionMemoryStore.ClearSession(sessionId);
-            PersistentMemoryStore.DeleteSession(sessionId);
+            SessionMemoryStore.ClearSession(EffectiveSessionId);
+            PersistentMemoryStore.DeleteSession(EffectiveSessionId);
         }
     }
 }

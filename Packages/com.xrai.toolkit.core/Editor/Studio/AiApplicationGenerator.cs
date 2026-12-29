@@ -128,6 +128,12 @@ namespace XRAI.Toolkit.Studio.Editor
                 app.EndpointUrl,
                 app.ProviderKind == LlmProviderKind.Mock ? "mock" : app.Model,
                 app.SystemPrompt);
+            assistant.ConfigureSession(app.SessionId);
+            var providerSettings = new SerializedObject(assistant);
+            providerSettings.FindProperty("bearerEnvVarName").stringValue = app.BearerEnvVarName;
+            providerSettings.FindProperty("azureApiVersion").stringValue = app.AzureApiVersion;
+            providerSettings.FindProperty("timeoutSeconds").floatValue = app.TimeoutSeconds;
+            providerSettings.ApplyModifiedPropertiesWithoutUndo();
 
             if (app.MemoryMode != MemoryModeKind.None)
             {

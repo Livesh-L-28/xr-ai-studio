@@ -67,9 +67,11 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public Task<MultiAgentExecutionResult> ExecuteMultiAgentAsync(
             string task,
             string sessionId,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            int? maxStepsOverride = null,
+            TimeSpan? timeBudgetOverride = null)
         {
-            return MultiAgent.RunSequentialAsync(task, sessionId, cancellationToken);
+            return MultiAgent.RunSequentialAsync(task, sessionId, cancellationToken, maxStepsOverride, timeBudgetOverride);
         }
 
         public Task<SupervisorDispatchResult> ExecuteSupervisorAsync(

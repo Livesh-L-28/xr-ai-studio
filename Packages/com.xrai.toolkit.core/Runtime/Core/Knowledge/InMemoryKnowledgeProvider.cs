@@ -56,6 +56,8 @@ namespace XRAI.Toolkit.Runtime.Knowledge
             var scored = new List<(KnowledgeEvidence ev, float score)>();
             foreach (KnowledgeEvidence ev in _corpus)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (ev == null || !ConfiguredKnowledgeProvider.MatchesFilters(ev, query.Filters)) continue;
                 if (!string.IsNullOrWhiteSpace(query.KnowledgeBaseId) &&
                     !string.IsNullOrWhiteSpace(ev.Provenance) &&
                     !string.Equals(ev.Provenance, query.KnowledgeBaseId, StringComparison.OrdinalIgnoreCase))

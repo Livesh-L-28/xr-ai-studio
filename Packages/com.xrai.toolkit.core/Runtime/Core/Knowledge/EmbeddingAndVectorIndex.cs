@@ -192,6 +192,7 @@ namespace XRAI.Toolkit.Runtime.Knowledge
             int topK = query.TopK > 0 ? query.TopK : 4;
 
             List<KnowledgeEvidence> hits = _chunks
+                .Where(c => ConfiguredKnowledgeProvider.MatchesFilters(c.Evidence, query.Filters))
                 .Where(c => string.IsNullOrWhiteSpace(query.KnowledgeBaseId) ||
                             string.IsNullOrWhiteSpace(c.Evidence.Provenance) ||
                             string.Equals(c.Evidence.Provenance, query.KnowledgeBaseId, StringComparison.OrdinalIgnoreCase))

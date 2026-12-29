@@ -84,11 +84,12 @@ namespace XRAI.Toolkit.Runtime.Knowledge
                 var item = list[i];
                 if (item == null || string.IsNullOrWhiteSpace(item.ChunkId)) continue;
                 double contribution = 1.0 / (rrfK + (i + 1));
-                scores[item.ChunkId] = scores.TryGetValue(item.ChunkId, out double existing)
+                string key = (item.DocumentId ?? "").Length + ":" + item.DocumentId + item.ChunkId;
+                scores[key] = scores.TryGetValue(key, out double existing)
                     ? existing + contribution
                     : contribution;
-                if (!lookup.ContainsKey(item.ChunkId))
-                    lookup[item.ChunkId] = item;
+                if (!lookup.ContainsKey(key))
+                    lookup[key] = item;
             }
         }
     }

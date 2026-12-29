@@ -53,7 +53,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                 Assert.AreEqual(KnowledgeRetrievalStatus.Succeeded, result.Status);
                 Assert.AreEqual("Manual", result.Evidence[0].SourceTitle);
                 Assert.AreEqual("2", result.Evidence[0].PageLabel);
-                Assert.ThrowsAsync<NotSupportedException>(async () => await provider.RetrieveAsync(
+                Assert.ThrowsAsync<InvalidOperationException>(async () => await provider.RetrieveAsync(
                     new KnowledgeQuery { KnowledgeBaseId = "docs", QueryText = "question", Filters = new Dictionary<string, string> { ["role"] = "operator" } }, CancellationToken.None));
                 handler.Fail = true;
                 Assert.ThrowsAsync<InvalidOperationException>(async () => await adapter.QueryAsync("docs", new[] { 1f, 0f, 0f }, 3));

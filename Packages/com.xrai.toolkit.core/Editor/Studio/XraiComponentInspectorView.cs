@@ -126,6 +126,11 @@ namespace XRAI.Toolkit.Studio.Editor
                 case "scene_context":
                     RenderSceneContextInspector(node);
                     break;
+                case "multi_agent":
+                    AddIntField("Maximum Agent Steps", node.MultiAgentMaxSteps, v => { node.MultiAgentMaxSteps = Mathf.Clamp(v, 1, 256); _onNodeChanged?.Invoke(node); });
+                    AddTextField("Total Agent Time Budget (seconds)", node.MultiAgentTimeBudgetSeconds.ToString("F1"), v => { if (float.TryParse(v, out float seconds)) { node.MultiAgentTimeBudgetSeconds = Mathf.Clamp(seconds, 0.1f, 3600f); _onNodeChanged?.Invoke(node); } });
+                    _scroll.Add(new HelpBox("Register actual agent providers with WorkflowRunner.Dispatcher.MultiAgent. A connected RAG node must retrieve evidence before agents execute.", HelpBoxMessageType.Info));
+                    break;
                 case "memory":
                     RenderMemoryInspector(node);
                     break;
@@ -335,6 +340,9 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderTtsInspector(WorkflowNode node)
         {
+            var optionalSpeech = new Toggle("Allow explicit text-only fallback if TTS fails") { value = node.TtsOptional };
+            optionalSpeech.RegisterValueChangedCallback(e => { node.TtsOptional = e.newValue; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(optionalSpeech);
             AddTextField("TTS Endpoint URL", node.TtsEndpointUrl, v => { node.TtsEndpointUrl = v; _onNodeChanged?.Invoke(node); });
             var presetBtn = new Button(() =>
             {
@@ -392,9 +400,7 @@ namespace XRAI.Toolkit.Studio.Editor
                 _scroll.Add(dd);
             }
             AddTextField("Approved Action ID", node.ApprovedActionId, v => { node.ApprovedActionId = v; _onNodeChanged?.Invoke(node); });
-            var confToggle = new Toggle("Human Confirmation Granted") { value = node.HumanConfirmationGranted, style = { marginTop = 6 } };
-            confToggle.RegisterValueChangedCallback(e => { node.HumanConfirmationGranted = e.newValue; _onNodeChanged?.Invoke(node); });
-            _scroll.Add(confToggle);
+            _scroll.Add(new HelpBox("Actions that require confirmation must receive a one-use approval from the application's confirmation UI at runtime.", HelpBoxMessageType.Info));
 
             var testBtn = new Button(() =>
             {
@@ -610,7 +616,7 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderRagInspector(WorkflowNode node)
         {
-            var modes = new List<string> { "lexical", "semantic", "hybrid", "external_rag" };
+            var modes = new List<string> { "lexical", "semantic", "hybrid", "external_rag", "graph" };
             int idx = Mathf.Max(0, modes.IndexOf(node.RetrievalMode));
             var modeLbl = new Label("Retrieval Mode");
             modeLbl.AddToClassList("xrai-field-label");
@@ -620,8 +626,16 @@ namespace XRAI.Toolkit.Studio.Editor
             modeDrop.RegisterValueChangedCallback(e => { node.RetrievalMode = e.newValue; _onNodeChanged?.Invoke(node); Render(node); });
             _scroll.Add(modeDrop);
 
+            if (node.RetrievalMode == "graph")
+            {
+                AddIntField("Graph Maximum Hops", node.GraphMaximumHops, v => { node.GraphMaximumHops = Mathf.Clamp(v, 1, 4); _onNodeChanged?.Invoke(node); });
+                _scroll.Add(new Label("Select a JSON array of source-attributed Subject/Predicate/Object facts. Filters are applied before graph traversal."));
+            }
             AddTextField("Knowledge Base ID", node.KnowledgeBaseId, v => { node.KnowledgeBaseId = v; _onNodeChanged?.Invoke(node); });
             AddTextField("Document Path (.txt/.md/.csv/.pdf)", node.DocumentPath, v => { node.DocumentPath = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Optional Document Parser URL", node.DocumentParserEndpoint, v => { node.DocumentParserEndpoint = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Parser Credential Environment Variable", node.DocumentParserTokenEnvVar, v => { node.DocumentParserTokenEnvVar = v; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(new Label("Use the processing service /ingest/document endpoint for DOCX, HTML and compressed text PDFs. Scanned documents still require OCR."));
 
             var browseBtn = new Button(() =>
             {
@@ -649,10 +663,37 @@ namespace XRAI.Toolkit.Studio.Editor
                 AddTextField("Vector Service URL", node.VectorServiceUrl, v => { node.VectorServiceUrl = v; _onNodeChanged?.Invoke(node); });
                 AddTextField("Token Environment Variable (optional)", node.VectorTokenEnvVarName, v => { node.VectorTokenEnvVarName = v; _onNodeChanged?.Invoke(node); });
                 _scroll.Add(new Button(() => IndexExternalRagAsync(node)) { text = "Index Document into Collection" });
-                _scroll.Add(new Label("Index once, then retrieve from the existing collection. Use a new collection when replacing or deleting document chunks."));
+                _scroll.Add(new Label("Index once, then retrieve from the existing collection. Delete obsolete document chunks before indexing a replacement."));
+                var documentId = new TextField("Document ID to Delete");
+                _scroll.Add(documentId);
+                _scroll.Add(new Button(() => DeleteExternalRagAsync(node, documentId.value)) { text = "Delete Document Chunks" });
+                _scroll.Add(new Button(() => DeleteExternalRagAsync(node, null)) { text = "Delete Entire Collection" });
             }
 
             AddIntField("Top K Passages", node.TopK, v => { node.TopK = Mathf.Clamp(v, 1, 20); _onNodeChanged?.Invoke(node); });
+
+            AddTextField("Cross-Encoder Base URL (optional)", node.CrossEncoderEndpoint, v => { node.CrossEncoderEndpoint = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Cross-Encoder Credential Environment", node.CrossEncoderCredentialEnv, v => { node.CrossEncoderCredentialEnv = v; _onNodeChanged?.Invoke(node); });
+            AddIntField("Rerank Candidate Count", node.RerankCandidateCount, v => { node.RerankCandidateCount = Mathf.Clamp(v, 1, 32); _onNodeChanged?.Invoke(node); });
+
+            var modelTransform = new Toggle("Model Query Rewrite / Decomposition") { value = node.UseModelQueryTransform };
+            modelTransform.RegisterValueChangedCallback(e => { node.UseModelQueryTransform = e.newValue; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(modelTransform);
+            AddTextField("Query Planner Provider Mode", node.QueryTransformProviderMode, v => { node.QueryTransformProviderMode = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Query Planner Endpoint", node.QueryTransformEndpoint, v => { node.QueryTransformEndpoint = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Query Planner Model", node.QueryTransformModel, v => { node.QueryTransformModel = v; _onNodeChanged?.Invoke(node); });
+            AddTextField("Query Planner Credential Environment", node.QueryTransformCredentialEnv, v => { node.QueryTransformCredentialEnv = v; _onNodeChanged?.Invoke(node); });
+
+            var expand = new Toggle("Expand Query (lexical terms)") { value = node.ExpandRetrievalQuery };
+            expand.RegisterValueChangedCallback(e => { node.ExpandRetrievalQuery = e.newValue; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(expand);
+            var rerank = new Toggle("Rerank by Term Overlap") { value = node.LexicalReranking };
+            rerank.RegisterValueChangedCallback(e => { node.LexicalReranking = e.newValue; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(rerank);
+            AddIntField("Maximum Retrieval Queries", node.MaxRetrievalQueries, v => { node.MaxRetrievalQueries = Mathf.Clamp(v, 1, 8); _onNodeChanged?.Invoke(node); });
+            AddIntField("Evidence Character Budget (0 = unlimited)", node.MaxEvidenceCharacters, v => { node.MaxEvidenceCharacters = Mathf.Max(0, v); _onNodeChanged?.Invoke(node); });
+            AddTextField("Metadata Filters JSON", node.RetrievalFiltersJson, v => { node.RetrievalFiltersJson = v; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(new Label("Selection filters do not grant document access. Enforce caller permissions at the service boundary."));
 
             var advRag = new Foldout { text = "Chunking & Threshold", value = false, style = { marginTop = 8 } };
             AddIntFieldTo(advRag, "Chunk Size (chars)", node.ChunkSize, v => { node.ChunkSize = Mathf.Clamp(v, 80, 4000); _onNodeChanged?.Invoke(node); });
@@ -667,6 +708,34 @@ namespace XRAI.Toolkit.Studio.Editor
             testBox.Add(testBtn);
             AddTestStatusLabel(testBox, node.NodeId);
             _scroll.Add(testBox);
+        }
+
+        private async void DeleteExternalRagAsync(WorkflowNode node, string documentId)
+        {
+            bool entireCollection = documentId == null;
+            if (string.IsNullOrWhiteSpace(node.KnowledgeBaseId) || (!entireCollection && string.IsNullOrWhiteSpace(documentId)))
+            {
+                SetNodeTestResult(node.NodeId, "Collection and document ID are required for deletion.", true);
+                Render(node);
+                return;
+            }
+            if (!EditorUtility.DisplayDialog("Delete indexed data", entireCollection
+                ? "Delete every document in the configured collection?" : "Delete all chunks belonging to this document?", "Delete", "Cancel")) return;
+            try
+            {
+                using (var adapter = new HttpFaissVectorAdapter(node.VectorServiceUrl, backend: node.VectorBackend, tokenEnvVar: node.VectorTokenEnvVarName))
+                {
+                    string message = entireCollection
+                        ? (await adapter.DeleteCollectionAsync(node.KnowledgeBaseId) ? "Collection deleted." : "Collection did not exist.")
+                        : $"Deleted {await adapter.DeleteDocumentAsync(node.KnowledgeBaseId, documentId)} chunk(s).";
+                    SetNodeTestResult(node.NodeId, message, false);
+                }
+            }
+            catch (Exception ex)
+            {
+                SetNodeTestResult(node.NodeId, $"Deletion failed ({ex.GetType().Name}). Check service and authorization configuration.", true);
+            }
+            Render(node);
         }
 
         private async void IndexExternalRagAsync(WorkflowNode node)
@@ -806,7 +875,7 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderLlmInspector(WorkflowNode node)
         {
-            var providers = new List<string> { "ollama", "openai_compatible", "rest", "mock" };
+            var providers = new List<string> { "ollama", "openai_compatible", "gemini", "claude", "azure_openai", "rest", "mock" };
             int idx = Mathf.Max(0, providers.IndexOf(node.ProviderMode));
             var providerLabel = new Label("Provider");
             providerLabel.AddToClassList("xrai-field-label");
@@ -816,6 +885,9 @@ namespace XRAI.Toolkit.Studio.Editor
             providerDropdown.RegisterValueChangedCallback(e =>
             {
                 node.ProviderMode = e.newValue;
+                if (e.newValue == "gemini") { node.EndpointUrl = "https://generativelanguage.googleapis.com"; node.BearerEnvVarName = "GEMINI_API_KEY"; node.Model = string.Empty; }
+                if (e.newValue == "claude") { node.EndpointUrl = "https://api.anthropic.com"; node.BearerEnvVarName = "ANTHROPIC_API_KEY"; node.Model = string.Empty; }
+                if (e.newValue == "azure_openai") { node.EndpointUrl = string.Empty; node.BearerEnvVarName = "AZURE_OPENAI_API_KEY"; node.Model = string.Empty; }
                 if (e.newValue == "ollama" && string.IsNullOrWhiteSpace(node.EndpointUrl))
                     node.EndpointUrl = "http://127.0.0.1:11434";
                 _onNodeChanged?.Invoke(node);
@@ -825,7 +897,7 @@ namespace XRAI.Toolkit.Studio.Editor
 
             AddTextField("Model", node.Model, v => { node.Model = v; _onNodeChanged?.Invoke(node); });
 
-            if (node.ProviderMode == "ollama" || node.ProviderMode == "openai_compatible")
+            if (node.ProviderMode == "ollama" || node.ProviderMode == "openai_compatible" || node.ProviderMode == "gemini" || node.ProviderMode == "claude")
             {
                 var discoverBtn = new Button(() => DiscoverModelsAsync(node)) { text = "Discover Models" };
                 discoverBtn.AddToClassList("xrai-tb-btn");
@@ -835,6 +907,8 @@ namespace XRAI.Toolkit.Studio.Editor
             }
 
             AddTextField("Endpoint", node.EndpointUrl, v => { node.EndpointUrl = v; _onNodeChanged?.Invoke(node); });
+            if (node.ProviderMode == "azure_openai")
+                AddTextField("Azure API Version", node.AzureApiVersion, v => { node.AzureApiVersion = v; _onNodeChanged?.Invoke(node); });
 
             var tempLabel = new Label($"Temperature ({node.Temperature:F2})");
             tempLabel.AddToClassList("xrai-field-label");
@@ -869,6 +943,21 @@ namespace XRAI.Toolkit.Studio.Editor
                 var thinkToggle = new Toggle("Disable Reasoning (<think>)") { value = node.DisableReasoning, style = { marginTop = 6 } };
                 thinkToggle.RegisterValueChangedCallback(e => { node.DisableReasoning = e.newValue; _onNodeChanged?.Invoke(node); });
                 _scroll.Add(thinkToggle);
+            }
+
+            if (node.ProviderMode == "ollama" || node.ProviderMode == "openai_compatible")
+            {
+                var nativeTools = new Toggle("Native tools (bounded, nonstreaming)") { value = node.NativeToolCallingEnabled };
+                nativeTools.RegisterValueChangedCallback(e => { node.NativeToolCallingEnabled = e.newValue; if (e.newValue) node.Streaming = false; _onNodeChanged?.Invoke(node); Render(node); });
+                _scroll.Add(nativeTools);
+                if (node.NativeToolCallingEnabled)
+                {
+                    AddTextField("Advertised tool IDs (comma separated)", string.Join(",", node.NativeToolIds ?? Array.Empty<string>()), v => { node.NativeToolIds = v.Split(',').Select(id => id.Trim()).Where(id => id.Length > 0).ToArray(); _onNodeChanged?.Invoke(node); });
+                    AddIntField("Maximum model rounds", node.NativeToolMaxModelRounds, v => { node.NativeToolMaxModelRounds = Mathf.Clamp(v, 1, 64); _onNodeChanged?.Invoke(node); });
+                    AddIntField("Maximum tool calls", node.NativeToolMaxCalls, v => { node.NativeToolMaxCalls = Mathf.Clamp(v, 1, 256); _onNodeChanged?.Invoke(node); });
+                    AddIntField("Tool timeout (seconds)", node.NativeToolTimeoutSeconds, v => { node.NativeToolTimeoutSeconds = Mathf.Clamp(v, 1, 3600); _onNodeChanged?.Invoke(node); });
+                    _scroll.Add(new HelpBox("Register schemas and allowlist tools in the host registry. Human confirmation requires the trusted host ToolApprovalHandler callback for each call; this toggle grants no permissions.", HelpBoxMessageType.Info));
+                }
             }
 
             var testBox = new VisualElement();

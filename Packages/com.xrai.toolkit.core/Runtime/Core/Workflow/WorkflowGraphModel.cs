@@ -127,6 +127,12 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public float TimeoutSeconds = 30f;
         public bool DisableReasoning = true;
         public bool StructuredJsonOutput = false;
+        public bool NativeToolCallingEnabled;
+        public string[] NativeToolIds = Array.Empty<string>();
+        public int NativeToolMaxModelRounds = 6;
+        public int NativeToolMaxCalls = 8;
+        public int NativeToolTimeoutSeconds = 15;
+        public string AzureApiVersion = "2024-10-21";
         public string BearerEnvVarName = "XRAI_AI_BEARER_TOKEN";
         public bool OverrideEndpointUrl = false;
         public bool OverrideModel = false;
@@ -140,6 +146,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
         // RAG
         public string KnowledgeBaseId = "kb-local";
         public string DocumentPath = string.Empty;
+        public string DocumentParserEndpoint = string.Empty;
+        public string DocumentParserTokenEnvVar = string.Empty;
+        public int GraphMaximumHops = 2;
         public string RetrievalMode = "lexical"; // lexical | semantic | hybrid | external_rag
         public string ChunkingMode = "fixed"; // fixed | sentence | paragraph
         public string EmbeddingModel = "all-minilm:22m";
@@ -151,6 +160,19 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public int ChunkOverlap = 60;
         public float RetrievalThreshold = 0.0f;
         public int TopK = 4;
+        public bool UseModelQueryTransform;
+        public string QueryTransformProviderMode = "ollama";
+        public string QueryTransformEndpoint = "http://127.0.0.1:11434";
+        public string QueryTransformModel = "llama3.2:3b";
+        public string QueryTransformCredentialEnv = "XRAI_AI_BEARER_TOKEN";
+        public bool ExpandRetrievalQuery;
+        public bool LexicalReranking;
+        public string CrossEncoderEndpoint = string.Empty;
+        public string CrossEncoderCredentialEnv = "XRAI_RERANK_TOKEN";
+        public int RerankCandidateCount = 16;
+        public int MaxRetrievalQueries = 3;
+        public int MaxEvidenceCharacters;
+        public string RetrievalFiltersJson = "{}"; // Selection filters, not caller authorization.
 
         // Scene Context
         public string SceneScopeFilter = string.Empty;
@@ -168,6 +190,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public int MaxRecordingSeconds = 10;
         public string SttEndpointUrl = string.Empty;
         public string TtsEndpointUrl = string.Empty;
+        public bool TtsOptional; // Explicit text-only degradation; false means connected speech is required.
         public string VoiceId = "default";
         public string Language = "en";
         public float SpeechRate = 1.0f;
@@ -190,6 +213,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string VisionEndpointUrl = string.Empty;
         public string VisionTask = "ObjectDetection";
         public int MultiAgentMaxSteps = 6;
+        public float MultiAgentTimeBudgetSeconds = 60f;
 
         // Control Flow & Data Processing
         public string ConditionOperator = "contains"; // contains | not_empty | equals
@@ -203,7 +227,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string AssignedProfileName = string.Empty;
         public string AssignedProfileGuid = string.Empty;
         public bool OverrideProfileSettings = false;
-        public bool HumanConfirmationGranted = true;
+        public bool HumanConfirmationGranted = false; // Legacy UI state only; never runtime authorization.
         public string TestSchemaJsonInput = string.Empty;
         public string StructuredSchemaGuid = string.Empty;
         public bool StrictValidation = true;

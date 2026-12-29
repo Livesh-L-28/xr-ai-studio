@@ -24,8 +24,8 @@ namespace XRAI.Toolkit.Studio.Editor
         private string _nlPrompt = "Create a document assistant that answers questions from service manuals";
         private WorkflowGenerationProposal _lastProposal;
         private string _statusMessage = string.Empty;
-        private readonly TokenUsageAndCostTracker _costTracker = new TokenUsageAndCostTracker();
-        private readonly XraiToolRegistry _toolRegistry = new XraiToolRegistry();
+        private TokenUsageAndCostTracker _costTracker => WorkflowRunner.GlobalCostTracker;
+        private XraiToolRegistry _toolRegistry => WorkflowRunner.GlobalToolRegistry;
 
         [MenuItem("Tools/XR AI Toolkit/Quick Builder (2.0)")]
         public static void ShowWindow()
@@ -117,7 +117,7 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void DrawTemplatesSection()
         {
-            EditorGUILayout.LabelField("Application Templates (12 Registered)", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Application Templates (13 Registered)", EditorStyles.boldLabel);
             var templates = ApplicationTemplateRegistry.GetAll();
             foreach (var tpl in templates)
             {

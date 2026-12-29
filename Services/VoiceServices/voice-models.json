@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    "fastapi==0.168.3", "faster-whisper==1.2.1", "kokoro-onnx==0.6.1",
+    "numpy==2.4.6", "pydantic==2.14.4", "soundfile==0.14.0", "uvicorn==0.58.0"
+  ],
+  "dependency_policy": "Original project direct dependency pins; successful setup records all resolved transitive versions in requirements-resolved.txt. This is not a cross-platform hash lock.",
+  "license_sources": {
+    "faster_whisper_code": {"license": "MIT", "url": "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE"},
+    "whisper_model": {"license": "MIT", "url": "https://huggingface.co/Systran/faster-whisper-tiny.en"},
+    "kokoro_onnx_code": {"license": "MIT", "url": "https://github.com/thewh1teagle/kokoro-onnx/blob/main/LICENSE"},
+    "kokoro_weights": {"license": "Apache-2.0", "url": "https://huggingface.co/hexgrad/Kokoro-82M"},
+    "kokoro_voices": {"license": "Review upstream model/voice notices before redistribution", "url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"}
+  },
+  "models": [
+    {
+      "name": "faster-whisper-tiny.en",
+      "revision": "0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+      "source": "https://huggingface.co/Systran/faster-whisper-tiny.en/tree/0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+      "files": [
+        {"path": "faster-whisper-tiny.en/config.json", "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/0d3d19a32d3338f10357c0889762bd8d64bbdeba/config.json", "sha256": null},
+        {"path": "faster-whisper-tiny.en/model.bin", "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/0d3d19a32d3338f10357c0889762bd8d64bbdeba/model.bin", "sha256": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a", "hash_source": "https://huggingface.co/Systran/faster-whisper-tiny.en/blob/main/model.bin"},
+        {"path": "faster-whisper-tiny.en/tokenizer.json", "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/0d3d19a32d3338f10357c0889762bd8d64bbdeba/tokenizer.json", "sha256": null},
+        {"path": "faster-whisper-tiny.en/vocabulary.txt", "url": "https://huggingface.co/Systran/faster-whisper-tiny.en/resolve/0d3d19a32d3338f10357c0889762bd8d64bbdeba/vocabulary.txt", "sha256": null}
+      ]
+    },
+    {
+      "name": "kokoro-v1.0",
+      "revision": "model-files-v1.0",
+      "source": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0",
+      "hash_policy": "No authoritative full SHA256 was available in inspected release metadata. Observed hashes are recorded after download; this is not upstream authenticity verification.",
+      "files": [
+        {"path": "kokoro-v1.0.onnx", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx", "sha256": null},
+        {"path": "voices-v1.0.bin", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin", "sha256": null}
+      ]
+    }
+  ]
+}

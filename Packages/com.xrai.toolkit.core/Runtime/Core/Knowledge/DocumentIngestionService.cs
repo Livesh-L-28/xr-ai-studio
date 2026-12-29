@@ -43,6 +43,16 @@ namespace XRAI.Toolkit.Runtime.Knowledge
             if (parser != null && !ExternalParsers.Contains(parser)) ExternalParsers.Add(parser);
         }
 
+        public static DocumentIngestionResult IngestText(string text, string documentId, string sourceTitle,
+            string knowledgeBaseId = "kb-local", int chunkSizeChars = 400, int overlapChars = 60,
+            ChunkingStrategy strategy = ChunkingStrategy.FixedSize)
+        {
+            if (string.IsNullOrWhiteSpace(documentId)) throw new ArgumentException("Document ID is required.");
+            var result = new DocumentIngestionResult { DocumentId = documentId, FileType = ".text" };
+            return ChunkTextIntoResult(result, documentId, sourceTitle ?? documentId, text,
+                knowledgeBaseId, chunkSizeChars, overlapChars, strategy);
+        }
+
         public static DocumentIngestionResult IngestTextAsset(UnityEngine.TextAsset asset, string knowledgeBaseId = "kb-local", int chunkSizeChars = 400, int overlapChars = 60, ChunkingStrategy strategy = ChunkingStrategy.FixedSize)
         {
             var res = new DocumentIngestionResult();

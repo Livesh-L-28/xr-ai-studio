@@ -2,9 +2,9 @@ name: XR AI Studio CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, development/xr-ai-studio-next ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, development/xr-ai-studio-next ]
 
 jobs:
   validate-repository:
@@ -29,11 +29,46 @@ jobs:
         run: |
           ! grep -rnE "(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|Bearer [A-Za-z0-9._-]{20,})" Packages/ Services/ Documentation/
 
-  # Optional Unity Test Runner job (requires UNITY_LICENSE / UNITY_EMAIL / UNITY_PASSWORD secrets)
+  release-tool-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify fail-closed release tooling
+        run: python -m unittest discover -s Tools/tests -v
+
+  # A configured Unity license is required. This job executes actual tests;
+  # hosted runners have no local inference service, so live-provider gates
+  # must also pass in the independent local release validation project.
   unity-tests:
     if: ${{ vars.ENABLE_UNITY_CI == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run EditMode & PlayMode tests (requires configured Unity license secrets)
-        run: echo "Configure game-ci/unity-test-runner@v4 with UNITY_LICENSE secret to run automated Unity 6000.3.5f2 tests."
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Package and initialize isolated acceptance project
+        run: |
+          python Tools/release_validation.py package
+          python Tools/release_validation.py init-project
+      - name: Execute Unity EditMode and PlayMode tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: ReleaseValidation/current/CleanUnityProject
+          unityVersion: 6000.3.5f2
+          testMode: all
+          artifactsPath: unity-test-results
+      - name: Preserve actual Unity results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-test-results
+          path: unity-test-results
+          if-no-files-found: error

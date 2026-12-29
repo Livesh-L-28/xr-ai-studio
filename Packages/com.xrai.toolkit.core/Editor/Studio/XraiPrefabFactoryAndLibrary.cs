@@ -18,6 +18,7 @@ namespace XRAI.Toolkit.Studio.Editor
     public static class XraiPrefabFactory
     {
         public const string PackagePrefabFolder = "Packages/com.xrai.toolkit.core/Prefabs";
+        public const string GeneratedPrefabFolder = "Assets/XRAI/GeneratedPrefabs";
 
         public static readonly (string TypeId, string FileName, string Title, string Description)[] PrefabSpecs =
         {
@@ -39,18 +40,20 @@ namespace XRAI.Toolkit.Studio.Editor
         {
             var spec = PrefabSpecs.FirstOrDefault(s => s.TypeId == typeId);
             if (string.IsNullOrEmpty(spec.FileName)) return string.Empty;
-            return $"{PackagePrefabFolder}/{spec.FileName}";
+            string generated = $"{GeneratedPrefabFolder}/{spec.FileName}";
+            return AssetDatabase.LoadAssetAtPath<GameObject>(generated) != null
+                ? generated : $"{PackagePrefabFolder}/{spec.FileName}";
         }
 
         [MenuItem("Tools/XR AI Toolkit/Rebuild 12 UI Prefabs", priority = 30)]
         public static void EnsureAllPrefabsExist()
         {
-            string fullDir = Path.GetFullPath(PackagePrefabFolder);
+            string fullDir = Path.GetFullPath(GeneratedPrefabFolder);
             if (!Directory.Exists(fullDir)) Directory.CreateDirectory(fullDir);
 
             foreach (var spec in PrefabSpecs)
             {
-                string assetPath = $"{PackagePrefabFolder}/{spec.FileName}";
+                string assetPath = $"{GeneratedPrefabFolder}/{spec.FileName}";
                 GameObject built = BuildStyledPrefabRoot(spec.TypeId, spec.Title);
                 PrefabUtility.SaveAsPrefabAsset(built, assetPath);
                 UnityEngine.Object.DestroyImmediate(built);

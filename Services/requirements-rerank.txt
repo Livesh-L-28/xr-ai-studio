@@ -1,0 +1,10 @@
+# Optional CPU-only ONNX cross-encoder service; install into Services/.venv-rerank.
+# Python 3.11. Model weights are provisioned separately and are not distributed.
+onnxruntime==1.32.0
+tokenizers==0.22.2
+numpy==2.4.6
+fastapi==0.169.1
+uvicorn==0.58.0
+pydantic==2.14.4
+httpx==0.29.0
+psutil==7.2.2

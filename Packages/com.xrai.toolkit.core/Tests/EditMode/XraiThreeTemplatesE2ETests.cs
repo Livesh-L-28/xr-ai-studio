@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
+using XRAI.Toolkit.Runtime;
+using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Agents;
 using XRAI.Toolkit.Runtime.Contracts;
 using XRAI.Toolkit.Runtime.Templates;
@@ -56,6 +58,11 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
         [Test]
         public async Task MultiAgentAssistant_ExecutesViaWorkflowRunnerDispatcher()
         {
+            var previousKnowledge = XraiToolkitServices.KnowledgeProvider;
+            XraiToolkitServices.KnowledgeProvider = new InMemoryKnowledgeProvider(new[]
+            {
+                new KnowledgeEvidence { ChunkId = "inspection-plan", Provenance = "kb-agent", Content = "Plan inspection by checking the safety gauge first." }
+            });
             var prev = WorkflowRunner.Dispatcher;
             var d = new WorkflowRuntimeServiceDispatcher();
             d.MultiAgent.RegisterAgent(new AgentRoleSpec { AgentId = "planner", Role = "Planner", SystemInstruction = "Plan", Provider = new StubAgentProvider() });
@@ -71,6 +78,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             finally
             {
                 WorkflowRunner.Dispatcher = prev;
+                XraiToolkitServices.KnowledgeProvider = previousKnowledge;
             }
         }
 

@@ -26,9 +26,9 @@ using XRAI.Toolkit.Runtime.Workflow;
 namespace XRAI.Toolkit.Studio.Editor
 {
     /// <summary>
-    /// Central 11-tool Management Hub for XR AI Studio profiles, schemas, actions, voice, templates, and diagnostics.
+    /// Shared management surfaces for XR AI Studio profiles, schemas, actions, voice, templates, and diagnostics.
     /// </summary>
-    public sealed class XraiManagementHubWindow : EditorWindow
+    public sealed partial class XraiManagementHubWindow : EditorWindow
     {
         public enum HubTab
         {
@@ -42,10 +42,16 @@ namespace XRAI.Toolkit.Studio.Editor
             VoiceConfig,
             DeploymentProfiles,
             WorkflowTemplates,
-            DiagnosticsAndEval
+            DiagnosticsAndEval,
+            AiModels,
+            Agents,
+            ToolsAndMcp,
+            VisionAndMultimodal,
+            ReusableProfiles,
+            AiServices
         }
 
-        private HubTab _activeTab = HubTab.AiProviders;
+        [SerializeField] private HubTab _activeTab = HubTab.AiProviders;
         private VisualElement _sidebar;
         private ScrollView _content;
         private Label _statusLbl;
@@ -57,6 +63,21 @@ namespace XRAI.Toolkit.Studio.Editor
         private string _sttTestUrl = "http://127.0.0.1:8781/stt";
         private string _ttsTestUrl = "http://127.0.0.1:8782/tts";
         private string _ttsTestVoice = "af_heart";
+        [SerializeField] private string _memorySessionId = string.Empty;
+        [SerializeField] private bool _inspectPersistentMemory;
+        [SerializeField] private string _persistentMemoryOverridePath = string.Empty;
+        private XraiMemoryInspection _memorySnapshot;
+        private CancellationTokenSource _providerChecksLifetime;
+
+        private void OnEnable() => _providerChecksLifetime = new CancellationTokenSource();
+
+        private void OnDisable()
+        {
+            _providerChecksLifetime?.Cancel();
+            _providerChecksLifetime?.Dispose();
+            _providerChecksLifetime = null;
+            _memorySnapshot = null;
+        }
 
         [MenuItem("Tools/XR AI Toolkit/Management Hub", priority = 15)]
         public static void ShowHub() => ShowTab(HubTab.AiProviders);
@@ -71,9 +92,9 @@ namespace XRAI.Toolkit.Studio.Editor
         public static void OpenSceneContext() => ShowTab(HubTab.SceneContext);
         [MenuItem("Tools/XR AI Toolkit/Managers/Memory Manager", priority = 104)]
         public static void OpenMemory() => ShowTab(HubTab.Memory);
-        [MenuItem("Tools/XR AI Toolkit/Managers/Schema Builder", priority = 105)]
+        [MenuItem("Tools/XR AI Toolkit/Managers/Evaluation Manager", priority = 105)]
         public static void OpenSchemas() => ShowTab(HubTab.SchemaBuilder);
-        [MenuItem("Tools/XR AI Toolkit/Managers/Action Registry", priority = 106)]
+        [MenuItem("Tools/XR AI Toolkit/Managers/Security & Governance", priority = 106)]
         public static void OpenActions() => ShowTab(HubTab.ActionRegistry);
         [MenuItem("Tools/XR AI Toolkit/Managers/Voice Configuration", priority = 107)]
         public static void OpenVoice() => ShowTab(HubTab.VoiceConfig);
@@ -163,17 +184,23 @@ namespace XRAI.Toolkit.Studio.Editor
         {
             if (_sidebar == null) return;
             _sidebar.Clear();
-            AddNavBtn("1. AI Provider Manager", HubTab.AiProviders);
-            AddNavBtn("2. Knowledge Base Manager", HubTab.KnowledgeBases);
-            AddNavBtn("3. Prompt Library", HubTab.PromptLibrary);
-            AddNavBtn("4. Scene Context Builder", HubTab.SceneContext);
-            AddNavBtn("5. Memory Manager", HubTab.Memory);
-            AddNavBtn("6. Schema Builder", HubTab.SchemaBuilder);
-            AddNavBtn("7. Action Registry", HubTab.ActionRegistry);
-            AddNavBtn("8. Voice Configuration", HubTab.VoiceConfig);
-            AddNavBtn("9. Deployment Profiles", HubTab.DeploymentProfiles);
-            AddNavBtn("10. Workflow Templates", HubTab.WorkflowTemplates);
-            AddNavBtn("11. Diagnostics & Evaluation", HubTab.DiagnosticsAndEval);
+            AddNavBtn("1. AI Model Manager", HubTab.AiModels);
+            AddNavBtn("2. Provider Manager", HubTab.AiProviders);
+            AddNavBtn("3. Knowledge Base & RAG", HubTab.KnowledgeBases);
+            AddNavBtn("4. Agent Manager", HubTab.Agents);
+            AddNavBtn("5. Tools & MCP", HubTab.ToolsAndMcp);
+            AddNavBtn("6. Scene & XR Context", HubTab.SceneContext);
+            AddNavBtn("7. Memory Manager", HubTab.Memory);
+            AddNavBtn("8. Voice & Audio", HubTab.VoiceConfig);
+            AddNavBtn("9. Vision & Multimodal", HubTab.VisionAndMultimodal);
+            AddNavBtn("10. System Prompt & Structured Output", HubTab.PromptLibrary);
+            AddNavBtn("11. Evaluation Manager", HubTab.SchemaBuilder);
+            AddNavBtn("12. Monitoring & Diagnostics", HubTab.DiagnosticsAndEval);
+            AddNavBtn("13. Deployment Manager", HubTab.DeploymentProfiles);
+            AddNavBtn("14. AI Service Manager", HubTab.AiServices);
+            AddNavBtn("15. Workflow & Template", HubTab.WorkflowTemplates);
+            AddNavBtn("16. Reusable Config Profiles", HubTab.ReusableProfiles);
+            AddNavBtn("17. Security & Governance", HubTab.ActionRegistry);
         }
 
         private void AddNavBtn(string label, HubTab tab)
@@ -199,15 +226,21 @@ namespace XRAI.Toolkit.Studio.Editor
             {
                 case HubTab.AiProviders: RenderProvidersTab(); break;
                 case HubTab.KnowledgeBases: RenderKnowledgeTab(); break;
-                case HubTab.PromptLibrary: RenderPromptsTab(); break;
+                case HubTab.PromptLibrary: RenderPromptsTab(); RenderSchemaTab(); break;
                 case HubTab.SceneContext: RenderSceneContextTab(); break;
                 case HubTab.Memory: RenderMemoryTab(); break;
-                case HubTab.SchemaBuilder: RenderSchemaTab(); break;
-                case HubTab.ActionRegistry: RenderActionsTab(); break;
+                case HubTab.SchemaBuilder: RenderEvaluationManagerTab(); break;
+                case HubTab.ActionRegistry: RenderSecurityManagerTab(); break;
                 case HubTab.VoiceConfig: RenderVoiceTab(); break;
                 case HubTab.DeploymentProfiles: RenderDeploymentsTab(); break;
-                case HubTab.WorkflowTemplates: RenderTemplatesTab(); break;
-                case HubTab.DiagnosticsAndEval: RenderDiagnosticsTab(); break;
+                case HubTab.WorkflowTemplates: RenderCurrentTemplatesManagerTab(); break;
+                case HubTab.DiagnosticsAndEval: RenderDiagnosticsTab(); RenderRuntimeMonitoring(); break;
+                case HubTab.AiModels: RenderModelManagerTab(); break;
+                case HubTab.Agents: RenderAgentManagerTab(); break;
+                case HubTab.ToolsAndMcp: RenderToolsManagerTab(); break;
+                case HubTab.VisionAndMultimodal: RenderVisionManagerTab(); break;
+                case HubTab.ReusableProfiles: RenderReusableProfilesManagerTab(); break;
+                case HubTab.AiServices: RenderServiceManagerTab(); break;
             }
         }
 
@@ -288,27 +321,45 @@ namespace XRAI.Toolkit.Studio.Editor
         private void RenderProvidersTab()
         {
             AddHeader("1. AI Provider Manager", "Create, duplicate, test, and manage reusable LLMProviderProfileAsset and EmbeddingProviderProfileAsset configurations.");
+            _content.Add(new Button(() =>
+            {
+                _providerChecksLifetime?.Cancel();
+                _providerChecksLifetime?.Dispose();
+                _providerChecksLifetime = new CancellationTokenSource();
+                SetStatus("Provider discovery cancelled. Inference remains unverified.");
+            }) { text = "Cancel Provider Discovery", style = { alignSelf = Align.FlexStart, marginBottom = 8 } });
             RenderProfileListSection<LlmProviderProfileAsset>("+ New LLM Provider Profile", llm =>
             {
                 var info = new Label($"Kind={llm.providerKind} | Endpoint={llm.endpointUrl} | Model={llm.model} | Temp={llm.temperature:F2} | MaxTokens={llm.maxOutputTokens}")
                 { style = { fontSize = 11, color = XraiEditorTheme.Current.SecondaryText, marginTop = 4 } };
                 _content.Add(info);
-                var testBtn = new Button(async () =>
+                var discovered = new Label { style = { fontSize = 11, whiteSpace = WhiteSpace.Normal, color = XraiEditorTheme.Current.SecondaryText } };
+                Button testBtn = null;
+                testBtn = new Button(async () =>
                 {
-                    SetStatus($"Testing {llm.model} at {llm.endpointUrl}...");
-                    var opts = XraiConfigResolver.ResolveLlmOptions(null, llm, XraiConfigResolver.ActiveDeploymentProfile);
-                    if (llm.providerKind == LlmProviderKind.Ollama)
+                    testBtn.SetEnabled(false);
+                    CancellationToken token = _providerChecksLifetime?.Token ?? CancellationToken.None;
+                    try
                     {
-                        var p = new OllamaLlmProvider(opts);
-                        var models = await p.DiscoverModelsAsync(CancellationToken.None);
-                        EditorApplication.delayCall += () => SetStatus($"Ollama OK ({models.Models.Count} models): {string.Join(", ", models.Models)}");
+                        SetStatus("Discovering provider models...");
+                        discovered.text = string.Empty;
+                        var opts = XraiConfigResolver.ResolveLlmOptions(null, llm, XraiConfigResolver.ActiveDeploymentProfile);
+                        var result = await XraiManagementOperations.DiscoverProviderModelsAsync(opts, token);
+                        if (this == null || token.IsCancellationRequested) return;
+                        SetStatus(result.Message, !result.DiscoverySucceeded || !result.SelectedModelAvailable);
+                        discovered.text = result.Models.Count > 0
+                            ? "Discovered models: " + ToolkitDiagnosticRegistry.RedactSensitive(string.Join(", ", result.Models))
+                            : "No model IDs verified.";
                     }
-                    else
+                    catch (Exception ex)
                     {
-                        SetStatus($"Profile {llm.name} configured ({llm.providerKind}).");
+                        if (this != null && !token.IsCancellationRequested)
+                            SetStatus("Provider check failed: " + ToolkitDiagnosticRegistry.RedactSensitive(ex.Message), true);
                     }
-                }) { text = "Test / Discover Models", style = { alignSelf = Align.FlexStart, marginBottom = 8 } };
+                    finally { if (this != null) testBtn.SetEnabled(true); }
+                }) { text = "Discover Models (No Inference)", style = { alignSelf = Align.FlexStart, marginBottom = 8 } };
                 _content.Add(testBtn);
+                _content.Add(discovered);
             });
             RenderProfileListSection<EmbeddingProviderProfileAsset>("+ New Embedding Profile");
         }
@@ -324,13 +375,7 @@ namespace XRAI.Toolkit.Studio.Editor
             var qField = new TextField("Test Retrieval Query") { value = _kbTestQuery };
             qField.RegisterValueChangedCallback(e => _kbTestQuery = e.newValue);
             _content.Add(qField);
-            _content.Add(new Button(async () =>
-            {
-                var kp = XraiToolkitServices.KnowledgeProvider;
-                if (kp == null) { SetStatus("No active IKnowledgeProvider in current session; ingest documents in a RAG node first.", true); return; }
-                var res = await kp.RetrieveAsync(new KnowledgeQuery { QueryText = _kbTestQuery, TopK = 4 }, CancellationToken.None);
-                SetStatus($"Retrieved {res.Evidence?.Count ?? 0} chunks.");
-            }) { text = "Run Retrieval Check", style = { alignSelf = Align.FlexStart, marginTop = 4 } });
+            RenderConfiguredKnowledgeControls();
         }
 
         private void RenderPromptsTab()
@@ -357,11 +402,80 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderMemoryTab()
         {
-            AddHeader("5. Memory Manager", "Manage MemoryProfileAsset defaults and inspect/clear session memory.");
+            AddHeader("5. Memory Manager", "Configure profiles and inspect, export, or clear the actual application's session and persistent memory. Inspection and export redact recognized credentials; conversation text is never sent to diagnostics.");
             RenderProfileListSection<MemoryProfileAsset>("+ New Memory Profile", m =>
             {
                 _content.Add(new Label($"MaxTurns={m.maxTurns} | TokenBudget={m.historyTokenBudget} | PersistToDisk={m.persistToDisk}") { style = { fontSize = 11, color = XraiEditorTheme.Current.SecondaryText, marginBottom = 4 } });
             });
+            var sessionField = new TextField("Application Session ID") { value = _memorySessionId };
+            sessionField.RegisterValueChangedCallback(e => { _memorySessionId = e.newValue; _memorySnapshot = null; });
+            var assistantField = new ObjectField("Read Session ID from Assistant") { objectType = typeof(AiAssistantComponent), allowSceneObjects = true };
+            assistantField.RegisterValueChangedCallback(e =>
+            {
+                if (e.newValue is AiAssistantComponent assistant)
+                {
+                    _memorySessionId = assistant.SessionId;
+                    sessionField.SetValueWithoutNotify(_memorySessionId);
+                    _memorySnapshot = null;
+                    SetStatus("Assistant session selected. Inspect to load its memory.");
+                }
+            });
+            _content.Add(assistantField);
+            _content.Add(sessionField);
+            var source = new Toggle("Use Persistent Storage") { value = _inspectPersistentMemory };
+            source.RegisterValueChangedCallback(e => { _inspectPersistentMemory = e.newValue; _memorySnapshot = null; RebuildContent(); });
+            _content.Add(source);
+            if (_inspectPersistentMemory)
+            {
+                _content.Add(new Label("Default file: " + XraiManagementOperations.DefaultPersistentMemoryPath) { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
+                var persistentPath = new TextField("Persistent File Override (Optional)") { value = _persistentMemoryOverridePath };
+                persistentPath.RegisterValueChangedCallback(e => { _persistentMemoryOverridePath = e.newValue; _memorySnapshot = null; });
+                _content.Add(persistentPath);
+            }
+            var actions = new VisualElement { style = { flexDirection = FlexDirection.Row, marginTop = 8, marginBottom = 8 } };
+            actions.Add(new Button(() =>
+            {
+                try
+                {
+                    _memorySnapshot = XraiManagementOperations.InspectMemory(_memorySessionId, _inspectPersistentMemory, _persistentMemoryOverridePath);
+                    SetStatus($"Inspected {_memorySnapshot.Turns.Count} turn(s) from {_memorySnapshot.Storage} storage.");
+                    RebuildContent();
+                }
+                catch (Exception ex) { _memorySnapshot = null; SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(ex.Message), true); }
+            }) { text = "Inspect / Refresh Memory" });
+            actions.Add(new Button(() =>
+            {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(_memorySessionId)) throw new ArgumentException("Enter the application's session ID before exporting.");
+                    string path = EditorUtility.SaveFilePanel("Export Redacted Conversation Memory", string.Empty, "xrai-memory-export.json", "json");
+                    if (string.IsNullOrWhiteSpace(path)) return;
+                    int count = XraiManagementOperations.ExportMemory(_memorySessionId, _inspectPersistentMemory, path, _persistentMemoryOverridePath);
+                    SetStatus($"Exported {count} redacted turn(s) to the selected JSON file.");
+                }
+                catch (Exception ex) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(ex.Message), true); }
+            }) { text = "Export Redacted JSON" });
+            actions.Add(new Button(() =>
+            {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(_memorySessionId)) throw new ArgumentException("Enter the application's session ID before clearing memory.");
+                    string storage = _inspectPersistentMemory ? "persistent" : "session";
+                    if (!EditorUtility.DisplayDialog("Clear Selected Conversation", $"Delete the selected session from {storage} memory? Other sessions and the other storage location are preserved.", "Clear Selected Session", "Cancel")) return;
+                    bool removed = XraiManagementOperations.ClearMemory(_memorySessionId, _inspectPersistentMemory, _persistentMemoryOverridePath);
+                    _memorySnapshot = null;
+                    SetStatus(removed ? "Selected memory session cleared." : "No stored turns found for the selected session.");
+                    RebuildContent();
+                }
+                catch (Exception ex) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(ex.Message), true); }
+            }) { text = _inspectPersistentMemory ? "Delete Persistent Session" : "Clear Session Memory" });
+            _content.Add(actions);
+            if (_memorySnapshot == null) return;
+            _content.Add(new Label($"Snapshot: {_memorySnapshot.Storage}, {_memorySnapshot.Turns.Count} turn(s). Snapshot refresh is explicit; runtime requests may add turns after inspection.") { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
+            if (!string.IsNullOrWhiteSpace(_memorySnapshot.Summary))
+                _content.Add(new TextField("Redacted Summary") { value = _memorySnapshot.Summary, multiline = true, isReadOnly = true });
+            foreach (var turn in _memorySnapshot.Turns)
+                _content.Add(new TextField($"{turn.TimestampUtc:O} | {turn.Role}") { value = turn.Content, multiline = true, isReadOnly = true });
         }
 
         private void RenderSchemaTab()

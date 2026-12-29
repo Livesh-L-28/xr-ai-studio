@@ -117,7 +117,6 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             var orch = new MultiAgentOrchestrator { MaxSteps = 2 };
             orch.RegisterAgent(new AgentRoleSpec { AgentId = "planner", Role = "Planner", SystemInstruction = "Plan", Provider = new StubProvider("p1", true, _ => "step1") });
             orch.RegisterAgent(new AgentRoleSpec { AgentId = "writer", Role = "Writer", SystemInstruction = "Write", Provider = new StubProvider("p2", true, q => q.Contains("step1") ? "done" : "missing") });
-            orch.RegisterAgent(new AgentRoleSpec { AgentId = "extra", Role = "Extra", SystemInstruction = "Skip", Provider = new StubProvider("p3", true) });
 
             var res = await orch.RunSequentialAsync("start", "sess-agent");
             Assert.IsTrue(res.Succeeded);

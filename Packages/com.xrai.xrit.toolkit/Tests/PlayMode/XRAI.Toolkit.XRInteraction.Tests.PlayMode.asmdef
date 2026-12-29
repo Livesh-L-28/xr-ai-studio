@@ -1,0 +1,11 @@
+{
+  "name": "XRAI.Toolkit.XRInteraction.Tests.PlayMode",
+  "rootNamespace": "XRAI.Toolkit.XRInteraction.Tests",
+  "references": ["XRAI.Toolkit.XRInteraction", "XRAI.Toolkit.Runtime", "XRAI.Toolkit.Components", "Unity.XR.Interaction.Toolkit", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "noEngineReferences": false
+}

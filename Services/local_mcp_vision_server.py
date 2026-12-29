@@ -1,5 +1,6 @@
 """
-Isolated local MCP JSON-RPC 2.0 & Vision HTTP service for XR AI Studio 2.0 verification.
+SYNTHETIC TEST FIXTURE ONLY: MCP JSON-RPC and vision HTTP protocol tests.
+This file does not execute equipment queries or image inference; do not use it for capability acceptance.
 Uses only Python standard library (zero bundled model weights or external credentials).
 Endpoints:
   POST /mcp     -> JSON-RPC 2.0 (initialize, tools/list, tools/call)
@@ -42,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             if method == "initialize":
                 self._send_json(200, {"jsonrpc": "2.0", "id": rpc_id, "result": {"protocolVersion": "2024-11-05", "serverInfo": {"name": "xrai-local-mcp", "version": "2.0.0"}}})
             elif method == "tools/list":
-                self._send_json(200, {"jsonrpc": "2.0", "id": rpc_id, "result": {"tools": [{"name": "get_equipment_status", "description": "Returns mock-free local test status for an equipment ID."}]}})
+                self._send_json(200, {"jsonrpc": "2.0", "id": rpc_id, "result": {"tools": [{"name": "get_equipment_status", "description": "Returns a synthetic fixture status; no equipment is queried."}]}})
             elif method == "tools/call":
                 params = data.get("params", {})
                 tool = params.get("name", "")
@@ -59,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(200, {
                 "Succeeded": True,
                 "Task": task,
-                "SummaryText": f"Local vision server processed {task} request.",
+                "SummaryText": f"Synthetic {task} fixture; no image was analyzed.",
                 "Detections": [{"Label": "valve", "Confidence": 0.89, "X": 0.1, "Y": 0.2, "Width": 0.3, "Height": 0.4}]
             })
         else:
