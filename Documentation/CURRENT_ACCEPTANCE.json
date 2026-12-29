@@ -56,7 +56,7 @@
       "requirement": "Inference servers: vLLM & OpenAI-compatible",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`OpenAiCompatibleLlmProvider.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Inference servers: vLLM & OpenAI-compatible",
@@ -68,7 +68,7 @@
       "requirement": "Model discovery & capability detection",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`ProviderCapabilityDescriptor.cs`, `XraiCapabilityCatalog`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Model discovery & capability detection",
@@ -80,7 +80,7 @@
       "requirement": "Model routing (task/quality/latency/cost)",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`LlmRouterAndFallbackService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Model routing (task/quality/latency/cost)",
@@ -92,7 +92,7 @@
       "requirement": "Multi-model workflows",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`WorkflowRunner.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Multi-model workflows",
@@ -104,7 +104,7 @@
       "requirement": "JSON & structured schema enforcement",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`StructuredResponseValidator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "JSON & structured schema enforcement",
@@ -130,7 +130,7 @@
       "requirement": "Streaming text generation",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`ThinkingTagStreamFilter.cs`, `WorkflowRunner.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Streaming text generation",
@@ -142,7 +142,7 @@
       "requirement": "Provider-specific reasoning controls",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`LlmInferenceProfiles.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Provider-specific reasoning controls",
@@ -154,7 +154,7 @@
       "requirement": "Complete model parameter configuration",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`LlmContracts.cs` (`LlmGenerationOptions`)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Complete model parameter configuration",
@@ -166,7 +166,7 @@
       "requirement": "Retries, timeouts, cancellation & fallback",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`LlmRouterAndFallbackService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Retries, timeouts, cancellation & fallback",
@@ -178,8 +178,15 @@
       "requirement": "Externally fine-tuned models & adapters",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M2",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA13B12F08G09Tests.FineTunedModelDescriptor_PrefersFineTunedId",
+          "scope": "Descriptor resolves the configured fine-tuned ID and falls back to its base model; provider/adapter execution remains unverified."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Externally fine-tuned models & adapters",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -190,7 +197,7 @@
       "requirement": "Token tracking, cost budgets & request limits",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`TokenUsageAndCostTracker.cs`, `WorkflowRunner.GlobalCostTracker`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Token tracking, cost budgets & request limits",
@@ -202,8 +209,15 @@
       "requirement": "Prompt caching where supported",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M2",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA15B16H08I11Tests.PromptPrefixCache_RespectsTtl",
+          "scope": "Prefix cache TTL behavior passed; provider-specific real prompt-cache integration remains incomplete."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Prompt caching where supported",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -214,7 +228,7 @@
       "requirement": "PDF, TXT, CSV, JSON, DOCX, Markdown, HTML ingestion",
       "historical_status_not_current_acceptance": "Implemented but unverified (TXT/MD/JSON/CSV)",
       "source_reference": "`DocumentIngestionService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "PDF, TXT, CSV, JSON, DOCX, Markdown, HTML ingestion; Ingest real PDF,TXT,CSV,JSON,DOCX,Markdown and HTML through runtime, retrieve attributable chunks; reject malformed/encrypted/oversized inputs.",
@@ -226,8 +240,15 @@
       "requirement": "File, folder, website, API, database sources",
       "historical_status_not_current_acceptance": "Not implemented (File only)",
       "source_reference": "Backlog M3",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchB02D09H03Tests.FolderDocumentEnumerator_FiltersSupportedExtensions",
+          "scope": "Folder enumeration filters supported extensions; website/API/database source execution remains incomplete."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "File, folder, website, API, database sources",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -238,7 +259,7 @@
       "requirement": "OCR for scanned documents",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external service",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "OCR for scanned documents; Extract text from actual scanned images/PDF through OCR and retrieve it; text-only PDF parsing is not OCR.",
@@ -250,7 +271,7 @@
       "requirement": "Fixed, recursive, sentence, semantic, parent-child chunking",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`DocumentIngestionService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Fixed, recursive, sentence, semantic, parent-child chunking; Verify fixed,recursive,sentence,semantic,parent-child chunking with boundary and source identity assertions.",
@@ -262,7 +283,7 @@
       "requirement": "Local & cloud embedding providers",
       "historical_status_not_current_acceptance": "Live-provider verified (`all-minilm:22m`, 384-dim)",
       "source_reference": "`EmbeddingAndVectorIndex.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Local & cloud embedding providers",
@@ -288,7 +309,7 @@
       "requirement": "Dense, sparse, lexical & hybrid retrieval",
       "historical_status_not_current_acceptance": "Runtime verified (RRF)",
       "source_reference": "`HybridRetrievalAndRrfService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Dense, sparse, lexical & hybrid retrieval",
@@ -300,7 +321,7 @@
       "requirement": "Cross-encoder & provider-based reranking",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M3",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Cross-encoder & provider-based reranking; Execute actual cross-encoder/provider reranking; term overlap alone is insufficient.",
@@ -342,7 +363,13 @@
       "source_reference": "Backlog M3",
       "status": "PARTIAL",
       "current_evidence": [
-        "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiConfiguredRetrievalTests.cs"
+        "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiConfiguredRetrievalTests.cs",
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatch4ReqsTests.MetadataPermissionFilter_AllowsOnlyAuthorizedDocuments",
+          "scope": "Metadata permission filter returns only authorized documents."
+        }
       ],
       "next_action": "Local lexical/semantic and server-side vector filters tested; complete authoritative caller permissions beyond client selection filters.",
       "functional_acceptance_obligation": "Metadata & permission filtering; Enforce caller document permissions before top-k on the trusted service boundary; client-supplied filters cannot grant access.",
@@ -354,8 +381,15 @@
       "requirement": "Agentic RAG",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M3",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA13B12F08G09Tests.AgenticRagController_StopsWhenSufficientEvidenceFound",
+          "scope": "Bounded retrieval controller stops on sufficient evidence; actual Ollama agentic evidence review also passed in XraiAgenticRetrievalTests."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Agentic RAG",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -366,8 +400,15 @@
       "requirement": "Graph RAG",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external service",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiSubsystemBatchTests.EntityGraphRagIndex_RetrievesMultiHopNeighborhood",
+          "scope": "Local graph index retrieves a multi-hop neighborhood; complete graph ingestion lifecycle remains unverified."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Graph RAG",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -378,7 +419,7 @@
       "requirement": "KB import, update, delete, versioning, reindexing",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`InMemoryKnowledgeProvider.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [
         "Services/tests/test_vector_service.py"
       ],
@@ -392,7 +433,7 @@
       "requirement": "Citations, evidence grounding & abstention",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`KnowledgeCitationValidator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Citations, evidence grounding & abstention; Citations resolve to retrieved sources; unsupported answers abstain rather than fabricate evidence.",
@@ -404,8 +445,15 @@
       "requirement": "Retrieval relevance, recall & faithfulness evaluation",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M7",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA15B16H08I11Tests.RetrievalMetricsCalculator_ComputesRecallAndPrecision",
+          "scope": "Precision/recall calculator passed; faithfulness and full retrieval evaluation workflow remain incomplete."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Retrieval relevance, recall & faithfulness evaluation",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -416,7 +464,7 @@
       "requirement": "Goal-driven single agents",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`BoundedAiAgent.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Goal-driven single agents",
@@ -428,7 +476,7 @@
       "requirement": "Specialized multi-agent systems",
       "historical_status_not_current_acceptance": "Runtime verified (sequential)",
       "source_reference": "`MultiAgentOrchestrator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Specialized multi-agent systems",
@@ -440,8 +488,15 @@
       "requirement": "Supervisor agents",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M4",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiWorkstreams126Tests.SupervisorAgent_IsolatesPerAgentMemoryAndRejectsUnknown",
+          "scope": "Supervisor dispatch rejects unknown specialist IDs and isolates per-agent memory across turns."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Supervisor agents",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -452,7 +507,7 @@
       "requirement": "Bounded multi-step planning",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`MultiAgentOrchestrator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Bounded multi-step planning",
@@ -464,7 +519,7 @@
       "requirement": "Registered tool calling",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Registered tool calling",
@@ -476,8 +531,15 @@
       "requirement": "Agent-specific memory",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M4",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiWorkstreams126Tests.SupervisorAgent_IsolatesPerAgentMemoryAndRejectsUnknown",
+          "scope": "Supervisor specialist memory is isolated and available on later turns in one session."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Agent-specific memory",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -488,7 +550,7 @@
       "requirement": "Human approval",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`ActionAuthorizationService`, `AiActionRegistry.ExecuteAuthorized`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Human approval",
@@ -500,7 +562,7 @@
       "requirement": "Structured agent communication",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`MultiAgentOrchestrator.cs` (`AgentTraceStep`)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Structured agent communication",
@@ -512,7 +574,7 @@
       "requirement": "Iteration, time, token & cost limits",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`MultiAgentOrchestrator.cs` (`MaxSteps`, `TimeBudget`)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiMultiAgentBudgetTests.cs"
       ],
@@ -526,7 +588,7 @@
       "requirement": "Agent execution tracing",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`MultiAgentOrchestrator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Agent execution tracing",
@@ -538,7 +600,7 @@
       "requirement": "Real MCP integration",
       "historical_status_not_current_acceptance": "Contract-tested (registry only)",
       "source_reference": "Live MCP transport pending",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Real MCP integration",
@@ -550,8 +612,15 @@
       "requirement": "Reusable agent templates",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Backlog M4",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatch4ReqsTests.AgentTemplateRegistry_ProvidesReusableTemplates",
+          "scope": "Reusable agent role templates are present; real multi-agent template executions remain unverified."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Reusable agent templates",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -562,7 +631,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Vision-language model reasoning over actual image inputs",
@@ -574,7 +643,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Unity Camera capture with lifecycle and permission handling",
@@ -586,7 +655,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Texture2D/image ingestion and supported format validation",
@@ -598,7 +667,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Actual YOLO object detection with confidence and labels",
@@ -610,7 +679,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Actual image classification",
@@ -622,7 +691,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Actual segmentation with usable masks",
@@ -634,7 +703,7 @@
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "OCR on real image/scanned input",
@@ -646,7 +715,7 @@
       "requirement": "Spatial grounding",
       "historical_status_not_current_acceptance": "Runtime verified (label map)",
       "source_reference": "`SpatialGroundingLabelMap`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Spatial grounding of detections to registered scene entities",
@@ -658,8 +727,15 @@
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchB02D09H03Tests.GestureEventBridge_EnforcesConfidenceThreshold",
+          "scope": "Gesture event confidence threshold and accepted observation dispatch passed."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Gesture input events integrated with runtime execution",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -670,9 +746,9 @@
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "NOT_IMPLEMENTED",
       "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "next_action": "Implement and integrate at least one legally usable image generation provider, then verify real generation, cancellation, error handling, and asset persistence.",
       "functional_acceptance_obligation": "Supported original image generation provider integration",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
@@ -682,8 +758,15 @@
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchD11H04Tests.VideoFrameSampler_SelectsUniformIndices",
+          "scope": "Uniform frame-index sampler passed; live sampled-frame model analysis remains incomplete."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Supported video frame sampling and model analysis",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -722,7 +805,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Streaming voice interaction with bounded buffering",
@@ -734,7 +817,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Voice activity detection",
@@ -746,8 +829,15 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE05G07J05J11Tests.WakeWordMatcher_ExtractsRemainder",
+          "scope": "Wake-word matcher extracts the post-wake phrase."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Wake-word activation",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -758,8 +848,15 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatch4ReqsTests.AudioNoiseAndNormalizer_GatesSilenceAndNormalizesPeak",
+          "scope": "Audio silence gate and normalization behavior passed."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Audio noise reduction and normalization",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -770,7 +867,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Speech interruption and cancellation",
@@ -782,7 +879,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Push-to-talk lifecycle",
@@ -794,7 +891,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Multilingual speech recognition/synthesis where provider supports it",
@@ -806,7 +903,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Spatial audio output",
@@ -818,8 +915,15 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE11H11J08Tests.AmplitudeLipSyncDriver_MapsRmsToClampedWeight",
+          "scope": "Lip-sync driver maps actual audio amplitude values to clamped mouth weight."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Lip synchronization driven by actual voice output",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -830,7 +934,7 @@
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Voice events and cleanup across recording/recognition/synthesis/playback",
@@ -842,7 +946,7 @@
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Registered scene objects with semantic identities",
@@ -854,7 +958,7 @@
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Selection and highlighting of registered targets",
@@ -866,7 +970,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Spatial relationship reasoning",
@@ -878,7 +982,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Grabbed and pointed interaction context",
@@ -890,7 +994,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Reusable NPC context and behavior integration",
@@ -902,7 +1006,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Bounded navigation/NavMesh integration",
@@ -914,7 +1018,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Reusable training/procedure integration",
@@ -926,8 +1030,15 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA13B12F08G09Tests.AdaptiveHintProvider_ClampsAttemptIndex",
+          "scope": "Adaptive hint index clamps to the final hint; context-grounded live hint generation remains unverified."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Adaptive hints grounded in application context",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -938,8 +1049,15 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchF09I09J03Tests.AnimatorActionAdapter_RejectsUnallowlistedTriggerOrNullAnimator",
+          "scope": "Animator adapter rejects unallowlisted triggers and null Animator."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Animator integration",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -950,7 +1068,7 @@
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Unity scene event integration",
@@ -964,9 +1082,15 @@
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
       "status": "PARTIAL",
       "current_evidence": [
-        "Packages/com.xrai.xrit.toolkit/README.md"
+        "Packages/com.xrai.xrit.toolkit/README.md",
+        {
+          "run_id": "xrit-adapter-20261229-072120Z",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "adapter_archive_sha256": "6b0af805172ec4612a6f7c2317b2a986b8d3882a653bb39b9eb4c6a1449da0ab",
+          "scope": "Optional XR Interaction Toolkit adapter passed 10/10 integration tests. VR Builder adapter and physical XR device are not covered."
+        }
       ],
-      "next_action": "Optional XRIT adapter implemented; finish clean dependency/lifecycle tests and authorized VR Builder compatibility; device acceptance separate.",
+      "next_action": "Verify the optional VR Builder adapter against its licensed dependencies and exercise the integrated adapters on supported physical XR hardware when available.",
       "functional_acceptance_obligation": "Optional VR Builder and XR Interaction Toolkit integration",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
@@ -976,7 +1100,7 @@
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Session/short-term conversation memory",
@@ -988,7 +1112,7 @@
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Persistent memory across process restart",
@@ -1000,7 +1124,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Semantic memory retrieval",
@@ -1012,7 +1136,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Episodic memory retrieval",
@@ -1024,7 +1148,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "User profiles with controlled updates",
@@ -1036,7 +1160,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiPackagedKnowledgeTests.cs"
       ],
@@ -1050,8 +1174,15 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE05G07J05J11Tests.ConversationSummarizer_RespectsCharBudget",
+          "scope": "Conversation summary enforces configured character budget."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Conversation summarization",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1062,7 +1193,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Context token budgeting",
@@ -1074,8 +1205,15 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA13B12F08G09Tests.MemoryInspectorService_InspectsExportsAndDeletes",
+          "scope": "Session memory inspect/export/delete behavior passed."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Inspect/edit/export/delete memory",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1086,7 +1224,7 @@
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Interchangeable persistent memory adapters",
@@ -1098,7 +1236,7 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Allowlisted REST API execution",
@@ -1110,7 +1248,7 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Custom C# function registration/execution",
@@ -1122,8 +1260,15 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchB02D09H03Tests.UnityEventToolAdapter_InvokesEventAndSupportsDryRun",
+          "scope": "UnityEvent adapter dry-run and real invocation passed."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Unity Event tool adapters",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1134,8 +1279,15 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchD11H04Tests.SafeReadOnlyDatabaseTool_AllowsSelectAndBlocksMutations",
+          "scope": "Read-only database tool permits SELECT and blocks mutation."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Supported read-only database integrations",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1146,7 +1298,7 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Authenticated/bounded webhooks",
@@ -1158,7 +1310,7 @@
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "PARTIAL",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Actual MCP transport/discovery/tool execution",
@@ -1170,8 +1322,15 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA15B16H08I11Tests.EventTriggerRouter_DispatchesToSubscribers",
+          "scope": "Event router dispatch passed; saved workflow launch and lifecycle are separately covered by PlayMode."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Runtime event triggers",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1182,7 +1341,7 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Conditional branches",
@@ -1194,7 +1353,7 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Switch routing",
@@ -1206,8 +1365,15 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiSubsystemBatchTests.BoundedLoopExecutor_EnforcesMaxIterationsAndEarlyStop",
+          "scope": "Bounded loop enforces max iterations and early stop."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Bounded loops",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1218,8 +1384,15 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE11H11J08Tests.ParallelBranchExecutor_PreservesOrderAndConcurrency",
+          "scope": "Parallel branch executor preserves result ordering and checks bounded concurrency."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Parallel workflow branches",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1230,7 +1403,7 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Bounded reusable subworkflows",
@@ -1242,7 +1415,7 @@
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Request-bound human approval and denied/revoked execution",
@@ -1254,7 +1427,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PARTIAL",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [
         "Packages/com.xrai.toolkit.core/Tests/EditMode/XraiWorkflowBoundaryTests.cs"
       ],
@@ -1268,7 +1441,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Output and structured schema validation",
@@ -1280,8 +1453,15 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchA15B16H08I11Tests.EndpointAllowlistPolicy_BlocksDisallowedHostsAndSchemes",
+          "scope": "Endpoint allowlist rejects disallowed hosts and schemes."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Tool/action/endpoint allowlists",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1292,7 +1472,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Authorization and request-bound permissions",
@@ -1304,7 +1484,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Secure environment credential handling",
@@ -1316,7 +1496,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Sensitive information redaction",
@@ -1328,7 +1508,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Auditable security decisions",
@@ -1340,8 +1520,15 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchF09I09J03Tests.EvidenceGroundingChecker_ValidatesCitationPresence",
+          "scope": "Evidence grounding checker validates citation presence."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Evidence grounding and safe abstention",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1352,8 +1539,15 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatch4ReqsTests.RateLimiter_EnforcesSlidingWindow",
+          "scope": "Sliding-window rate limiter rejects over-limit requests."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Rate limiting and request budgets",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1364,7 +1558,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Safe failure/recovery/degradation",
@@ -1376,8 +1570,15 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiSubsystemBatchTests.DataRetentionPolicy_PrunesExpiredRecords",
+          "scope": "Retention policy prunes expired records."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Retention and data protection policies",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1388,7 +1589,7 @@
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Prompt-injection boundaries and constrained tool execution",
@@ -1400,7 +1601,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Dataset-driven evaluation",
@@ -1412,7 +1613,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Prompt comparison",
@@ -1424,8 +1625,15 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchF09I09J03Tests.ModelComparisonRanker_PrefersHigherPassRateThenLowerLatency",
+          "scope": "Model comparison ranker orders pass-rate and latency."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Model comparison",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1436,7 +1644,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Retrieval/grounding evaluation",
@@ -1448,7 +1656,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Agent execution evaluation",
@@ -1460,8 +1668,15 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE05G07J05J11Tests.ToolCorrectnessEvaluator_ComputesAccuracy",
+          "scope": "Tool correctness evaluator computes case accuracy."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Tool correctness/regression evaluation",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1472,7 +1687,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Structured execution traces",
@@ -1492,6 +1707,12 @@
           "result": "PASSED",
           "scope": "312/312 EditMode. Actual Ollama load, prompt-evaluation, generation, and end-to-end durations reach workflow results and monitoring records. Throughput/resource limits remain unmeasured.",
           "evidence": "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449/results.xml"
+        },
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE11H11J08Tests.LatencyStatsCalculator_ComputesMinMaxMeanP95",
+          "scope": "Latency calculator reports min, max, mean and P95."
         }
       ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
@@ -1524,8 +1745,15 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
-      "current_evidence": [],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "test": "XraiBatchE05G07J05J11Tests.WorkflowVersionHistory_SavesAndRestoresSnapshot",
+          "scope": "Workflow version snapshot saves and restores."
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Prompt/model/configuration versioning",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -1536,7 +1764,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Regression reports and checks",
@@ -1548,7 +1776,7 @@
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "PENDING_FRESH_REQUIREMENT_ACCEPTANCE",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "current_evidence": [],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Deployment profiles and operational limits",
@@ -2148,6 +2376,318 @@
       "failed": 0,
       "skipped": 0,
       "result": "PASSED"
+    },
+    {
+      "run_id": "xrit-adapter-20261229-072120Z",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "adapter_archive_sha256": "6b0af805172ec4612a6f7c2317b2a986b8d3882a653bb39b9eb4c6a1449da0ab",
+      "scope": "Fresh isolated clean project, current core + XR Interaction Toolkit adapter, actual XR interaction manager event/session lifecycle integration; no physical device execution.",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "physical_device_execution_verified": false,
+      "evidence": "ReleaseValidation/current/XritAdapterCompatibility/evidence/adapter-validation.json",
+      "xml_sha256": "a04b46acf5fb44974582c6ce16f269e3c2d368fc7d7a2765c18b105da85686be",
+      "log_sha256": "e2a23676066689ea2a5f9d44bac3d7f8d3339df393d581ba10156d2f585f6904"
     }
-  ]
+  ],
+  "status_vocabulary": [
+    "NOT_IMPLEMENTED",
+    "PARTIAL",
+    "IMPLEMENTED_UNVERIFIED",
+    "VERIFIED",
+    "EXTERNALLY_BLOCKED"
+  ],
+  "status_policy": "Status describes current implementation evidence, while fully_accepted_requirements counts only complete universal-protocol release acceptance. No capability is VERIFIED without all individual functional criteria and fresh evidence.",
+  "external_blockers": [
+    {
+      "requirement_id": "A02",
+      "blocker": "No credentialed live access for OpenAI, Gemini, Claude, or Azure OpenAI was available during this acceptance pass. Provider protocol tests do not establish live cloud success.",
+      "status_effect": "PARTIAL; provider implementations exist, credentialed live acceptance remains blocked."
+    },
+    {
+      "requirement_id": "F11",
+      "blocker": "No physical XR device was available for runtime/device acceptance. VR Builder adapter dependencies require the licensed Mindport packages and were not installed in the isolated adapter project.",
+      "status_effect": "PARTIAL; XRIT adapter passed software PlayMode acceptance only."
+    },
+    {
+      "requirement_id": "E01-E12",
+      "blocker": "This pass did not exercise physical microphone, speaker, or spatial-audio hardware; earlier voice evidence exercised local service adapters only.",
+      "status_effect": "PARTIAL; software and live-service coverage remains narrower than all voice requirements."
+    }
+  ],
+  "templates": [
+    {
+      "id": "T01",
+      "template_id": "ai_chatbot",
+      "name": "AI Chatbot",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T02",
+      "template_id": "voice_assistant",
+      "name": "Voice Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T03",
+      "template_id": "document_assistant",
+      "name": "Document Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T04",
+      "template_id": "intelligent_npc",
+      "name": "Intelligent NPC",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T05",
+      "template_id": "industrial_training",
+      "name": "Industrial Trainer",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T06",
+      "template_id": "equipment_troubleshooting",
+      "name": "Troubleshooting Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T07",
+      "template_id": "vision_assistant",
+      "name": "Vision Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T08",
+      "template_id": "multi_agent_assistant",
+      "name": "Multi-Agent System",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T09",
+      "template_id": "api_connected_assistant",
+      "name": "API-connected Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T10",
+      "template_id": "ai_tutor",
+      "name": "AI Tutor",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T11",
+      "template_id": "ar_object_assistant",
+      "name": "AR Object Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T12",
+      "template_id": "event_driven_automation",
+      "name": "AI Automation",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    },
+    {
+      "id": "T13",
+      "template_id": "scene_voice_knowledge_assistant",
+      "name": "Multimodal Scene Voice Knowledge Assistant",
+      "functional_acceptance": "Create from the registered template; configure its required real provider/services; execute meaningful feature-specific behavior; verify persistence, customization, and safe failure.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "editmode-telemetry-final-20261229-123449",
+          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+          "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        }
+      ],
+      "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
+    }
+  ],
+  "release_gates": [
+    {
+      "id": "local_clean_upm_install",
+      "status": "VERIFIED",
+      "scope": "Exact core tarball installed in a fresh isolated Unity 6000.3.5f2 project; full EditMode and PlayMode suites executed from PackageCache.",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "evidence": [
+        "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449",
+        "ReleaseValidation/current/evidence/playmode-telemetry-final-20261229-123619"
+      ]
+    },
+    {
+      "id": "github_release_installation",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "No release has been published; direct public GitHub tag installation is not yet testable."
+    },
+    {
+      "id": "windows_x64_build",
+      "status": "VERIFIED",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "evidence": "ReleaseValidation/current/evidence/windows-telemetry-build-20261229-123844"
+    },
+    {
+      "id": "android_arm64_il2cpp_build_and_device_execution",
+      "status": "PARTIAL",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "device_execution_verified": false,
+      "evidence": "ReleaseValidation/current/evidence/android-telemetry-build-20261229-123945"
+    },
+    {
+      "id": "xrit_adapter_software_acceptance",
+      "status": "PARTIAL",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "tests": "10/10",
+      "physical_device_execution_verified": false,
+      "evidence": "ReleaseValidation/current/XritAdapterCompatibility/evidence/adapter-validation.json"
+    },
+    {
+      "id": "vr_builder_adapter",
+      "status": "EXTERNALLY_BLOCKED",
+      "scope": "Isolated project did not have the Mindport Process Engine/VR Builder dependencies. The package lists these external dependencies; adapter acceptance needs the licensed packages."
+    },
+    {
+      "id": "security_acceptance",
+      "status": "PARTIAL",
+      "scope": "Security/tool authorization regressions are in the passing EditMode suite; complete prompt-injection, privacy, retention, and production credential acceptance remains outstanding.",
+      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895"
+    },
+    {
+      "id": "performance_acceptance",
+      "status": "PARTIAL",
+      "scope": "Two actual qwen3:4b calls have measured model-load, prompt-evaluation, generation, and wall times. Throughput, contention, CPU/GPU/memory limits, and sustained-load acceptance remain outstanding.",
+      "evidence": "ReleaseValidation/current/evidence/ollama-live-metrics-20261229-123329/Unity.log"
+    },
+    {
+      "id": "final_release_packaging",
+      "status": "PARTIAL",
+      "scope": "Three deterministic UPM archives and platform candidate artifacts exist. The complete distributable release bundle, docs/license review, public assets, and checksums are not complete.",
+      "source_commit": "57e040ab7078173fce15ae9d2926475e3771a2de"
+    },
+    {
+      "id": "github_publish_and_tag",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "Withheld because mandatory functional acceptance is incomplete."
+    }
+  ],
+  "accepted_capability_count": 0,
+  "accepted_template_count": 0,
+  "accepted_management_interface_count": 0,
+  "accepted_development_approach_count": 0,
+  "status_counts": {
+    "PARTIAL": 74,
+    "IMPLEMENTED_UNVERIFIED": 49,
+    "NOT_IMPLEMENTED": 1
+  }
 }

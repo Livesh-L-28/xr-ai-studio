@@ -207,3 +207,6 @@ Any unresolved mandatory software failure or external acceptance blocker prevent
 ## Runtime inference timing evidence
 
 For Ollama, record the service-reported model-load, prompt-evaluation, and generation durations independently from end-to-end request latency. Current implementation: `OllamaLlmProvider` maps Ollama nanosecond fields to millisecond response fields; `WorkflowRunner` carries them to the execution result and token/latency tracker; Monitoring & Diagnostics renders each phase. Contract and live streaming/non-streaming tests are recorded in `Documentation/CURRENT_ACCEPTANCE.json`. This timing instrumentation does not itself establish throughput or resource limits.
+## Acceptance ledger statuses
+
+`Documentation/CURRENT_ACCEPTANCE.json` uses exactly `NOT_IMPLEMENTED`, `PARTIAL`, `IMPLEMENTED_UNVERIFIED`, `VERIFIED`, and `EXTERNALLY_BLOCKED`. `VERIFIED` requires the complete per-requirement protocol above. A successful aggregate test suite does not automatically upgrade every capability, template, interface, or development approach.
