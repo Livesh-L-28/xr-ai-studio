@@ -11,7 +11,7 @@ The provenance-bound clean UPM candidate initially produced one EditMode failure
 
 ## Current engineering increment (2026-12-29)
 
-Implemented D10's OpenAI GPT Image adapter and reusable `ImageGenerationProviderRegistry` / `ImageGenerationService` surface. The adapter validates HTTPS endpoints, reads `XRAI_OPENAI_API_KEY` at call time, checks supported dimensions and PNG bytes, propagates caller cancellation, and returns sanitized failure details. Added HTTP contract and registry tests. One cancellation test first failed on NUnit exact subtype matching and was corrected to accept the `TaskCanceledException` subtype. Full clean UPM EditMode then passed 321/321 with zero skips on package SHA256 `a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e`. Live generation and editor/workflow asset persistence remain unverified; D10 stays PARTIAL.
+Implemented D10's OpenAI GPT Image adapter and reusable `ImageGenerationProviderRegistry` / `ImageGenerationService` surface. The adapter validates HTTPS endpoints, reads `XRAI_OPENAI_API_KEY` at call time, checks supported dimensions and PNG bytes, propagates caller cancellation, and returns sanitized failure details. Added HTTP contract and registry tests. One cancellation test first failed on NUnit exact subtype matching and was corrected to accept the `TaskCanceledException` subtype. Full clean UPM EditMode then passed 321/321 with zero skips on package SHA256 `a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e`; PlayMode passed 9/9, and Windows plus Android ARM64 IL2CPP builds passed against the same package hash. Android device execution is not verified. Live generation and editor/workflow asset persistence remain unverified; D10 stays PARTIAL.
 
 ## Current work
 
