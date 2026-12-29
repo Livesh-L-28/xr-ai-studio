@@ -9,6 +9,10 @@ Release decision: **BLOCKED — not production-ready.** No release was published
 
 The provenance-bound clean UPM candidate initially produced one EditMode failure: Ollama completed and citations were present, but generated prose omitted the literal `20` required by the test. This was an assertion defect, not an Ollama timeout. Updated the test to verify nonempty model output and that hybrid retrieval returned the evidence sentence containing `20 percent`. Current package SHA256: `3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d`. Fresh exact-package results: EditMode 313/313, PlayMode 9/9, Windows build passed, Android ARM64 IL2CPP build passed (device execution remains unverified). Both the initial failed run and successful rerun are retained in validation evidence. The changed prefabs remain untouched and unstaged.
 
+## Current engineering increment (2026-12-29)
+
+Implemented D10's OpenAI GPT Image adapter and reusable `ImageGenerationProviderRegistry` / `ImageGenerationService` surface. The adapter validates HTTPS endpoints, reads `XRAI_OPENAI_API_KEY` at call time, checks supported dimensions and PNG bytes, propagates caller cancellation, and returns sanitized failure details. Added HTTP contract and registry tests. One cancellation test first failed on NUnit exact subtype matching and was corrected to accept the `TaskCanceledException` subtype. Full clean UPM EditMode then passed 321/321 with zero skips on package SHA256 `a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e`. Live generation and editor/workflow asset persistence remain unverified; D10 stays PARTIAL.
+
 ## Current work
 
 Resumed 2026-12-28 from uncommitted work at `365b4fe`. Preserved the two pre-existing changed prefabs locally; distributable packages intentionally use their committed public contents. Integrated prior staged management operations and retained all other valid unfinished changes. `main`, `v0.1.0`, development-preview and other projects remain protected.
@@ -30,7 +34,7 @@ Fresh evidence: `ReleaseValidation/current/evidence`; adapter isolation: `Releas
 ## Immediate executable queue
 
 1. Commit the reviewed Ollama acceptance-test correction and this evidence update without staging the two preserved prefabs. Continue unresolved implementation and per-ID functional acceptance; rerun only gates affected by product-source changes, and bind final evidence to the final package hash.
-2. Validate Unity end-to-end voice and all four live vector backends; Python backend passes alone are partial evidence. Complete authoritative document permission enforcement and atomic document replacement/versioning.
+2. Validate Unity end-to-end voice and all four live vector backends; Python backend passes alone are partial evidence. Complete authoritative document permission enforcement and atomic document replacement/versioning. Complete D10 live generation and workflow/editor asset persistence when its API credential is available.
 3. Complete model/provider-based reranking/query transformations, agentic/graph RAG runtime execution and the remaining per-ID software gaps. Dedicated cloud code and limited native tools are implemented; credentialed cloud acceptance and unsupported native providers remain pending.
 4. Execute all13 original templates with real configured providers and feature-specific assertions; accept all17 original management interfaces and all four development approaches. The user reconciled17management interfaces and authorized derived per-ID criteria in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; implement and accept them without reducing grouped scope.
 5. Complete sustained AI/GPU/database/network/cancellation/security tests and measured operating limits. Existing processing/voice/database runs establish only their recorded workload scope.

@@ -752,11 +752,18 @@
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
-      "status": "NOT_IMPLEMENTED",
-      "current_evidence": [],
-      "next_action": "Implement and integrate at least one legally usable image generation provider, then verify real generation, cancellation, error handling, and asset persistence.",
+      "status": "PARTIAL",
+      "current_evidence": [
+        "Runtime/Core/Vision/OpenAiImageGenerationProvider.cs",
+        "Runtime/Core/Vision/ImageGenerationService.cs",
+        "Tests/EditMode/XraiOpenAiImageGenerationProviderTests.cs",
+        "Tests/EditMode/XraiImageGenerationServiceTests.cs",
+        "ReleaseValidation/current/evidence/EditMode-validation.json"
+      ],
+      "next_action": "Exercise generation with an authorized OpenAI image API credential, wire the reusable service into the intended image workflow/editor surface, and validate generated asset persistence and cancellation against the live service.",
       "functional_acceptance_obligation": "Supported original image generation provider integration",
-      "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
+      "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md",
+      "implementation_note": "OpenAI GPT Image adapter, provider registry, reusable runtime service and deterministic HTTP contract tests are implemented. Live image generation and editor/workflow asset persistence are not yet verified."
     },
     {
       "id": "D11",
@@ -3228,6 +3235,17 @@
           "sha256": "b15695ea4a47b007f4df7d87ba5d791613340c5d574b0ae184db5a6ab0c9b87d"
         }
       ]
+    },
+    {
+      "run_id": "d10-provider-registry-editmode-20261229",
+      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+      "scope": "Full clean UPM EditMode suite including OpenAI image API request/response validation, credential and size rejection, registry/service resolution, and cancellation propagation.",
+      "total": 321,
+      "passed": 321,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/EditMode-validation.json"
     }
   ],
   "status_vocabulary": [
@@ -3253,6 +3271,10 @@
       "requirement_id": "E01-E12",
       "blocker": "This pass did not exercise physical microphone, speaker, or spatial-audio hardware; earlier voice evidence exercised local service adapters only.",
       "status_effect": "PARTIAL; software and live-service coverage remains narrower than all voice requirements."
+    },
+    {
+      "id": "image_generation_credentials",
+      "scope": "Live D10 image generation requires an authorized OpenAI API key; deterministic HTTP contract tests do not establish real service execution."
     }
   ],
   "templates": [
@@ -3457,11 +3479,8 @@
       "id": "local_clean_upm_install",
       "status": "VERIFIED",
       "scope": "Exact core tarball installed in a fresh isolated Unity 6000.3.5f2 project; full EditMode and PlayMode suites executed from PackageCache.",
-      "source_archive_sha256": "3f01975bb202ce02d5e89a4cf9779412e6870df971d7ab465a6c7d7cc1f2426d",
-      "evidence": [
-        "ReleaseValidation/current/evidence/EditMode-validation.json",
-        "ReleaseValidation/current/evidence/PlayMode-validation.json"
-      ]
+      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+      "evidence": "ReleaseValidation/current/evidence/EditMode-validation.json (321/321); PlayMode/platform stages pending for this archive."
     },
     {
       "id": "github_release_installation",
@@ -3523,8 +3542,7 @@
   "accepted_management_interface_count": 0,
   "accepted_development_approach_count": 0,
   "status_counts": {
-    "PARTIAL": 74,
-    "IMPLEMENTED_UNVERIFIED": 49,
-    "NOT_IMPLEMENTED": 1
+    "PARTIAL": 75,
+    "IMPLEMENTED_UNVERIFIED": 49
   }
 }
