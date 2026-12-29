@@ -619,6 +619,12 @@
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "test": "XraiBatch4ReqsTests.AgentTemplateRegistry_ProvidesReusableTemplates",
           "scope": "Reusable agent role templates are present; real multi-agent template executions remain unverified."
+        },
+        {
+          "run_id": "agent-template-manager-20261229-130151",
+          "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+          "test": "XraiAdvancedManagementOperationsTests.AgentManager_AddsReusableTemplateRoleToSavedProfileAndRejectsDuplicates",
+          "scope": "Agent Manager creates a role from the registered researcher template, saves/reloads it, and rejects duplicate and unknown template IDs."
         }
       ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
@@ -1840,7 +1846,7 @@
       "id": "M04",
       "name": "Agent Manager",
       "functional_acceptance": "Create/configure reusable roles,providers,memory,supervision and budgets; execute actual multi-agent runs, inspect traces and handle approval/failure/cancellation.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1850,6 +1856,11 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "agent-template-manager-20261229-130151",
+          "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+          "scope": "Agent Manager creates a role from the registered researcher template, saves/reloads it, and rejects duplicate and unknown template IDs."
         }
       ]
     },
@@ -2391,6 +2402,41 @@
       "evidence": "ReleaseValidation/current/XritAdapterCompatibility/evidence/adapter-validation.json",
       "xml_sha256": "a04b46acf5fb44974582c6ce16f269e3c2d368fc7d7a2765c18b105da85686be",
       "log_sha256": "e2a23676066689ea2a5f9d44bac3d7f8d3339df393d581ba10156d2f585f6904"
+    },
+    {
+      "run_id": "editmode-agent-manager-final-20261229-130258",
+      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+      "scope": "Fresh clean Unity project installed from the updated core UPM archive; full EditMode suite including saved Agent Manager template-role CRUD/reload and live Ollama.",
+      "total": 313,
+      "passed": 313,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "duration_seconds": 60.4063068,
+      "evidence": "ReleaseValidation/current/evidence/editmode-agent-manager-final-20261229-130258"
+    },
+    {
+      "run_id": "playmode-agent-manager-final-20261229-130424",
+      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+      "scope": "Full PlayMode suite against the updated core UPM archive.",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "duration_seconds": 0.3493498,
+      "evidence": "ReleaseValidation/current/evidence/playmode-agent-manager-final-20261229-130424"
+    },
+    {
+      "run_id": "agent-template-manager-20261229-130151",
+      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
+      "scope": "Agent Manager creates a role from the registered researcher template, saves/reloads it, and rejects duplicate and unknown template IDs.",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/agent-template-manager-20261229-130151"
     }
   ],
   "status_vocabulary": [
@@ -2620,10 +2666,10 @@
       "id": "local_clean_upm_install",
       "status": "VERIFIED",
       "scope": "Exact core tarball installed in a fresh isolated Unity 6000.3.5f2 project; full EditMode and PlayMode suites executed from PackageCache.",
-      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
       "evidence": [
-        "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449",
-        "ReleaseValidation/current/evidence/playmode-telemetry-final-20261229-123619"
+        "ReleaseValidation/current/evidence/editmode-agent-manager-final-20261229-130258",
+        "ReleaseValidation/current/evidence/playmode-agent-manager-final-20261229-130424"
       ]
     },
     {

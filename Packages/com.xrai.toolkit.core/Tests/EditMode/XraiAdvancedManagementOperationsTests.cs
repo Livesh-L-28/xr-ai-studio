@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using XRAI.Toolkit.Runtime.Agents;
 using XRAI.Toolkit.Runtime.Configuration;
 using XRAI.Toolkit.Runtime.Contracts;
 using XRAI.Toolkit.Runtime.Providers;
@@ -127,6 +128,31 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                 Assert.ThrowsAsync<ArgumentException>(async () => await XraiAdvancedManagementOperations.RunAgentsAsync(profile, "task", CancellationToken.None));
             }
             finally { UnityEngine.Object.DestroyImmediate(profile); UnityEngine.Object.DestroyImmediate(provider); }
+        }
+
+        [Test]
+        public void AgentManager_AddsReusableTemplateRoleToSavedProfileAndRejectsDuplicates()
+        {
+            string folder = "Assets/XraiAgentTemplateTest_" + Guid.NewGuid().ToString("N");
+            AssetDatabase.CreateFolder("Assets", folder.Substring("Assets/".Length));
+            try
+            {
+                var profile = ScriptableObject.CreateInstance<XraiAgentManagerProfileAsset>();
+                AssetDatabase.CreateAsset(profile, folder + "/Agents.asset");
+                var role = XraiAdvancedManagementOperations.AddAgentTemplateRole(profile, "researcher");
+                Assert.AreEqual("researcher", role.agentId);
+                Assert.AreEqual("Researcher", role.role);
+                StringAssert.Contains("grounded facts", role.instructions);
+                EditorUtility.SetDirty(profile);
+                AssetDatabase.SaveAssets();
+                AssetDatabase.ImportAsset(folder + "/Agents.asset", ImportAssetOptions.ForceUpdate);
+                var reloaded = AssetDatabase.LoadAssetAtPath<XraiAgentManagerProfileAsset>(folder + "/Agents.asset");
+                Assert.AreEqual(1, reloaded.roles.Count);
+                Assert.AreEqual("researcher", reloaded.roles[0].agentId);
+                Assert.Throws<ArgumentException>(() => XraiAdvancedManagementOperations.AddAgentTemplateRole(reloaded, "RESEARCHER"));
+                Assert.Throws<ArgumentException>(() => XraiAdvancedManagementOperations.AddAgentTemplateRole(reloaded, "unknown-template"));
+            }
+            finally { AssetDatabase.DeleteAsset(folder); }
         }
 
         [Test]

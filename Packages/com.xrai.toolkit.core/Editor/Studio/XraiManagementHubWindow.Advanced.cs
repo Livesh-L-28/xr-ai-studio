@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using XRAI.Toolkit.Runtime.Agents;
 using XRAI.Toolkit.Runtime;
 using XRAI.Toolkit.Runtime.Configuration;
 using XRAI.Toolkit.Runtime.Evaluation;
@@ -105,9 +106,36 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderAgentManagerTab()
         {
-            AddHeader("Agent Manager", "Reusable provider-backed agent roles and per-run step/time limits. This manager executes sequential roles; supervisor/agent-memory management remains a separate acceptance obligation.");
+            AddHeader("Agent Manager", "Create provider-backed roles from reusable templates, persist them in an agent profile, and run bounded agent workflows.");
             RenderProfileListSection<XraiAgentManagerProfileAsset>("+ New Agent Manager Profile");
             SelectManagedProfile("Agent Configuration", _managedAgents, value => _managedAgents = value);
+            var templates = AgentTemplateRegistry.GetAll().OrderBy(template => template.DisplayName, StringComparer.Ordinal).ToList();
+            if (templates.Count > 0)
+            {
+                string selectedTemplateId = templates[0].TemplateId;
+                var templateField = new DropdownField("Reusable Agent Template", templates.Select(template => template.DisplayName).ToList(), 0);
+                templateField.RegisterValueChangedCallback(change =>
+                {
+                    var selected = templates.FirstOrDefault(template => string.Equals(template.DisplayName, change.newValue, StringComparison.Ordinal));
+                    if (selected != null) selectedTemplateId = selected.TemplateId;
+                });
+                _content.Add(templateField);
+                _content.Add(new Button(() =>
+                {
+                    if (_managedAgents == null) { SetStatus("Select or create a saved Agent Manager profile first.", true); return; }
+                    try
+                    {
+                        Undo.RecordObject(_managedAgents, "Add Reusable Agent Template");
+                        var added = XraiAdvancedManagementOperations.AddAgentTemplateRole(_managedAgents, selectedTemplateId);
+                        EditorUtility.SetDirty(_managedAgents);
+                        AssetDatabase.SaveAssets();
+                        _lastManagementResult = "Added " + added.role + " (" + added.agentId + ") to the saved agent profile.";
+                        SetStatus(_lastManagementResult);
+                        RebuildContent();
+                    }
+                    catch (Exception exception) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(exception.Message), true); }
+                }) { text = "Add Template Role to Saved Profile" });
+            }
             ManagerPrompt();
             ExecuteButton("Run Configured Agents", async token => JsonConvert.SerializeObject(await XraiAdvancedManagementOperations.RunAgentsAsync(_managedAgents, _managementPrompt, token), Formatting.Indented));
             ManagerResult();

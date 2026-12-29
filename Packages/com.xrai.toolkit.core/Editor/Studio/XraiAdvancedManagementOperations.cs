@@ -104,6 +104,25 @@ namespace XRAI.Toolkit.Studio.Editor
             return await runner.RunSequentialAsync(task, "manager-agent-" + Guid.NewGuid().ToString("N"), token);
         }
 
+        public static ManagedAgentRole AddAgentTemplateRole(XraiAgentManagerProfileAsset profile, string templateId)
+        {
+            if (profile == null) throw new ArgumentException("Select a saved agent profile.");
+            if (!AgentTemplateRegistry.TryGet(templateId, out AgentTemplateProfile template))
+                throw new ArgumentException("Select a registered agent template.");
+            if (profile.roles == null) profile.roles = new List<ManagedAgentRole>();
+            if (profile.roles.Any(role => role != null && string.Equals(role.agentId, template.TemplateId, StringComparison.OrdinalIgnoreCase)))
+                throw new ArgumentException("This profile already contains the selected template role.");
+
+            var role = new ManagedAgentRole
+            {
+                agentId = template.TemplateId,
+                role = template.Role,
+                instructions = template.SystemInstruction
+            };
+            profile.roles.Add(role);
+            return role;
+        }
+
         public static int ApplyToolPolicy(XraiToolPolicyProfileAsset profile, XraiToolRegistry registry)
         {
             if (profile == null || registry == null) throw new ArgumentException("Select a tool policy and configure the host registry.");
