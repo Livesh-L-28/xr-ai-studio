@@ -10,6 +10,7 @@ using XRAI.Toolkit.Runtime.Agents;
 using XRAI.Toolkit.Runtime.Configuration;
 using XRAI.Toolkit.Runtime.Contracts;
 using XRAI.Toolkit.Runtime.Evaluation;
+using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Providers;
 using XRAI.Toolkit.Runtime.Tools;
 using XRAI.Toolkit.Runtime.Vision;
@@ -61,6 +62,7 @@ namespace XRAI.Toolkit.Studio.Editor
             return new WorkflowNode { NodeType = "rag", KnowledgeBaseId = profile.knowledgeBaseId, RetrievalMode = profile.retrievalMode,
                 DocumentPath = string.IsNullOrWhiteSpace(documentPathOverride) ? profile.documentPath : documentPathOverride,
                 DocumentParserEndpoint = profile.documentParserEndpoint, DocumentParserTokenEnvVar = profile.documentParserTokenEnvVar,
+                OcrProviderId = profile.ocrProviderId,
                 ChunkingMode = profile.chunkingMode, ChunkSize = profile.chunkSizeChars, ChunkOverlap = profile.chunkOverlapChars,
                 TopK = profile.topK, RetrievalThreshold = profile.minScoreThreshold, VectorBackend = profile.vectorBackend,
                 VectorServiceUrl = profile.vectorServiceUrl, VectorTokenEnvVarName = profile.vectorTokenEnvVarName,
@@ -161,8 +163,20 @@ namespace XRAI.Toolkit.Studio.Editor
             var request = new VisionFrameRequest { ImageBytes = image, MimeType = mimeType, Prompt = question, Task = profile.task,
                 ConfidenceThreshold = profile.confidenceThreshold };
             if (providerOverride != null) return await providerOverride.AnalyzeAsync(request, token);
-            using (var provider = new HttpVisionProviderClient(profile.providerId, profile.endpointUrl, timeout: TimeSpan.FromSeconds(Math.Max(1, profile.timeoutSeconds))))
+            using (var provider = new HttpVisionProviderClient(profile.providerId, profile.endpointUrl, timeout: TimeSpan.FromSeconds(Math.Max(1, profile.timeoutSeconds)), tokenEnvVar: profile.bearerTokenEnvVarName))
                 return await provider.AnalyzeAsync(request, token);
+        }
+
+        public static OcrService ConfigureOcrService(XraiVisionManagerProfileAsset profile, IVisionProvider providerOverride = null)
+        {
+            if (profile == null || string.IsNullOrWhiteSpace(profile.providerId) || string.IsNullOrWhiteSpace(profile.endpointUrl))
+                throw new ArgumentException("Select a Vision Manager profile with a provider ID and endpoint.");
+            bool ownsProvider = providerOverride == null;
+            IVisionProvider provider = providerOverride ?? new HttpVisionProviderClient(profile.providerId, profile.endpointUrl,
+                timeout: TimeSpan.FromSeconds(Math.Max(1, profile.timeoutSeconds)), tokenEnvVar: profile.bearerTokenEnvVarName);
+            var registry = new OcrProviderRegistry();
+            registry.Register(new VisionOcrProviderAdapter(provider, ownsProvider));
+            return new OcrService(registry);
         }
 
         public static IReadOnlyList<EvaluationTestCase> ParseDataset(string json, int maxCases)
@@ -197,6 +211,34 @@ namespace XRAI.Toolkit.Studio.Editor
                 results.Add(runner.EvaluateSingle(actual, null, provider.ProviderName, request, response));
             }
             return runner.BuildReport(null, results);
+        }
+
+        public static IReadOnlyList<RagSemanticEvaluationCase> ParseRagSemanticDataset(string json, int maxCases)
+        {
+            if (string.IsNullOrWhiteSpace(json) || maxCases < 1 || maxCases > 10000)
+                throw new ArgumentException("Select a semantic RAG JSON dataset and a case limit from 1 to 10000.");
+            var cases = JsonConvert.DeserializeObject<List<RagSemanticEvaluationCase>>(json);
+            if (cases == null || cases.Count == 0 || cases.Count > maxCases || cases.Any(x => x == null ||
+                string.IsNullOrWhiteSpace(x.CaseId) || string.IsNullOrWhiteSpace(x.Question) || string.IsNullOrWhiteSpace(x.ReferenceAnswer)))
+                throw new ArgumentException("Semantic RAG cases require unique IDs, questions and reference answers, within the configured count limit.");
+            if (cases.Select(x => x.CaseId).Distinct(StringComparer.Ordinal).Count() != cases.Count)
+                throw new ArgumentException("Semantic RAG evaluation case IDs must be unique.");
+            return cases;
+        }
+
+        public static async Task<RagSemanticEvaluationDatasetReport> EvaluateRagWorkflowAsync(WorkflowAsset workflow,
+            IReadOnlyList<RagSemanticEvaluationCase> cases, EmbeddingProviderProfileAsset embeddingProfile,
+            double minimumSimilarity, CancellationToken token)
+        {
+            if (workflow == null) throw new ArgumentNullException(nameof(workflow));
+            if (embeddingProfile == null) throw new ArgumentNullException(nameof(embeddingProfile));
+            IEmbeddingProvider embeddings;
+            if (string.Equals(embeddingProfile.providerType, "ollama", StringComparison.OrdinalIgnoreCase))
+                embeddings = new OllamaEmbeddingProvider(embeddingProfile.endpointUrl, embeddingProfile.model);
+            else if (string.Equals(embeddingProfile.providerType, "openai_compatible", StringComparison.OrdinalIgnoreCase))
+                embeddings = new OpenAiEmbeddingProvider(embeddingProfile.endpointUrl, embeddingProfile.model, new Credential(embeddingProfile.bearerEnvVarName));
+            else throw new ArgumentException("Select a supported semantic embedding provider profile.");
+            return await RagSemanticEvaluationDatasetRunner.RunAsync(workflow.LoadGraph(), cases, embeddings, minimumSimilarity, token).ConfigureAwait(false);
         }
     }
 }

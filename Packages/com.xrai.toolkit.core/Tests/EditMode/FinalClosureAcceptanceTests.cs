@@ -10,6 +10,8 @@ using UnityEngine;
 using XRAI.Toolkit.Runtime;
 using XRAI.Toolkit.Runtime.Actions;
 using XRAI.Toolkit.Runtime.Contracts;
+using XRAI.Toolkit.Runtime.Configuration;
+using XRAI.Toolkit.Studio.Editor;
 using XRAI.Toolkit.Runtime.Evaluation;
 using XRAI.Toolkit.Runtime.Knowledge;
 using XRAI.Toolkit.Runtime.Memory;
@@ -35,7 +37,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                     "Toner Door is located on the front panel of the office printer.");
 
                 var g = new WorkflowGraph { WorkflowName = "Live Semantic & Hybrid RAG" };
-                var txt = new WorkflowNode { NodeType = "text_input", Title = "Text", SampleInputText = "How much does Econo Power save?" };
+                var txt = new WorkflowNode { NodeType = "text_input", Title = "Text", SampleInputText = "What exact percent does Econo Power Button reduce peak electrical consumption by? State the number and unit." };
                 var rag = new WorkflowNode
                 {
                     NodeType = "rag",
@@ -54,6 +56,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                     Model = "qwen3:4b",
                     EndpointUrl = "http://127.0.0.1:11434",
                     Temperature = 0.1f,
+                    SystemPrompt = "Answer directly from the supplied retrieved evidence. Preserve the exact numeric value and unit that answer the question.",
                     Streaming = false,
                     TimeoutSeconds = 60f
                 };
@@ -63,11 +66,40 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                 g.Edges.Add(new WorkflowEdge { FromNodeId = txt.NodeId, FromPortId = "text_out", ToNodeId = llm.NodeId, ToPortId = "query_in" });
                 g.Edges.Add(new WorkflowEdge { FromNodeId = rag.NodeId, FromPortId = "evidence_out", ToNodeId = llm.NodeId, ToPortId = "evidence_in" });
 
-                WorkflowExecutionResult res = Task.Run(() => WorkflowRunner.ExecuteAsync(g)).GetAwaiter().GetResult();
-                Assert.IsTrue(res.Succeeded, res.ErrorMessage);
-                Assert.IsNotEmpty(res.Answer, "The live model must return a response.");
-                Assert.IsTrue(res.Citations.Any(c => c.Content.Contains("20 percent")),
-                    "Hybrid retrieval must return the source chunk containing the numeric answer.");
+                var workflowAsset = ScriptableObject.CreateInstance<WorkflowAsset>();
+                var embeddingProfile = ScriptableObject.CreateInstance<EmbeddingProviderProfileAsset>();
+                try
+                {
+                    workflowAsset.name = "Live Semantic & Hybrid RAG";
+                    workflowAsset.SaveGraph(g);
+                    embeddingProfile.providerType = "ollama";
+                    embeddingProfile.endpointUrl = "http://127.0.0.1:11434";
+                    embeddingProfile.model = "all-minilm:22m";
+                    var semanticCases = new[]
+                    {
+                        new RagSemanticEvaluationCase
+                        {
+                            CaseId = "live-econo-power",
+                            Question = "What exact percent does Econo Power Button reduce peak electrical consumption by? State the number and unit.",
+                            ReferenceAnswer = "20 percent.",
+                            RequiredFacts = { new RagRequiredFact { FactId = "energy-reduction", AcceptedPhrases = { "20 percent", "20%", "one fifth" } } }
+                        }
+                    };
+                    RagSemanticEvaluationDatasetReport report = Task.Run(() => XraiAdvancedManagementOperations.EvaluateRagWorkflowAsync(
+                        workflowAsset, semanticCases, embeddingProfile, 0.68, CancellationToken.None)).GetAwaiter().GetResult();
+                    Assert.AreEqual(1, report.Total);
+                    Assert.AreEqual(1, report.Passed, string.Join(" | ", report.Outcomes[0].Evaluation.FailureReasons) + " Answer=" + report.Outcomes[0].ActualAnswer);
+                    Assert.IsTrue(report.Outcomes[0].WorkflowSucceeded, report.Outcomes[0].WorkflowFailure);
+                    Assert.IsTrue(report.Outcomes[0].Evaluation.SemanticAnswerCorrect);
+                    Assert.IsTrue(report.Outcomes[0].Evaluation.EvidenceSupportsReference);
+                    Assert.IsTrue(report.Outcomes[0].Evaluation.CitationsResolve);
+                    TestContext.Progress.WriteLine($"XRAI_RAG_MANAGER_SEMANTIC total={report.Total} passed={report.Passed} answer_similarity={report.Outcomes[0].Evaluation.AnswerSimilarity:F3} evidence_similarity={report.Outcomes[0].Evaluation.EvidenceSupportSimilarity:F3} answer={report.Outcomes[0].ActualAnswer}");
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(workflowAsset);
+                    UnityEngine.Object.DestroyImmediate(embeddingProfile);
+                }
             }
             finally
             {

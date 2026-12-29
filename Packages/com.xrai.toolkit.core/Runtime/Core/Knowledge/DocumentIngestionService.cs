@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace XRAI.Toolkit.Runtime.Knowledge
 {
@@ -110,6 +112,58 @@ namespace XRAI.Toolkit.Runtime.Knowledge
             }
 
             return ChunkTextIntoResult(res, docId, title, text, knowledgeBaseId, chunkSizeChars, overlapChars, strategy);
+        }
+
+        /// <summary>
+        /// Uses an explicitly configured OCR provider for scanned PDFs or raster images, then indexes
+        /// attributable text chunks through the same local ingestion path as text documents.
+        /// </summary>
+        public static async Task<DocumentIngestionResult> IngestScannedDocumentAsync(string filePath, OcrService ocrService,
+            string providerId, string knowledgeBaseId = "kb-local", int chunkSizeChars = 400, int overlapChars = 60,
+            ChunkingStrategy strategy = ChunkingStrategy.FixedSize, CancellationToken cancellationToken = default)
+        {
+            var result = new DocumentIngestionResult();
+            if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            {
+                result.ErrorMessage = "Scanned document file was not found.";
+                return result;
+            }
+            if (ocrService == null)
+            {
+                result.ErrorMessage = "Configure an OCR service before ingesting scanned documents.";
+                return result;
+            }
+
+            string extension = Path.GetExtension(filePath).ToLowerInvariant();
+            string mimeType = extension == ".pdf" ? "application/pdf" : extension == ".png" ? "image/png" :
+                (extension == ".jpg" || extension == ".jpeg") ? "image/jpeg" : extension == ".webp" ? "image/webp" : string.Empty;
+            if (string.IsNullOrEmpty(mimeType))
+            {
+                result.ErrorMessage = "Scanned OCR ingestion supports PDF, PNG, JPEG, and WebP files.";
+                return result;
+            }
+
+            var info = new FileInfo(filePath);
+            result.DocumentId = Path.GetFileNameWithoutExtension(filePath);
+            result.FileType = extension;
+            if (info.Length <= 0 || info.Length > OcrService.MaximumInputBytes)
+            {
+                result.ErrorMessage = "Scanned document must be between 1 byte and 16 MiB.";
+                return result;
+            }
+
+            byte[] bytes;
+            try { bytes = File.ReadAllBytes(filePath); }
+            catch (IOException) { result.ErrorMessage = "Scanned document could not be read."; return result; }
+            catch (UnauthorizedAccessException) { result.ErrorMessage = "Scanned document could not be read."; return result; }
+            OcrExtractionResult extraction = await ocrService.ExtractTextAsync(providerId, bytes, mimeType, filePath, cancellationToken).ConfigureAwait(false);
+            if (!extraction.Succeeded)
+            {
+                result.ErrorMessage = extraction.ErrorMessage;
+                return result;
+            }
+            return ChunkTextIntoResult(result, result.DocumentId, Path.GetFileName(filePath), extraction.ExtractedText,
+                knowledgeBaseId, chunkSizeChars, overlapChars, strategy);
         }
 
         private static DocumentIngestionResult ChunkTextIntoResult(

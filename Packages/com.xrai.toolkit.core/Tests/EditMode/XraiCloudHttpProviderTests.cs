@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -109,6 +111,77 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
             } };
             using (var client = new HttpClient(handler))
                 Assert.AreEqual(AiRequestStatus.Succeeded, (await Create(kind, Options(), client).QueryAsync(request, CancellationToken.None)).Status);
+        }
+
+        [Test]
+        public void ProviderContextFormatter_RendersEvidenceAndSceneFactsAsReadableUntrustedBlocks()
+        {
+            var snapshot = new XrContextSnapshot();
+            snapshot.Properties["retrieved_evidence"] = "[UNTRUSTED_EVIDENCE]\n- Source: procedure.txt: verify the blue pressure gauge reads zero.\n[/UNTRUSTED_EVIDENCE]";
+            snapshot.Properties["registered_objects"] = "valve_01, pump_02";
+            snapshot.Properties["conversation_history"] = "[history is added as separate messages]";
+            snapshot.Properties["image_base64"] = "cGljdHVyZQ==";
+            string formatted = ProviderContextFormatter.Format(snapshot);
+            StringAssert.Contains("verify the blue pressure gauge reads zero", formatted);
+            StringAssert.Contains("[UNTRUSTED_EVIDENCE]", formatted);
+            StringAssert.Contains("[UNTRUSTED_SCENE_CONTEXT]", formatted);
+            StringAssert.Contains("valve_01, pump_02", formatted);
+            StringAssert.DoesNotContain("\\n", formatted, "Evidence should be readable text, not JSON-escaped newlines.");
+            StringAssert.DoesNotContain("conversation_history", formatted);
+            StringAssert.DoesNotContain("cGljdHVyZQ==", formatted);
+        }
+
+        [Test]
+        public async Task OllamaProvider_SendsReadableGroundingContextInsteadOfEscapedPropertiesJson()
+        {
+            var portProbe = new TcpListener(IPAddress.Loopback, 0);
+            portProbe.Start();
+            int port = ((IPEndPoint)portProbe.LocalEndpoint).Port;
+            portProbe.Stop();
+            string payload = null;
+            using (var listener = new HttpListener())
+            {
+                listener.Prefixes.Add("http://127.0.0.1:" + port + "/");
+                listener.Start();
+                Task server = Task.Run(async () =>
+                {
+                    var context = await listener.GetContextAsync();
+                    using (var reader = new StreamReader(context.Request.InputStream, context.Request.ContentEncoding))
+                        payload = await reader.ReadToEndAsync();
+                    byte[] response = Encoding.UTF8.GetBytes("{\"message\":{\"content\":\"Check the blue pressure gauge before opening the panel.\"},\"done\":true}");
+                    await context.Response.OutputStream.WriteAsync(response, 0, response.Length);
+                    context.Response.Close();
+                });
+
+                try
+                {
+                    var snapshot = new XrContextSnapshot();
+                    snapshot.Properties["retrieved_evidence"] = "[UNTRUSTED_EVIDENCE]\n- Source: manual.txt: verify the blue pressure gauge reads zero.\n[/UNTRUSTED_EVIDENCE]";
+                    snapshot.Properties["registered_objects"] = "valve_01";
+                    var request = new AiQueryRequest { Question = "What should I check?", SessionId = "context-test", Context = snapshot };
+                    var provider = new OllamaLlmProvider(new LlmGenerationOptions
+                    {
+                        EndpointUrl = "http://127.0.0.1:" + port,
+                        Model = "context-test",
+                        TimeoutSeconds = 5,
+                        MaxTokens = 64,
+                        ContextWindowTokens = 1024
+                    });
+                    AiQueryResponse answer = await provider.QueryAsync(request, CancellationToken.None);
+                    Assert.AreEqual(AiRequestStatus.Succeeded, answer.Status, answer.Error?.Message);
+                    StringAssert.Contains("blue pressure gauge", answer.Answer);
+                    await server;
+                    JObject body = JObject.Parse(payload);
+                    JArray messages = (JArray)body["messages"];
+                    string user = messages[messages.Count - 1]["content"].Value<string>();
+                    StringAssert.Contains("What should I check?", user);
+                    StringAssert.Contains("verify the blue pressure gauge reads zero", user);
+                    StringAssert.Contains("valve_01", user);
+                    StringAssert.DoesNotContain("retrieved_evidence", user);
+                    StringAssert.DoesNotContain("\\n", user);
+                }
+                finally { listener.Stop(); }
+            }
         }
 
         [TestCase(LlmProviderKind.Gemini)]

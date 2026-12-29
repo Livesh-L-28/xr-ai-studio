@@ -132,7 +132,8 @@ namespace XRAI.LiveServices
                     assistant.OnCompleted.AddListener(() => completions++);
                     var answer = await assistant.AskAsync("What color is the lantern beside the wooden door?");
                     Assert.AreEqual(AiRequestStatus.Succeeded, answer.Status, answer.Error?.Code);
-                    StringAssert.Contains("blue", answer.Answer.ToLowerInvariant());
+                    StringAssert.Contains("blue", answer.Answer.ToLowerInvariant(),
+                        "Live component answer must name the retrieved lantern color. Actual answer: " + answer.Answer);
                     Assert.AreEqual("ollama_local", answer.ResponseOrigin);
                     Assert.AreEqual(1, responses);
                     Assert.AreEqual(1, completions);

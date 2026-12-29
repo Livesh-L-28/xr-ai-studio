@@ -138,10 +138,8 @@ namespace XRAI.Toolkit.Runtime.Providers
             }
 
             string userContent = request.Question ?? string.Empty;
-            if (request.Context != null && request.Context.Properties != null && request.Context.Properties.Count > 0)
-            {
-                userContent += "\n\nXR Context:\n" + JsonConvert.SerializeObject(request.Context.Properties);
-            }
+            string formattedContext = ProviderContextFormatter.Format(request.Context);
+            if (!string.IsNullOrWhiteSpace(formattedContext)) userContent += "\n\n" + formattedContext;
             var userMsg = new Dictionary<string, object> { { "role", "user" }, { "content", userContent } };
             if (request.Context?.Properties != null &&
                 request.Context.Properties.TryGetValue("image_base64", out string imgB64) &&

@@ -43,6 +43,19 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
         public void InsecureCredentialEndpointsAreRejected(string endpoint)
             => Assert.Throws<ArgumentException>(() => new HttpVisionProviderClient("test", endpoint));
 
+        [Test]
+        public async Task VisionRequest_RejectsOversizedImageBeforeNetworkDispatch()
+        {
+            var handler = new CaptureHandler();
+            using (var client = new HttpVisionProviderClient("test", "http://127.0.0.1:8765/vision", handler: handler))
+            {
+                var result = await client.AnalyzeAsync(new VisionFrameRequest { ImageBytes = new byte[20 * 1024 * 1024 + 1] });
+                Assert.IsFalse(result.Succeeded);
+                StringAssert.Contains("20 MiB", result.ErrorMessage);
+                Assert.AreEqual(0, handler.Calls);
+            }
+        }
+
         private sealed class CaptureHandler : HttpMessageHandler
         {
             public int Calls;

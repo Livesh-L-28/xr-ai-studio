@@ -14,6 +14,7 @@ namespace XRAI.Toolkit.Runtime
         public static IAiAssistantProvider Provider { get; set; }
         public static IXrContextProvider ContextProvider { get; set; }
         public static IKnowledgeProvider KnowledgeProvider { get; set; }
+        public static OcrService OcrService { get; set; }
         public static ITextToSpeechProvider TtsProvider { get; set; }
         public static ISpeechToTextProvider SttProvider { get; set; }
         public static EvaluationProfile ActiveEvaluationProfile { get; set; }

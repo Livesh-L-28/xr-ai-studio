@@ -23,6 +23,13 @@ namespace XRAI.Toolkit.Runtime.Configuration
         public string[] stopSequences = Array.Empty<string>();
         public bool structuredJsonOutput = false;
         public bool disableReasoning = true;
+        [Header("Provider Routing")]
+        [Range(0f, 5f)] public float routingQualityScore = 3f;
+        [Min(0f)] public float routingExpectedLatencyMs = 1000f;
+        [Min(0f)] public float routingCostPer1KTokens;
+        public bool routingSupportsVision;
+        public bool routingSupportsToolCalling;
+        public string[] routingTaskTypes = Array.Empty<string>();
 
         public override void ResetToDefaults()
         {
@@ -40,6 +47,12 @@ namespace XRAI.Toolkit.Runtime.Configuration
             maxRetries = 1;
             structuredJsonOutput = false;
             disableReasoning = true;
+            routingQualityScore = 3f;
+            routingExpectedLatencyMs = 1000f;
+            routingCostPer1KTokens = 0f;
+            routingSupportsVision = false;
+            routingSupportsToolCalling = false;
+            routingTaskTypes = Array.Empty<string>();
         }
     }
 }

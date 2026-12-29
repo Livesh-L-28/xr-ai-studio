@@ -41,11 +41,11 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                 var agents = ScriptableObject.CreateInstance<XraiAgentManagerProfileAsset>();
                 agents.roles.Add(new ManagedAgentRole { agentId = "research", provider = provider }); agents.maxSteps = 2;
                 var policy = ScriptableObject.CreateInstance<XraiToolPolicyProfileAsset>(); policy.allowedToolIds = new[] { "managed_read" };
-                var vision = ScriptableObject.CreateInstance<XraiVisionManagerProfileAsset>(); vision.endpointUrl = "https://vision.example/analyze";
+                var vision = ScriptableObject.CreateInstance<XraiVisionManagerProfileAsset>(); vision.endpointUrl = "https://vision.example/analyze"; vision.bearerTokenEnvVarName = "VISION_TOKEN_NAME";
                 var evaluation = ScriptableObject.CreateInstance<XraiEvaluationManagerProfileAsset>(); evaluation.provider = provider;
                 var knowledge = ScriptableObject.CreateInstance<KnowledgeBaseProfileAsset>();
                 knowledge.documentPath = "manual.docx"; knowledge.documentParserEndpoint = "https://parser.example/parse";
-                knowledge.documentParserTokenEnvVar = "PARSER_TOKEN_NAME"; knowledge.chunkingMode = "sentence";
+                knowledge.documentParserTokenEnvVar = "PARSER_TOKEN_NAME"; knowledge.ocrProviderId = "vision-ocr"; knowledge.chunkingMode = "sentence";
                 var assets = new XraiVersionedProfileAsset[] { provider, agents, policy, vision, evaluation, knowledge };
                 for (int index = 0; index < assets.Length; index++) AssetDatabase.CreateAsset(assets[index], folder + "/profile" + index + ".asset");
                 AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
@@ -54,12 +54,14 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                 var loadedPolicy = AssetDatabase.LoadAssetAtPath<XraiToolPolicyProfileAsset>(folder + "/profile2.asset");
                 CollectionAssert.AreEqual(new[] { "managed_read" }, loadedPolicy.allowedToolIds);
                 Assert.AreEqual("https://vision.example/analyze", AssetDatabase.LoadAssetAtPath<XraiVisionManagerProfileAsset>(folder + "/profile3.asset").endpointUrl);
+                Assert.AreEqual("VISION_TOKEN_NAME", AssetDatabase.LoadAssetAtPath<XraiVisionManagerProfileAsset>(folder + "/profile3.asset").bearerTokenEnvVarName);
                 Assert.AreSame(provider, AssetDatabase.LoadAssetAtPath<XraiEvaluationManagerProfileAsset>(folder + "/profile4.asset").provider);
                 var loadedKnowledge = AssetDatabase.LoadAssetAtPath<KnowledgeBaseProfileAsset>(folder + "/profile5.asset");
                 var node = XraiAdvancedManagementOperations.CreateKnowledgeNode(loadedKnowledge);
                 Assert.AreEqual("manual.docx", node.DocumentPath);
                 Assert.AreEqual("https://parser.example/parse", node.DocumentParserEndpoint);
                 Assert.AreEqual("PARSER_TOKEN_NAME", node.DocumentParserTokenEnvVar);
+                Assert.AreEqual("vision-ocr", node.OcrProviderId);
                 XraiProfileInspectorHelper.ApplyProfileToNode(loadedKnowledge, node);
                 node.DocumentPath = "changed.pdf";
                 XraiProfileInspectorHelper.CopyNodeToProfile(node, loadedKnowledge);

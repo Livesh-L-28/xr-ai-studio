@@ -22,6 +22,8 @@ def main(argv=None):
     parser.add_argument("--repository", type=Path, required=True)
     parser.add_argument("--postgres-root", type=Path, required=True,
                         help="Project-owned PostgreSQL installation with pgvector already installed")
+    parser.add_argument("--installation-record", type=Path,
+                        help="Ownership record for the isolated installation; defaults to <postgres-root>/isolated-installation.json")
     parser.add_argument("--data-dir", type=Path, required=True, help="New empty isolated data directory")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--port", type=int, default=55432)
@@ -32,7 +34,7 @@ def main(argv=None):
     args.postgres_root = args.postgres_root.resolve()
     args.data_dir = args.data_dir.resolve()
     args.output = args.output.resolve()
-    installation_record = args.postgres_root / "isolated-installation.json"
+    installation_record = (args.installation_record or (args.postgres_root / "isolated-installation.json")).resolve()
     if not installation_record.is_file():
         raise ValueError("Run the isolated setup utility first; an installation ownership/provenance record is required")
     installation = json.loads(installation_record.read_text(encoding="utf-8-sig"))
@@ -41,8 +43,8 @@ def main(argv=None):
     extension_digest = hashlib.sha256((args.postgres_root / "lib/vector.dll").read_bytes()).hexdigest()
     if installation.get("vector_dll_sha256") != extension_digest:
         raise ValueError("The installed vector extension differs from setup provenance; preserving it")
-    if args.postgres_root not in args.data_dir.parents:
-        raise ValueError("Validation data must be inside the explicitly selected project-owned PostgreSQL directory")
+    if args.repository not in args.output.parents or args.output not in args.data_dir.parents:
+        raise ValueError("Validation data and evidence must be isolated under a repository validation output directory")
     if args.data_dir.exists() and any(args.data_dir.iterdir()):
         raise ValueError("Refusing to alter an existing data directory")
     if not 1024 <= args.port <= 65535:
@@ -69,7 +71,7 @@ def main(argv=None):
     if args.full_service_suite:
         result["service_source_sha256"] = service_source_hashes()
     password = secrets.token_urlsafe(32)
-    with tempfile.NamedTemporaryFile(dir=args.postgres_root, prefix=".init-password-", delete=False) as temporary:
+    with tempfile.NamedTemporaryFile(dir=args.output, prefix=".init-password-", delete=False) as temporary:
         password_file = Path(temporary.name)
     started = time.monotonic()
     server_started = False

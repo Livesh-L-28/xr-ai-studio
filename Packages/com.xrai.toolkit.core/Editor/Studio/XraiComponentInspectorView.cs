@@ -927,7 +927,39 @@ namespace XRAI.Toolkit.Studio.Editor
             });
             _scroll.Add(tempSlider);
 
+            var routeToggle = new Toggle("Use Shared Provider Router") { value = node.EnableProviderRouting, style = { marginTop = 8 } };
+            routeToggle.RegisterValueChangedCallback(e =>
+            {
+                node.EnableProviderRouting = e.newValue;
+                if (e.newValue) node.Streaming = false;
+                _onNodeChanged?.Invoke(node);
+                Render(node);
+            });
+            _scroll.Add(routeToggle);
+            if (node.EnableProviderRouting)
+            {
+                var objective = new EnumField("Routing Objective", node.RoutingObjective);
+                objective.RegisterValueChangedCallback(e =>
+                {
+                    if (e.newValue is LlmRoutingObjective value) node.RoutingObjective = value;
+                    _onNodeChanged?.Invoke(node);
+                });
+                _scroll.Add(objective);
+                AddTextField("Routing Task Type", node.RoutingTaskType, v => { node.RoutingTaskType = v; _onNodeChanged?.Invoke(node); });
+                var visionRoute = new Toggle("Require Vision Capability") { value = node.RoutingRequireVision };
+                visionRoute.RegisterValueChangedCallback(e => { node.RoutingRequireVision = e.newValue; _onNodeChanged?.Invoke(node); });
+                _scroll.Add(visionRoute);
+                var toolRoute = new Toggle("Require Tool Calling Capability") { value = node.RoutingRequireToolCalling };
+                toolRoute.RegisterValueChangedCallback(e => { node.RoutingRequireToolCalling = e.newValue; _onNodeChanged?.Invoke(node); });
+                _scroll.Add(toolRoute);
+                AddTextField("Minimum Quality (0-5)", node.RoutingMinimumQuality.ToString("F1"), v => { if (float.TryParse(v, out float score)) { node.RoutingMinimumQuality = Mathf.Clamp(score, 0, 5); _onNodeChanged?.Invoke(node); } });
+                AddTextField("Maximum Cost / 1K Tokens", node.RoutingMaximumCostPer1KTokens.ToString("F2"), v => { if (float.TryParse(v, out float cost)) { node.RoutingMaximumCostPer1KTokens = Mathf.Max(0, cost); _onNodeChanged?.Invoke(node); } });
+                AddTextField("Maximum Latency (ms)", node.RoutingMaximumLatencyMs >= float.MaxValue ? "Unlimited" : node.RoutingMaximumLatencyMs.ToString("F0"), v => { if (float.TryParse(v, out float latency)) { node.RoutingMaximumLatencyMs = Mathf.Max(0, latency); _onNodeChanged?.Invoke(node); } else if (string.Equals(v, "Unlimited", StringComparison.OrdinalIgnoreCase)) { node.RoutingMaximumLatencyMs = float.MaxValue; _onNodeChanged?.Invoke(node); } });
+                _scroll.Add(new HelpBox("Provider routes must be registered by the host through WorkflowRunner.GlobalLlmRouter before Play. Routing uses ranked fallback and runs nonstreaming.", HelpBoxMessageType.Info));
+            }
+
             var streamToggle = new Toggle("Streaming") { value = node.Streaming };
+            streamToggle.SetEnabled(!node.EnableProviderRouting);
             streamToggle.style.marginTop = 8;
             streamToggle.RegisterValueChangedCallback(e => { node.Streaming = e.newValue; _onNodeChanged?.Invoke(node); });
             _scroll.Add(streamToggle);

@@ -1,6 +1,6 @@
 # Independent Unity live service acceptance
 
-`run_live_services.py` creates a new Unity project whose only framework dependency is a copied, SHA256-verified release core `.tgz`. It copies no development project Assets, Library or settings. The separate test assembly invokes real shipped providers, workflow methods and ordinary Unity components against actual local services. It never substitutes mocks or fixture endpoints.
+`run_live_services.py` creates a new Unity project whose only framework dependency is a copied, SHA256-verified release core `.tgz`. It copies no development project Assets, Library or settings. The separate test assembly invokes real shipped providers, workflow methods and ordinary Unity components against actual local services. It never substitutes mocks or fixture endpoints. Semantic answer acceptance defaults to the installed `qwen3:4b`; pass `--llm-model` to test another installed local model. A model that falsely abstains on directly retrieved evidence must remain a failed semantic case.
 
 Prerequisites are Unity 6000.3.5f2, the optional vector Python environment, the separately provisioned voice environment/models, an isolated PostgreSQL installation created by `Services/PgvectorValidation/setup_isolated_pgvector.ps1`, and a running local Ollama instance already containing `all-minilm:22m` and `llama3.2:3b`. No models or dependencies are installed by this test command. Run Unity validation jobs serially.
 

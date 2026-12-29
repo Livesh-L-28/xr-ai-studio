@@ -5,9 +5,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using XRAI.Toolkit.Components;
 using XRAI.Toolkit.Runtime.Agents;
 using XRAI.Toolkit.Runtime;
 using XRAI.Toolkit.Runtime.Configuration;
@@ -17,6 +19,7 @@ using XRAI.Toolkit.Runtime.Safety;
 using XRAI.Toolkit.Runtime.Templates;
 using XRAI.Toolkit.Runtime.Tools;
 using XRAI.Toolkit.Runtime.Workflow;
+using XRAI.Toolkit.Runtime.Vision;
 
 namespace XRAI.Toolkit.Studio.Editor
 {
@@ -26,6 +29,7 @@ namespace XRAI.Toolkit.Studio.Editor
         [SerializeField] private XraiAgentManagerProfileAsset _managedAgents;
         [SerializeField] private XraiToolPolicyProfileAsset _managedPolicy;
         [SerializeField] private XraiVisionManagerProfileAsset _managedVision;
+        [SerializeField] private WorkflowAsset _managedVisionWorkflow;
         [SerializeField] private XraiEvaluationManagerProfileAsset _managedEvaluation;
         [SerializeField] private KnowledgeBaseProfileAsset _managedKnowledge;
         [SerializeField] private string _managementPrompt = "Describe the available capabilities concisely.";
@@ -38,6 +42,7 @@ namespace XRAI.Toolkit.Studio.Editor
         private bool _managerBusy;
         private string _lastManagementResult = "No manager operation has executed.";
         private EvaluationReport _lastEvaluationReport;
+        [SerializeField] private string _lastRagSemanticReportJson = string.Empty;
 
         private void SelectManagedProfile<T>(string label, T selected, Action<T> assign) where T : UnityEngine.Object
         {
@@ -180,6 +185,54 @@ namespace XRAI.Toolkit.Studio.Editor
             AddHeader("Vision & Multimodal Manager", "Execute an actual configured image inference service and inspect detections/OCR. Camera/video capture and model-specific segmentation acceptance remain required separately.");
             RenderProfileListSection<XraiVisionManagerProfileAsset>("+ New Vision Manager Profile");
             SelectManagedProfile("Vision Configuration", _managedVision, value => _managedVision = value);
+            if (_managedVision != null)
+            {
+                var provider = new TextField("Provider ID") { value = _managedVision.providerId };
+                provider.RegisterValueChangedCallback(e => { _managedVision.providerId = e.newValue; SaveManagedProfile(_managedVision); });
+                _content.Add(provider);
+                var endpoint = new TextField("Inference Endpoint") { value = _managedVision.endpointUrl };
+                endpoint.RegisterValueChangedCallback(e => { _managedVision.endpointUrl = e.newValue; SaveManagedProfile(_managedVision); });
+                _content.Add(endpoint);
+                var credential = new TextField("Bearer Token Environment Variable") { value = _managedVision.bearerTokenEnvVarName };
+                credential.RegisterValueChangedCallback(e => { _managedVision.bearerTokenEnvVarName = e.newValue; SaveManagedProfile(_managedVision); });
+                _content.Add(credential);
+                var task = new EnumField("Vision Task", _managedVision.task);
+                task.RegisterValueChangedCallback(e => { _managedVision.task = (VisionTaskKind)e.newValue; SaveManagedProfile(_managedVision); });
+                _content.Add(task);
+                var timeout = new FloatField("Timeout Seconds") { value = _managedVision.timeoutSeconds };
+                timeout.RegisterValueChangedCallback(e => { _managedVision.timeoutSeconds = e.newValue; SaveManagedProfile(_managedVision); });
+                _content.Add(timeout);
+            }
+            var visionWorkflow = new ObjectField("Workflow Asset") { objectType = typeof(WorkflowAsset), value = _managedVisionWorkflow, allowSceneObjects = false };
+            visionWorkflow.RegisterValueChangedCallback(e => _managedVisionWorkflow = e.newValue as WorkflowAsset);
+            _content.Add(visionWorkflow);
+            _content.Add(new Button(() =>
+            {
+                try
+                {
+                    if (_managedVision == null || _managedVisionWorkflow == null)
+                        throw new ArgumentException("Select a Vision Manager profile and a saved Workflow Asset.");
+                    GameObject host = Selection.activeGameObject;
+                    Camera camera = host != null ? host.GetComponent<Camera>() : null;
+                    if (camera == null) camera = Camera.main;
+                    if (camera == null) throw new InvalidOperationException("Add or select a Camera in the active scene before binding image capture.");
+                    if (host == null || !host.scene.IsValid() || host.scene != UnityEngine.SceneManagement.SceneManager.GetActiveScene())
+                    {
+                        host = new GameObject("XR AI Vision Workflow");
+                        Undo.RegisterCreatedObjectUndo(host, "Create XR AI Vision Workflow");
+                    }
+                    RuntimeWorkflowRunner runner = host.GetComponent<RuntimeWorkflowRunner>();
+                    if (runner == null) runner = Undo.AddComponent<RuntimeWorkflowRunner>(host);
+                    Undo.RecordObject(runner, "Configure XR AI Vision Workflow");
+                    runner.SetWorkflowAsset(_managedVisionWorkflow);
+                    runner.SetVisionConfiguration(camera, _managedVision);
+                    EditorUtility.SetDirty(runner);
+                    EditorSceneManager.MarkSceneDirty(host.scene);
+                    Selection.activeGameObject = host;
+                    SetStatus("Bound saved workflow, camera capture and Vision Manager profile to '" + host.name + "'.");
+                }
+                catch (Exception exception) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(exception.Message), true); }
+            }) { text = "Attach Vision Workflow, Provider and Camera to Selected GameObject" });
             _content.Add(new Label("Image: " + _managementImagePath));
             _content.Add(new Button(() => { string path = EditorUtility.OpenFilePanel("Choose Inference Image", "", "png,jpg,jpeg"); if (!string.IsNullOrWhiteSpace(path)) { _managementImagePath = path; RebuildContent(); } }) { text = "Choose Image" });
             ManagerPrompt();
@@ -195,24 +248,41 @@ namespace XRAI.Toolkit.Studio.Editor
 
         private void RenderEvaluationManagerTab()
         {
-            AddHeader("Evaluation Manager", "Load a saved dataset/provider configuration, run each case against the selected provider and export actual per-case results. Status evaluation does not establish semantic answer quality.");
+            AddHeader("Evaluation Manager", "Run provider status evaluations and semantic RAG evaluations against a saved workflow. RAG cases compare generated answers to reference meaning, verify critical facts and require source-resolving citations.");
             RenderProfileListSection<XraiEvaluationManagerProfileAsset>("+ New Evaluation Manager Profile");
             SelectManagedProfile("Evaluation Configuration", _managedEvaluation, value => _managedEvaluation = value);
-            ExecuteButton("Execute Dataset Evaluation", async token =>
+            if (_managedEvaluation != null)
             {
-                if (_managedEvaluation == null || _managedEvaluation.datasetJson == null) throw new ArgumentException("Select an evaluation profile and JSON dataset asset.");
-                var options = XraiAdvancedManagementOperations.SnapshotProvider(_managedEvaluation.provider, _managedEvaluation.systemPrompt);
-                var cases = XraiAdvancedManagementOperations.ParseDataset(_managedEvaluation.datasetJson.text, _managedEvaluation.maxCases);
-                _lastEvaluationReport = await XraiAdvancedManagementOperations.EvaluateDatasetAsync(options, cases, token);
-                return _lastEvaluationReport.ToJson();
-            });
+                var workflowField = new ObjectField("RAG Workflow") { objectType = typeof(WorkflowAsset), value = _managedEvaluation.ragWorkflow, allowSceneObjects = false };
+                workflowField.RegisterValueChangedCallback(e => { _managedEvaluation.ragWorkflow = e.newValue as WorkflowAsset; EditorUtility.SetDirty(_managedEvaluation); });
+                _content.Add(workflowField);
+                var ragDataField = new ObjectField("Semantic RAG Dataset JSON") { objectType = typeof(TextAsset), value = _managedEvaluation.ragSemanticDatasetJson, allowSceneObjects = false };
+                ragDataField.RegisterValueChangedCallback(e => { _managedEvaluation.ragSemanticDatasetJson = e.newValue as TextAsset; EditorUtility.SetDirty(_managedEvaluation); });
+                _content.Add(ragDataField);
+                var embeddingField = new ObjectField("Semantic Embedding Provider") { objectType = typeof(EmbeddingProviderProfileAsset), value = _managedEvaluation.semanticEmbeddingProvider, allowSceneObjects = false };
+                embeddingField.RegisterValueChangedCallback(e => { _managedEvaluation.semanticEmbeddingProvider = e.newValue as EmbeddingProviderProfileAsset; EditorUtility.SetDirty(_managedEvaluation); });
+                _content.Add(embeddingField);
+                var threshold = new Slider("Minimum Semantic Similarity", 0f, 1f) { value = _managedEvaluation.minimumSemanticSimilarity };
+                threshold.RegisterValueChangedCallback(e => { _managedEvaluation.minimumSemanticSimilarity = e.newValue; EditorUtility.SetDirty(_managedEvaluation); });
+                _content.Add(threshold);
+                ExecuteButton("Execute Semantic RAG Workflow Evaluation", async token =>
+                {
+                    if (_managedEvaluation.ragWorkflow == null || _managedEvaluation.ragSemanticDatasetJson == null || _managedEvaluation.semanticEmbeddingProvider == null)
+                        throw new ArgumentException("Select a saved RAG workflow, semantic dataset JSON and embedding provider profile.");
+                    var cases = XraiAdvancedManagementOperations.ParseRagSemanticDataset(_managedEvaluation.ragSemanticDatasetJson.text, _managedEvaluation.maxCases);
+                    var report = await XraiAdvancedManagementOperations.EvaluateRagWorkflowAsync(_managedEvaluation.ragWorkflow, cases,
+                        _managedEvaluation.semanticEmbeddingProvider, _managedEvaluation.minimumSemanticSimilarity, token);
+                    _lastRagSemanticReportJson = report.ToJson();
+                    return _lastRagSemanticReportJson;
+                });
+            }
             _content.Add(new Button(() =>
             {
-                if (_lastEvaluationReport == null) { SetStatus("Execute a dataset evaluation before export.", true); return; }
+                if (_lastEvaluationReport == null && string.IsNullOrWhiteSpace(_lastRagSemanticReportJson)) { SetStatus("Execute a provider or semantic RAG evaluation before export.", true); return; }
                 string path = EditorUtility.SaveFilePanel("Export Actual Evaluation", "", "xrai-evaluation.json", "json");
                 if (!string.IsNullOrWhiteSpace(path))
                 {
-                    try { File.WriteAllText(path, ToolkitDiagnosticRegistry.RedactSensitive(_lastEvaluationReport.ToJson())); SetStatus("Exported the actual evaluation report."); }
+                    try { string json = !string.IsNullOrWhiteSpace(_lastRagSemanticReportJson) ? _lastRagSemanticReportJson : _lastEvaluationReport?.ToJson(); File.WriteAllText(path, ToolkitDiagnosticRegistry.RedactSensitive(json ?? "{}")); SetStatus("Exported the actual evaluation report."); }
                     catch (Exception exception) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(exception.Message), true); }
                 }
             }) { text = "Export Last Evaluation JSON" });
@@ -298,6 +368,34 @@ namespace XRAI.Toolkit.Studio.Editor
         private void RenderConfiguredKnowledgeControls()
         {
             SelectManagedProfile("Execution Knowledge Profile", _managedKnowledge, value => _managedKnowledge = value);
+            if (_managedKnowledge != null)
+            {
+                var ocrProvider = new TextField("OCR Provider ID (empty disables scanned input)") { value = _managedKnowledge.ocrProviderId };
+                ocrProvider.RegisterValueChangedCallback(e => { _managedKnowledge.ocrProviderId = e.newValue?.Trim() ?? string.Empty; SaveManagedProfile(_managedKnowledge); });
+                _content.Add(ocrProvider);
+                SelectManagedProfile("OCR Vision Profile", _managedVision, value => _managedVision = value);
+                ExecuteButton("Add OCR Runtime Binding to Selected GameObject", token =>
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (_managedVision == null) throw new ArgumentException("Select a reusable Vision Manager profile.");
+                    GameObject host = Selection.activeGameObject;
+                    if (host == null || !host.scene.IsValid() || host.scene != UnityEngine.SceneManagement.SceneManager.GetActiveScene())
+                    {
+                        host = new GameObject("XR AI OCR Provider");
+                        Undo.RegisterCreatedObjectUndo(host, "Create XR AI OCR Provider");
+                    }
+                    var binding = host.GetComponent<OcrProviderRuntimeBinding>();
+                    if (binding == null) binding = Undo.AddComponent<OcrProviderRuntimeBinding>(host);
+                    Undo.RecordObject(binding, "Configure XR AI OCR Provider");
+                    binding.Profile = _managedVision;
+                    _managedKnowledge.ocrProviderId = _managedVision.providerId;
+                    SaveManagedProfile(_managedKnowledge);
+                    binding.ConfigureNow();
+                    EditorUtility.SetDirty(binding);
+                    EditorSceneManager.MarkSceneDirty(host.scene);
+                    return Task.FromResult("Configured OCR provider '" + _managedVision.providerId + "' for explicit scanned-document workflow nodes.");
+                });
+            }
             var source = new TextField("Source Document Path") { value = _managementDocumentPath };
             source.RegisterValueChangedCallback(e => _managementDocumentPath = e.newValue); _content.Add(source);
             ExecuteButton("Retrieve Using Selected Configuration", async token =>
@@ -314,6 +412,13 @@ namespace XRAI.Toolkit.Studio.Editor
                 return "Indexed " + chunks + " actual source chunks into collection " + node.KnowledgeBaseId + ".";
             });
             ManagerResult();
+        }
+
+        private static void SaveManagedProfile(XraiVersionedProfileAsset profile)
+        {
+            if (profile == null) return;
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
         }
     }
 }

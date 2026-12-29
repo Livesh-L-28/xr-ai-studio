@@ -6,14 +6,14 @@
 
 A reusable visual AI workflow toolkit for Unity and XR applications.
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-7047BA?style=flat-square)](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.1.0)
+[![Version](https://img.shields.io/badge/version-v0.2.0-7047BA?style=flat-square)](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.2.0)
 [![Unity](https://img.shields.io/badge/Unity-6%20(6000.3.5f2)-222222?style=flat-square&logo=unity)](https://unity.com/)
 [![C#](https://img.shields.io/badge/C%23-.NET-239120?style=flat-square)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](Services/VoiceServices/README.md)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Release-Developer%20Preview-FBBF24?style=flat-square)](KNOWN_LIMITATIONS.md)
+[![Status](https://img.shields.io/badge/Release-v0.2.0-34D399?style=flat-square)](KNOWN_LIMITATIONS.md)
 
-**[Install Now](#installation) | [Quickstart](#quickstart--your-first-ai-workflow) | [Features](#core-ai-capabilities) | [Documentation](#documentation) | [Releases](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.1.0)**
+**[Install Now](#installation) | [Quickstart](#quickstart--your-first-ai-workflow) | [Features](#core-ai-capabilities) | [Documentation](#documentation) | [Releases](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.2.0)**
 
 </div>
 
@@ -38,7 +38,7 @@ Navigate to `Window → Package Management → Package Manager` (or `Window → 
 Click the **`+`** button, select **Install package from git URL...** (or **Add package from git URL...**), and paste:
 
 ```text
-https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.toolkit.core#v0.1.0
+https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.toolkit.core#v0.2.0
 ```
 
 **Step 3 — Open XR AI Studio**  
@@ -46,17 +46,32 @@ In the Unity menu bar, open:
 
 `Tools → XR AI Toolkit → XR AI Studio`
 
-### Alternative Downloads (`v0.1.0` Release Assets)
+### Alternative Downloads (`v0.2.0` Release Assets)
 
-Verified downloadable packages are attached to the [v0.1.0 Developer Preview Release](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.1.0):
+Verified downloadable packages are attached to the [v0.2.0 Release](https://github.com/Livesh-L-28/xr-ai-studio/releases/tag/v0.2.0):
 
 | Asset | Purpose | Download |
 |---|---|---|
-| `XR_AI_Studio_Core_v0.1.0.tgz` | Standalone core UPM tarball (`com.xrai.toolkit.core`) | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.1.0/XR_AI_Studio_Core_v0.1.0.tgz) |
-| `XR_AI_Studio_VRBuilder_Adapter_v0.1.0.tgz` | Optional VR Builder adapter UPM tarball | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.1.0/XR_AI_Studio_VRBuilder_Adapter_v0.1.0.tgz) |
-| `XR_AI_Studio_VoiceServices.zip` | Isolated Faster Whisper + Kokoro ONNX Python server | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.1.0/XR_AI_Studio_VoiceServices.zip) |
-| `XR_AI_Studio_Windows_Demo.zip` | Earlier Windows64 standalone demo build (pre-final source edits) | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.1.0/XR_AI_Studio_Windows_Demo.zip) |
-| `SHA256SUMS.txt` | SHA-256 verification checksums | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.1.0/SHA256SUMS.txt) |
+| `com.xrai.toolkit.core-0.2.0.tgz` | Standalone core UPM tarball (`com.xrai.toolkit.core`) | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/com.xrai.toolkit.core-0.2.0.tgz) |
+| `com.xrai.xrit.toolkit-0.2.0.tgz` | Optional XR Interaction Toolkit `3.0.11` adapter tarball | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/com.xrai.xrit.toolkit-0.2.0.tgz) |
+| `com.xrai.vrbuilder.toolkit-0.2.0.tgz` | Optional VR Builder `5.9.0` adapter tarball | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/com.xrai.vrbuilder.toolkit-0.2.0.tgz) |
+| `optional-services.zip` | Optional Python AI services (Voice, Vector, Rerank, Processing, Setup scripts) | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/optional-services.zip) |
+| `XRAI_Studio_QuestTest.apk` | Android ARM64 IL2CPP test build (compilation/packaging verified) | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/XRAI_Studio_QuestTest.apk) |
+| `SHA256SUMS.txt` | SHA-256 verification checksums | [Download](https://github.com/Livesh-L-28/xr-ai-studio/releases/download/v0.2.0/SHA256SUMS.txt) |
+
+<details>
+<summary><strong>Optional XR Interaction Toolkit Integration</strong> (not required for the core toolkit)</summary>
+
+Install after `com.xrai.toolkit.core`:
+
+```text
+https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.xrit.toolkit#v0.2.0
+```
+
+**Required Dependencies:**
+- `com.unity.xr.interaction.toolkit` (`3.0.11`)
+
+</details>
 
 <details>
 <summary><strong>Optional VR Builder Integration</strong> (not required for the core toolkit)</summary>
@@ -64,7 +79,7 @@ Verified downloadable packages are attached to the [v0.1.0 Developer Preview Rel
 If your project uses MindPort VR Builder, you can install the optional adapter package after installing `com.xrai.toolkit.core`:
 
 ```text
-https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.vrbuilder.toolkit#v0.1.0
+https://github.com/Livesh-L-28/xr-ai-studio.git?path=Packages/com.xrai.vrbuilder.toolkit#v0.2.0
 ```
 
 **Required Dependencies (installed separately):**
@@ -157,17 +172,23 @@ Open via **Managers** in the Studio toolbar or `Tools → XR AI Toolkit → Mana
 
 | # | Tool | Purpose |
 |---|---|---|
-| 1 | **AI Provider Manager** | Create, duplicate, test, and discover models for `LlmProviderProfileAsset` & embeddings |
-| 2 | **Knowledge Base Manager** | Configure `KnowledgeBaseProfileAsset` and run retrieval checks |
-| 3 | **Prompt Library** | Manage `SystemPromptTemplateAsset` with live `SystemPromptAssembler` preview |
-| 4 | **Scene Context Builder** | Manage `SceneContextProfileAsset` and inspect captured scene properties |
-| 5 | **Memory Manager** | Configure `MemoryProfileAsset` turn limits, token budgets, and persistence |
-| 6 | **Schema Builder** | Build `StructuredSchemaAsset` rules and test JSON payloads live |
-| 7 | **Action Registry** | Inspect `AiActionRegistry` definitions and manage action guardrail profiles |
-| 8 | **Voice Configuration** | Inspect microphone devices, manage STT/TTS profiles, and test endpoints |
-| 9 | **Deployment Profiles** | Configure environment endpoint overrides (`Development`, `Staging`, `Quest`) |
-| 10 | **Workflow Templates** | Preview and load 8 prebuilt workflow templates into XR AI Studio |
-| 11 | **Diagnostics & Evaluation** | Inspect `ToolkitDiagnosticRegistry` events and run Doctor checks |
+| M01 | **AI Model Manager** | Select saved provider/model profiles, authenticated discovery, and runtime inference |
+| M02 | **Provider Manager** | Create/edit/duplicate LLM & embedding profiles, route chains, quality/latency/cost profiles |
+| M03 | **Knowledge Base & RAG Manager** | Configure ingestion, chunking, OCR runtime binding, vector backends, and retrieval checks |
+| M04 | **Agent Manager** | Configure roles, budgets, reusable agent templates, and sequential/supervisor orchestration |
+| M05 | **Tools & MCP Manager** | Inspect tool registry, allowlists, per-call approval, dry-run/execute, and audit logs |
+| M06 | **Scene & XR Context Manager** | Manage scene profiles, context captures, and optional XR adapter bindings |
+| M07 | **Memory Manager** | Inspect, edit, redact, export, and delete session or persistent conversation stores |
+| M08 | **Voice & Audio Manager** | Manage STT/TTS/voice profiles, microphone enumeration, and endpoint checks |
+| M09 | **Vision & Multimodal Manager** | Configure vision/OCR provider profiles, camera capture attachment, and image inference |
+| M10 | **System Prompt & Structured Output Manager** | Manage prompt templates and structured JSON schema assets with live validation |
+| M11 | **Evaluation Manager** | Run semantic RAG & dataset evaluations against saved workflows and export reports |
+| M12 | **Monitoring & Diagnostics Manager** | Inspect diagnostic events, token/cost tracking, and Ollama inference phase timings |
+| M13 | **Deployment Manager** | Configure environment endpoint overrides (`Development`, `Staging`, `Quest`) |
+| M14 | **AI Service Manager** | Manage local Python service lifecycle, port conflicts, readiness, and health checks |
+| M15 | **Workflow & Template Manager** | Preview, validate, and open all 13 registered application templates |
+| M16 | **Reusable Configuration Profile Manager** | CRUD/duplicate reusable `ScriptableObject` profiles across all subsystems |
+| M17 | **Security & Governance Manager** | Explicit tool allowlists, prompt-injection scanning/wrapping, audits, and approval status |
 
 ### Runtime Playground
 - Interactive **Playground** chat interface with streaming responses
@@ -268,13 +289,15 @@ flowchart LR
 
 | Integration | Status | Notes |
 |---|---|---|
-| **Ollama** | Implemented & **Live Verified** | Tested with `qwen3:4b` (chat, streaming, `think: false`, discovery) |
-| **Local Embeddings** | Implemented & **Live Verified** | Tested with Ollama `all-minilm:22m` |
-| **Faster Whisper** (`Services/VoiceServices`) | Implemented & **Live Verified** | Tested with `tiny.en` via `/stt` REST contract |
-| **Kokoro ONNX** (`Services/VoiceServices`) | Implemented & **Live Verified** | Tested with `v1.0` (`af_heart`) via `/tts` REST contract |
-| **OpenAI-Compatible Endpoints** | Implemented Adapter | Supports `/v1/chat/completions`, `top_p`, `seed`, `stop`, `json_object`; cloud keys not tested live |
-| **Generic REST Providers** | Implemented Adapter | Configurable HTTP endpoints for custom backends |
-| **Custom Providers** | Implemented Extensibility | Register custom LLM/STT/TTS/RAG providers via `XraiProviderRegistry` |
+| **Ollama** | Implemented & **Live Verified** | Tested with `qwen3:4b` & `llama3.2:3b` (chat, streaming, `think: false`, discovery, phase timings, native tools) |
+| **Local Embeddings** | Implemented & **Live Verified** | Tested with Ollama `all-minilm:22m` (384-dim) |
+| **Vector Stores** | Implemented & **Live Verified** | FAISS, ChromaDB, Qdrant, and pgvector (Python + Unity live integration, filters, deletion, concurrency) |
+| **Cross-Encoder Reranker** | Implemented & **Live Verified** | Optional ONNX pairwise reranking service with auth, bounds, and cancellation |
+| **Faster Whisper & Kokoro ONNX** | Implemented & **Live Verified** | Isolated local CPU HTTP services (`/stt`, `/tts`) with strict WAV validation and restart tests |
+| **OpenAI-Compatible & vLLM** | Implemented Adapter | Supports `/v1/chat/completions`, streaming SSE, discovery, and opt-in native tool calling |
+| **Gemini, Claude & Azure OpenAI** | Protocol-Verified Adapters | Dedicated native HTTP/SSE adapters; live cloud account keys not exercised during release verification |
+| **OpenAI Image Generation** | Protocol-Verified Adapter | `gpt-image` adapter with bounded PNG validation; live key not exercised during release verification |
+| **Custom Providers** | Implemented Extensibility | Register custom LLM/STT/TTS/RAG/OCR/Image providers via registries |
 
 ---
 
@@ -294,15 +317,15 @@ flowchart LR
 
 | Validation | Result |
 |---|---|
-| EditMode (`UnityProject`) | **40/40 passed** (`0` failed, `0` skipped) |
-| PlayMode (`UnityProject`) | **7/7 passed** (`0` failed, `0` skipped) |
-| Fresh core UPM installation | **40/40 passed** (repeated core verification in an isolated project with zero VR Builder packages) |
-| UI prefabs | **12 checked**, zero missing scripts |
-| Live Ollama inference | **Verified** (`qwen3:4b` & `all-minilm:22m`) |
-| Live speech inference | **Verified** (Kokoro WAV → Faster Whisper → Ollama → Kokoro WAV, ~59s on CPU) |
-| Windows build | Succeeded before final release edits (`Errors=0`) |
-| Android ARM64 IL2CPP | Earlier build succeeded (`Errors=0`, `28.17 MB` APK) |
-| Physical Quest testing | Pending (requires ADB/device) |
+| EditMode (clean UPM `v0.2.0` install) | **349/349 passed** (`0` failed, `0` skipped) |
+| PlayMode (clean UPM `v0.2.0` install) | **12/12 passed** (`0` failed, `0` skipped) |
+| Python Services (`test-python`) | **35 tests** (`34` passed, `1` pgvector skipped without DSN; `35/35` passed with isolated pgvector cluster) |
+| Live Unity Service Acceptance | **9/9 passed** (Ollama `qwen3:4b` + `all-minilm:22m`, FAISS, Chroma, Qdrant, pgvector, Kokoro, Whisper, DOCX/HTML/PDF) |
+| XR Interaction Toolkit Adapter (`3.0.11`) | **10/10 passed** (software PlayMode integration) |
+| Windows x64 Build | **Passed** (`XRAI_Studio_Examples.exe`) |
+| Android ARM64 IL2CPP Build | **Passed** (build/CRC/native libs verified; physical device execution not verified) |
+| UI Prefabs | **12 checked**, zero missing scripts |
+| Physical Quest / Audio Hardware | Not verified in this headless release environment |
 
 ---
 
@@ -320,11 +343,10 @@ flowchart LR
 
 ## Known Limitations
 
-- **Developer Preview (`v0.1.0`):** Not certified for production deployment.
-- **Interactive GUI Acceptance:** Automated UI tests pass, but live desktop Editor GUI visual inspection remains incomplete.
-- **Physical Quest Compatibility:** Unverified on physical Meta Quest hardware; earlier Android compilation does not establish device compatibility.
-- **Physical Audio Hardware:** Microphone capture and audible speaker playback remain incomplete; live speech inference was verified via synthesized WAV input.
-- **Provider & Hardware Variance:** Feature support (such as JSON mode or model speed) depends on the selected provider and local hardware.
+- **Cloud Credentials:** Live OpenAI, Gemini, Claude, Azure OpenAI, image generation, and external OCR API keys were not available during release verification; adapters are protocol-verified.
+- **Physical XR / Android / Audio Hardware:** Android ARM64 IL2CPP compilation and APK packaging succeeded, but on-device Meta Quest/Android execution and physical microphone/speaker testing were not performed.
+- **Optional VR Builder Adapter:** Requires licensed MindPort packages (`co.mindport.vrbuilder.core` `5.9.0`, `co.mindport.processengine` `1.0.0`) installed separately.
+- **Interactive Desktop GUI Inspection:** Automated UI tests pass; manual mouse-driven desktop Editor screenshots were not captured in this headless run.
 
 See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for complete details.
 

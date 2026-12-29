@@ -313,8 +313,9 @@ def summarize():
         results["python"] = python
     except Exception as error:
         results["python"] = {"result": "FAILED_OR_UNVERIFIED", "error": str(error)}
-    live_path = evidence / "python-live-all/pgvector-live-acceptance.json"
-    if live_path.exists():
+    live_candidates = list((evidence / "python-live-all").rglob("pgvector-live-acceptance.json"))
+    live_path = max(live_candidates, key=lambda path: path.stat().st_mtime) if live_candidates else None
+    if live_path is not None:
         try:
             live = read_json(live_path)
             counts = live.get("vector_tests", {})

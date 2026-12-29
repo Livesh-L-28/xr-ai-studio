@@ -4,6 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
+using XRAI.Toolkit.Runtime.Configuration;
+using XRAI.Toolkit.Runtime.Vision;
 using XRAI.Toolkit.Runtime.Workflow;
 
 namespace XRAI.Toolkit.Components
@@ -15,6 +17,10 @@ namespace XRAI.Toolkit.Components
         [SerializeField] private WorkflowAsset workflowAsset;
         [SerializeField] private AiObjectHighlighter highlighter;
         [SerializeField] private AiVoiceOutputComponent voiceOutput;
+        [SerializeField] private Camera visionCamera;
+        [SerializeField] private XraiVisionManagerProfileAsset visionProfile;
+        [SerializeField, Range(64, 1920)] private int visionCaptureWidth = 640;
+        [SerializeField, Range(64, 1080)] private int visionCaptureHeight = 480;
 
         public UnityEvent<string> OnAnswer = new UnityEvent<string>();
         public UnityEvent<string> OnError = new UnityEvent<string>();
@@ -33,6 +39,12 @@ namespace XRAI.Toolkit.Components
         {
             workflowAsset = asset;
             BindEventTriggerRouter(_eventRouter);
+        }
+
+        public void SetVisionConfiguration(Camera sourceCamera, XraiVisionManagerProfileAsset profile)
+        {
+            visionCamera = sourceCamera;
+            visionProfile = profile;
         }
 
         public void BindEventTriggerRouter(EventTriggerRouter router)
@@ -83,7 +95,8 @@ namespace XRAI.Toolkit.Components
             try
             {
                 graph = workflowAsset.LoadGraph();
-                WorkflowExecutionResult res = await WorkflowRunner.ExecuteAsync(graph, promptOverride, null, null, runToken, audioWav);
+                WorkflowExecutionResult res = await WorkflowRunner.ExecuteAsync(graph, promptOverride, null, null, runToken, audioWav,
+                    CreateVisionHandler());
                 if (this == null || generation != Volatile.Read(ref _runGeneration)) return res;
                 LastResult = res;
                 if (res.Succeeded)
@@ -132,6 +145,41 @@ namespace XRAI.Toolkit.Components
             {
                 if (this != null && generation == Volatile.Read(ref _runGeneration)) IsRunning = false;
             }
+        }
+
+        private Func<WorkflowNode, string, CancellationToken, Task<string>> CreateVisionHandler()
+        {
+            if (visionProfile == null) return null;
+            return async (node, prompt, token) =>
+            {
+                if (visionCamera == null) throw new InvalidOperationException("Assign a Unity Camera to the Runtime Workflow Runner for vision capture.");
+                byte[] image = UnityCameraVisionCapture.CapturePng(visionCamera, visionCaptureWidth, visionCaptureHeight);
+                VisionTaskKind task = visionProfile.task;
+                if (!string.IsNullOrWhiteSpace(node?.VisionTask) && Enum.TryParse(node.VisionTask, true, out VisionTaskKind configuredTask))
+                    task = configuredTask;
+                var request = new VisionFrameRequest
+                {
+                    ImageBytes = image,
+                    MimeType = "image/png",
+                    Prompt = prompt ?? string.Empty,
+                    Task = task,
+                    ConfidenceThreshold = visionProfile.confidenceThreshold
+                };
+                using (var provider = new HttpVisionProviderClient(visionProfile.providerId, visionProfile.endpointUrl,
+                    timeout: TimeSpan.FromSeconds(Math.Max(1, visionProfile.timeoutSeconds)), tokenEnvVar: visionProfile.bearerTokenEnvVarName))
+                {
+                    VisionAnalysisResult result = await provider.AnalyzeAsync(request, token).ConfigureAwait(false);
+                    if (result == null || !result.Succeeded)
+                        throw new InvalidOperationException(result?.ErrorMessage ?? "Vision provider returned no successful analysis.");
+                    if (!string.IsNullOrWhiteSpace(result.SummaryText)) return result.SummaryText;
+                    if (!string.IsNullOrWhiteSpace(result.ExtractedOcrText)) return result.ExtractedOcrText;
+                    if (result.Detections != null && result.Detections.Count > 0)
+                        return string.Join("; ", result.Detections.FindAll(item => item != null).ConvertAll(item =>
+                            item.Label + " (" + item.Confidence.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")" +
+                            (string.IsNullOrWhiteSpace(item.MappedSceneEntityId) ? string.Empty : " [" + item.MappedSceneEntityId + "]")));
+                    throw new InvalidOperationException("Vision provider returned no scene-grounding information.");
+                }
+            };
         }
 
         private void OnDestroy()

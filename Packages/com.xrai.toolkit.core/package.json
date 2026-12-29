@@ -1,6 +1,6 @@
 {
   "name": "com.xrai.toolkit.core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "XR AI Toolkit Core",
   "description": "Standalone AI runtime, quick MonoBehaviour components, document ingestion, evaluation, and XR AI Studio editor for Unity.",
   "unity": "6000.0",

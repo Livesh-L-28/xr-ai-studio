@@ -136,6 +136,35 @@ namespace XRAI.Toolkit.Runtime.Contracts
 
         [JsonProperty("context")]
         public XrContextSnapshot Context { get; set; }
+
+        [JsonProperty("routing")]
+        public AiRoutingHints Routing { get; set; }
+    }
+
+    /// <summary>Optional capability and objective constraints for runtime provider routing.</summary>
+    [Serializable]
+    public sealed class AiRoutingHints
+    {
+        [JsonProperty("task_type")]
+        public string TaskType { get; set; } = string.Empty;
+
+        [JsonProperty("objective")]
+        public string Objective { get; set; } = "balanced";
+
+        [JsonProperty("require_vision")]
+        public bool RequireVision { get; set; }
+
+        [JsonProperty("require_tool_calling")]
+        public bool RequireToolCalling { get; set; }
+
+        [JsonProperty("minimum_quality")]
+        public double MinimumQuality { get; set; }
+
+        [JsonProperty("maximum_cost_per_1k_tokens")]
+        public double MaximumCostPer1KTokens { get; set; } = double.MaxValue;
+
+        [JsonProperty("maximum_expected_latency_ms")]
+        public double MaximumExpectedLatencyMs { get; set; } = double.MaxValue;
     }
 
     [Serializable]

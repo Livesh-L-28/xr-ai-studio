@@ -12,6 +12,7 @@ namespace XRAI.Toolkit.Runtime.Configuration
         public string documentPath = string.Empty;
         public string documentParserEndpoint = string.Empty;
         public string documentParserTokenEnvVar = string.Empty;
+        public string ocrProviderId = string.Empty; // Empty explicitly disables scan/image OCR in RAG workflows.
         public string chunkingMode = "fixed";
         public string retrievalMode = "lexical"; // lexical | semantic | hybrid | external_rag
         public int chunkSizeChars = 400;

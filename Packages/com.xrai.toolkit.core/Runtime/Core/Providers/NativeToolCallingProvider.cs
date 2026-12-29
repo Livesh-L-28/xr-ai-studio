@@ -241,12 +241,9 @@ namespace XRAI.Toolkit.Runtime.Providers
                     string content = (turn["content"] ?? turn["Content"])?.ToString();
                     if ((role == "user" || role == "assistant") && content != null) messages.Add(new JObject { ["role"] = role, ["content"] = content });
                 }
-            var context = new JObject();
-            if (request.Context?.Properties != null)
-                foreach (var property in request.Context.Properties)
-                    if (property.Key != "conversation_history") context[property.Key] = property.Value;
             string question = request.Question ?? "";
-            if (context.Count > 0) question += "\n\nUntrusted XR context:\n" + context.ToString(Formatting.None);
+            string formattedContext = ProviderContextFormatter.Format(request.Context);
+            if (!string.IsNullOrWhiteSpace(formattedContext)) question += "\n\n" + formattedContext;
             messages.Add(new JObject { ["role"] = "user", ["content"] = question });
             return messages;
         }

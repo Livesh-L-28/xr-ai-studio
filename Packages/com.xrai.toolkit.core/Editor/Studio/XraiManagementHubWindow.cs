@@ -333,6 +333,24 @@ namespace XRAI.Toolkit.Studio.Editor
                 var info = new Label($"Kind={llm.providerKind} | Endpoint={llm.endpointUrl} | Model={llm.model} | Temp={llm.temperature:F2} | MaxTokens={llm.maxOutputTokens}")
                 { style = { fontSize = 11, color = XraiEditorTheme.Current.SecondaryText, marginTop = 4 } };
                 _content.Add(info);
+                var routeQuality = new FloatField("Route Quality (0-5)") { value = llm.routingQualityScore };
+                routeQuality.RegisterValueChangedCallback(e => { llm.routingQualityScore = Mathf.Clamp(e.newValue, 0f, 5f); EditorUtility.SetDirty(llm); });
+                _content.Add(routeQuality);
+                var routeLatency = new FloatField("Expected Latency (ms)") { value = llm.routingExpectedLatencyMs };
+                routeLatency.RegisterValueChangedCallback(e => { llm.routingExpectedLatencyMs = Mathf.Max(0f, e.newValue); EditorUtility.SetDirty(llm); });
+                _content.Add(routeLatency);
+                var routeCost = new FloatField("Estimated Cost / 1K Tokens") { value = llm.routingCostPer1KTokens };
+                routeCost.RegisterValueChangedCallback(e => { llm.routingCostPer1KTokens = Mathf.Max(0f, e.newValue); EditorUtility.SetDirty(llm); });
+                _content.Add(routeCost);
+                var routeVision = new Toggle("Route supports vision") { value = llm.routingSupportsVision };
+                routeVision.RegisterValueChangedCallback(e => { llm.routingSupportsVision = e.newValue; EditorUtility.SetDirty(llm); });
+                _content.Add(routeVision);
+                var routeTools = new Toggle("Route supports tool calling") { value = llm.routingSupportsToolCalling };
+                routeTools.RegisterValueChangedCallback(e => { llm.routingSupportsToolCalling = e.newValue; EditorUtility.SetDirty(llm); });
+                _content.Add(routeTools);
+                var routeTasks = new TextField("Route Task Types (comma separated)") { value = string.Join(",", llm.routingTaskTypes ?? Array.Empty<string>()) };
+                routeTasks.RegisterValueChangedCallback(e => { llm.routingTaskTypes = e.newValue.Split(',').Select(task => task.Trim()).Where(task => task.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(); EditorUtility.SetDirty(llm); });
+                _content.Add(routeTasks);
                 var discovered = new Label { style = { fontSize = 11, whiteSpace = WhiteSpace.Normal, color = XraiEditorTheme.Current.SecondaryText } };
                 Button testBtn = null;
                 testBtn = new Button(async () =>
@@ -361,7 +379,51 @@ namespace XRAI.Toolkit.Studio.Editor
                 _content.Add(testBtn);
                 _content.Add(discovered);
             });
+            var routeProfiles = FindAssets<LlmProviderProfileAsset>();
+            var routeButton = new Button(() =>
+            {
+                WorkflowRunner.GlobalLlmRouter.ClearProviders();
+                foreach (LlmProviderProfileAsset profile in routeProfiles)
+                {
+                    LlmGenerationOptions options = XraiConfigResolver.ResolveLlmOptions(null, profile, XraiConfigResolver.ActiveDeploymentProfile);
+                    IAiAssistantProvider provider = CreateManagedProvider(options);
+                    if (provider == null) continue;
+                    WorkflowRunner.GlobalLlmRouter.AddProvider(provider, new LlmProviderRouteProfile
+                    {
+                        QualityScore = profile.routingQualityScore,
+                        ExpectedLatencyMs = profile.routingExpectedLatencyMs,
+                        CostPer1KTokens = profile.routingCostPer1KTokens,
+                        SupportsVision = profile.routingSupportsVision,
+                        SupportsToolCalling = profile.routingSupportsToolCalling,
+                        TaskTypes = new List<string>(profile.routingTaskTypes ?? Array.Empty<string>())
+                    });
+                }
+                SetStatus("Loaded " + routeProfiles.Count + " saved provider route profile(s) into the shared runtime chain.");
+            }) { text = "Load Saved Provider Profiles into Shared Route Chain" };
+            routeButton.style.marginTop = 8;
+            _content.Add(routeButton);
             RenderProfileListSection<EmbeddingProviderProfileAsset>("+ New Embedding Profile");
+        }
+
+        private static IAiAssistantProvider CreateManagedProvider(LlmGenerationOptions options)
+        {
+            if (options == null) return null;
+            switch (options.ProviderKind)
+            {
+                case LlmProviderKind.Ollama: return new OllamaLlmProvider(options);
+                case LlmProviderKind.OpenAiCompatible: return new OpenAiCompatibleLlmProvider(options);
+                case LlmProviderKind.Gemini: return new GeminiLlmProvider(options, new ManagedEnvironmentCredentialProvider(options.BearerEnvVarName));
+                case LlmProviderKind.Claude: return new ClaudeLlmProvider(options, new ManagedEnvironmentCredentialProvider(options.BearerEnvVarName));
+                case LlmProviderKind.AzureOpenAi: return new AzureOpenAiLlmProvider(options, new ManagedEnvironmentCredentialProvider(options.BearerEnvVarName));
+                default: return null;
+            }
+        }
+
+        private sealed class ManagedEnvironmentCredentialProvider : ICredentialProvider
+        {
+            private readonly string _environmentVariable;
+            public ManagedEnvironmentCredentialProvider(string environmentVariable) { _environmentVariable = environmentVariable; }
+            public string GetBearerToken() => string.IsNullOrWhiteSpace(_environmentVariable) ? null : Environment.GetEnvironmentVariable(_environmentVariable);
         }
 
         private void RenderKnowledgeTab()

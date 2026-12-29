@@ -53,20 +53,28 @@ def main(argv=None):
     parser.add_argument("--repository", type=Path, required=True)
     parser.add_argument("--core-package", type=Path, required=True)
     parser.add_argument("--expected-package-sha256", required=True)
+    parser.add_argument("--llm-model", default="qwen3:4b",
+                        help="Installed local Ollama model used for semantic answer acceptance")
     parser.add_argument("--vector-python", type=Path, required=True)
     parser.add_argument("--voice-python", type=Path, required=True)
     parser.add_argument("--voice-models", type=Path, required=True)
     parser.add_argument("--postgres-root", type=Path, required=True)
+    parser.add_argument("--postgres-installation-record", type=Path,
+                        help="Existing ownership record for an isolated PostgreSQL copy; defaults to <postgres-root>/isolated-installation.json")
     parser.add_argument("--unity", type=Path, default=Path(r"C:\Program Files\Unity\Hub\Editor\6000.3.5f2\Editor\Unity.exe"))
     parser.add_argument("--output", type=Path, required=True, help="New empty isolated validation directory")
     args = parser.parse_args(argv)
     for name in ("repository", "core_package", "vector_python", "voice_python", "voice_models", "postgres_root", "unity", "output"):
         setattr(args, name, getattr(args, name).resolve())
+    installation_record_path = (args.postgres_installation_record or
+                                (args.postgres_root / "isolated-installation.json")).resolve()
     if sha256(args.core_package) != args.expected_package_sha256:
         raise ValueError("Core archive differs from the explicitly requested immutable snapshot")
+    if not args.llm_model.strip():
+        raise ValueError("A nonempty installed Ollama model name is required for semantic acceptance")
     if args.output.exists() and any(args.output.iterdir()):
         raise ValueError("Refusing to overwrite previous validation output; choose a new directory")
-    installation = json.loads((args.postgres_root / "isolated-installation.json").read_text(encoding="utf-8-sig"))
+    installation = json.loads(installation_record_path.read_text(encoding="utf-8-sig"))
     if installation.get("installed_postgres_modified") is not False:
         raise ValueError("PostgreSQL must be a recorded isolated copy")
     if sha256(args.postgres_root / "lib/vector.dll") != installation["vector_dll_sha256"]:
@@ -125,6 +133,7 @@ def main(argv=None):
     Path(documents["pdf"]).write_bytes(pdf)
     result = {"result": "FAILED", "production_ready": False, "core_package_sha256": args.expected_package_sha256,
               "test_source_sha256": sha256(test_source), "orchestrator_sha256": sha256(__file__),
+              "postgres_installation_record_sha256": sha256(installation_record_path),
               "scope": "independent Unity SDK/workflow/component vector, document parser and voice acceptance with real local services",
               "source_assets_copied": False, "source_project_settings_copied": False,
               "physical_device_tested": False, "microphone_tested": False, "speaker_tested": False,
@@ -205,7 +214,7 @@ def main(argv=None):
         with ThreadPoolExecutor(max_workers=6) as pool:
             result["initial_health"] = list(pool.map(lambda entry: wait_health(*entry), health_jobs))
         config = {"vector_urls": vector_urls, "voice_url": voice_url, "embedding_url": "http://127.0.0.1:11434",
-                  "embedding_model": "all-minilm:22m", "llm_model": "llama3.2:3b",
+                  "embedding_model": "all-minilm:22m", "llm_model": args.llm_model.strip(),
                   "workflow_document": str(workflow_document), "evidence": str(evidence),
                   "processing_url": processing_url, "documents": documents}
         config_path = args.output / "live-config.json"

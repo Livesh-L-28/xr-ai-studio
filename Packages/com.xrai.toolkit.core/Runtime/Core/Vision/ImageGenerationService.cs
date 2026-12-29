@@ -48,6 +48,7 @@ namespace XRAI.Toolkit.Runtime.Vision
     /// <summary>Stable runtime entry point shared by Unity components and the developer SDK.</summary>
     public sealed class ImageGenerationService
     {
+        public const int MaximumImageBytes = 32 * 1024 * 1024;
         private readonly ImageGenerationProviderRegistry _registry;
         public ImageGenerationService(ImageGenerationProviderRegistry registry)
             => _registry = registry ?? throw new ArgumentNullException(nameof(registry));
@@ -62,7 +63,23 @@ namespace XRAI.Toolkit.Runtime.Vision
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 ImageGenerationResult result = await provider.GenerateAsync(request, cancellationToken).ConfigureAwait(false);
-                return result ?? new ImageGenerationResult { Succeeded = false, ErrorMessage = "Image generation provider returned no result." };
+                if (result == null)
+                    return new ImageGenerationResult { Succeeded = false, ErrorMessage = "Image generation provider returned no result." };
+                if (!result.Succeeded) return result;
+
+                string mimeType = result.MimeType?.Trim();
+                bool supportedMime = string.Equals(mimeType, "image/png", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(mimeType, "image/jpeg", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(mimeType, "image/webp", StringComparison.OrdinalIgnoreCase);
+                if (!supportedMime)
+                    return new ImageGenerationResult { Succeeded = false, ErrorMessage = "Image generation provider returned an unsupported image type." };
+                if (result.ImageBytes == null || result.ImageBytes.Length == 0)
+                    return new ImageGenerationResult { Succeeded = false, ErrorMessage = "Image generation provider returned empty image data." };
+                if (result.ImageBytes.Length > MaximumImageBytes)
+                    return new ImageGenerationResult { Succeeded = false, ErrorMessage = "Generated image exceeds the 32 MiB response limit." };
+
+                result.MimeType = mimeType.ToLowerInvariant();
+                return result;
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception)

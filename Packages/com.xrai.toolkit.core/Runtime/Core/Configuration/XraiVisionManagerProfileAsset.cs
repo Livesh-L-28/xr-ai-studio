@@ -8,6 +8,7 @@ namespace XRAI.Toolkit.Runtime.Configuration
     {
         public string providerId = "http_vision";
         public string endpointUrl = "http://127.0.0.1:8765/vision";
+        public string bearerTokenEnvVarName = string.Empty;
         public VisionTaskKind task = VisionTaskKind.ObjectDetection;
         public float confidenceThreshold = 0.25f;
         public float timeoutSeconds = 30;

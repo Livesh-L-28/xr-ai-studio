@@ -10,6 +10,10 @@ For every capability: inspect implementation and runtime/editor wiring; configur
 
 Evidence belongs in the current requirement record, never inferred from overall test totals. A previous passing source snapshot remains valid only for unchanged code/configuration/dependencies. Run affected checks after changes; avoid repeating unrelated passing baselines. Before final release, all installable artifacts must independently pass clean-project installation, applicable test lanes,Windows and Android ARM64 IL2CPP builds and required operational/security gates.
 
+## Semantic RAG evaluation acceptance
+
+A RAG case passes only when the generated answer clears a configured embedding-similarity threshold against a reference answer, each declared critical fact appears in the answer and retrieved evidence, and citations resolve to retrieved evidence. A nonempty response or citation count is never sufficient. Evaluation text, evidence count and per-text sentence embedding work are bounded; provider outages create failed case rows without fabricated scores. The Evaluation Manager runs a saved workflow for each semantic dataset case and exports per-case results. Current live evidence exercises Ollama `qwen3:4b` with `all-minilm:22m`; it does not certify other providers or all RAG modes.
+
 ## 124 capability acceptance records
 
 Each row also requires the universal protocol above. Derived grouped IDs retain the complete original group in `CURRENT_ACCEPTANCE.json` for traceability.

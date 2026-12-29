@@ -296,6 +296,7 @@ namespace XRAI.Toolkit.Studio.Editor
                     node.DocumentPath = kb.documentPath;
                     node.DocumentParserEndpoint = kb.documentParserEndpoint;
                     node.DocumentParserTokenEnvVar = kb.documentParserTokenEnvVar;
+                    node.OcrProviderId = kb.ocrProviderId;
                     node.ChunkingMode = kb.chunkingMode;
                     node.RetrievalMode = kb.retrievalMode;
                     node.ChunkSize = kb.chunkSizeChars;
@@ -372,6 +373,7 @@ namespace XRAI.Toolkit.Studio.Editor
                     kb.documentPath = node.DocumentPath;
                     kb.documentParserEndpoint = node.DocumentParserEndpoint;
                     kb.documentParserTokenEnvVar = node.DocumentParserTokenEnvVar;
+                    kb.ocrProviderId = node.OcrProviderId;
                     kb.chunkingMode = node.ChunkingMode;
                     kb.retrievalMode = node.RetrievalMode;
                     kb.chunkSizeChars = node.ChunkSize;

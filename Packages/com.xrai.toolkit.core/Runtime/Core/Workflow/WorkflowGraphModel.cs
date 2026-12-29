@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using XRAI.Toolkit.Runtime.Providers;
 
 namespace XRAI.Toolkit.Runtime.Workflow
 {
@@ -123,6 +124,14 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public int LlmTopK = 40;
         public int Seed = -1;
         public bool Streaming = true;
+        public bool EnableProviderRouting;
+        public string RoutingTaskType = string.Empty;
+        public LlmRoutingObjective RoutingObjective = LlmRoutingObjective.Balanced;
+        public bool RoutingRequireVision;
+        public bool RoutingRequireToolCalling;
+        public float RoutingMinimumQuality;
+        public float RoutingMaximumCostPer1KTokens = float.MaxValue;
+        public float RoutingMaximumLatencyMs = float.MaxValue;
         public int MaxTokens = 512;
         public int ContextWindowTokens = 4096;
         public float TimeoutSeconds = 30f;
@@ -149,6 +158,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string DocumentPath = string.Empty;
         public string DocumentParserEndpoint = string.Empty;
         public string DocumentParserTokenEnvVar = string.Empty;
+        public string OcrProviderId = string.Empty;
         public int GraphMaximumHops = 2;
         public string RetrievalMode = "lexical"; // lexical | semantic | hybrid | external_rag
         public string ChunkingMode = "fixed"; // fixed | sentence | paragraph

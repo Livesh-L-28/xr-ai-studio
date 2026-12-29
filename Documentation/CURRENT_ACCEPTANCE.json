@@ -30,6 +30,15 @@
             "wall_ms": 2291.5
           },
           "evidence": "ReleaseValidation/current/evidence/ollama-live-metrics-20261229-123329/Unity.log"
+        },
+        {
+          "run_id": "live-ollama-qwen-vector-rag-20261229",
+          "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+          "result": "PASSED",
+          "model": "qwen3:4b",
+          "tests": "Live Unity vector/workflow/component acceptance 9/9",
+          "scope": "Actual local Ollama generation plus all-minilm embeddings over four separately provisioned live vector backends; retrieved lantern color was answered correctly. A separate direct llama3.2:3b call falsely abstained on the same evidence and is recorded as a model limitation. Other local servers and failure/reconnect scenarios remain open.",
+          "evidence": "ReleaseValidation/current/LiveServiceSemanticModel-20261229/evidence/UnityLiveServices.xml"
         }
       ],
       "next_action": "Complete live model discovery/capability, reconnect, failure/recovery and restart acceptance for Ollama, llama.cpp, and LM Studio/OpenAI-compatible servers.",
@@ -69,7 +78,15 @@
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`ProviderCapabilityDescriptor.cs`, `XraiCapabilityCatalog`",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Ollama model discovery and configured OpenAI-compatible model availability/failure boundaries passed; all provider capability and recovery cases remain open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Model discovery & capability detection",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -81,8 +98,24 @@
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`LlmRouterAndFallbackService.cs`",
       "status": "PARTIAL",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "current_evidence": [
+        {
+          "run_id": "routing-policy-clean-package-20261229",
+          "source_archive_sha256": "55900d6fb327588f11b4d10ca5937f6f4ecd78cd81b1bbf49623cd6fb926847b",
+          "tests": "LlmRouter_UsesFallbackWhenPrimaryFails; LlmRouter_SelectsLowestCostEligibleProviderAndKeepsRankedFallback; LlmRouter_FiltersTaskAndRequiredCapabilitiesBeforeTryingProviders; LlmRouter_UsesDeclaredQualityObjectiveAndFallsBackInRankedOrder",
+          "scope": "Dispatcher-integrated task and capability filtering, quality/cost ranking, measured latency updates and ranked fallback passed in the full 347-test clean-package EditMode suite. Provider scores are configured host estimates; live quality/cost calibration is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
+        },
+        {
+          "run_id": "saved-workflow-routing-clean-package-20261229",
+          "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+          "result": "PASSED",
+          "tests": "SavedWorkflowNode_RoutesThroughSharedDispatcherAndRecordsSelectedProvider plus route objective/capability/fallback tests; full EditMode 348/348",
+          "scope": "A saved visual workflow node selected a provider by lowest-cost objective and published selected-provider/fallback telemetry. Provider profiles are host-registered values; the Provider Manager editor has not yet added profile chain persistence, and live cross-provider calibration is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
+        }
+      ],
+      "next_action": "Expose and persist provider route profiles in Provider Manager; validate measured quality, latency, cost and recovery with real configured providers.",
       "functional_acceptance_obligation": "Model routing (task/quality/latency/cost)",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
@@ -260,7 +293,15 @@
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external service",
       "status": "PARTIAL",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Vision Manager provider adapter and bounded OCR service; scanned PNG -> configured OCR -> source-attributed chunks -> actual WorkflowRunner RAG retrieval; missing/unsupported provider handling; serialized provider/knowledge profile binding; scene runtime service binding cleanup. OCR uses an injected provider in functional tests; external credentialed service is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "OCR for scanned documents; Extract text from actual scanned images/PDF through OCR and retrieve it; text-only PDF parsing is not OCR.",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -293,11 +334,19 @@
       "id": "B06",
       "specification_group": "B06",
       "requirement": "FAISS, Chroma, Qdrant, pgvector adapters",
-      "historical_status_not_current_acceptance": "In development \u2014 3 real engines tested; pgvector live + Unity tests pending",
+      "historical_status_not_current_acceptance": "In development \u00e2\u20ac\u201d 3 real engines tested; pgvector live + Unity tests pending",
       "source_reference": "`Services/xrai_vector_service.py`, `ExternalVectorKnowledgeProvider.cs`, `Services/tests/test_vector_service.py`",
       "status": "PARTIAL",
       "current_evidence": [
-        "ReleaseValidation/current/evidence/pgvector-final/pgvector-live-acceptance.json"
+        "ReleaseValidation/current/evidence/pgvector-final/pgvector-live-acceptance.json",
+        {
+          "run_id": "live-vector-adapters-clean-package-20261229",
+          "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+          "result": "PASSED_FOR_SCOPED_LIVE_RUN",
+          "tests": "Live Unity service acceptance 9/9",
+          "scope": "Real FAISS, Chroma, Qdrant and pgvector-backed Unity adapter workflow/component queries, metadata filtering, deletion/upsert, reconnection and authorization boundaries passed. The isolated pgvector instance additionally passed restart persistence/concurrency. This does not claim every engine process-restart scenario.",
+          "evidence": "ReleaseValidation/current/LiveServiceSemanticModel-20261229/evidence/live-service-acceptance.json"
+        }
       ],
       "next_action": "All four Python engines passed actual PostgreSQL/pgvector restart/concurrency; verify Unity end-to-end against each real service.",
       "functional_acceptance_obligation": "FAISS, Chroma, Qdrant, pgvector adapters; Verify actual FAISS,Chroma,Qdrant,pgvector through Unity indexing/retrieval/filter/delete/reindex/restart, preserving embedding dimensions and source metadata.",
@@ -452,6 +501,37 @@
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "test": "XraiBatchA15B16H08I11Tests.RetrievalMetricsCalculator_ComputesRecallAndPrecision",
           "scope": "Precision/recall calculator passed; faithfulness and full retrieval evaluation workflow remain incomplete."
+        },
+        {
+          "run_id": "rag-semantic-unit-20261229-0857",
+          "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+          "scope": "Semantic answer, required fact, evidence and citation correctness are executable; retrieval recall/precision and workflow-wide faithfulness need broader dataset integration.",
+          "evidence": "ReleaseValidation/current/evidence/RagSemanticFocused.xml"
+        },
+        {
+          "run_id": "rag-semantic-recheck-20261229",
+          "source_archive_sha256": "c54d371bc68eeb04ac9b04ad3b50574ba664b774c483bebc61e03a39f5f1a4d5",
+          "scope": "Semantic answer evaluation adds embedding-based correctness, required-fact/evidence checks, resolved-citation checks, failed-retrieval rejection, dataset execution, and outage failure recording. Precision/recall and broader workflow faithfulness remain open."
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "scope": "Saved WorkflowAsset and EmbeddingProviderProfileAsset executed by XraiAdvancedManagementOperations.EvaluateRagWorkflowAsync; live Ollama qwen3:4b + all-minilm:22m answer, evidence, critical fact, and citation evaluation passed.",
+          "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-20261229/results.xml"
+        },
+        {
+          "run_id": "rag-semantic-evaluator-final-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "RagSemanticAnswerEvaluatorTests (7/7)",
+          "scope": "Exact final acceptance package; semantic paraphrase, wrong-answer rejection, omitted fact, failed retrieval status, unresolved citation, workflow dataset execution and embedding outage all passed.",
+          "evidence": "ReleaseValidation/current/evidence/rag-semantic-evaluator-final-20261229/results.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Serialized saved WorkflowAsset and EmbeddingProviderProfileAsset executed by the Evaluation Manager operation with live local qwen3:4b and all-minilm:22m; answer semantics, critical fact, retrieved source and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-clean-20261229/results.xml"
         }
       ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
@@ -633,7 +713,7 @@
     },
     {
       "id": "D01",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -645,7 +725,7 @@
     },
     {
       "id": "D02",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -657,7 +737,7 @@
     },
     {
       "id": "D03",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -669,7 +749,7 @@
     },
     {
       "id": "D04",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -681,7 +761,7 @@
     },
     {
       "id": "D05",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -693,7 +773,7 @@
     },
     {
       "id": "D06",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
@@ -705,12 +785,20 @@
     },
     {
       "id": "D07",
-      "specification_group": "D01\u2013D07",
+      "specification_group": "D01\u00e2\u20ac\u201cD07",
       "requirement": "VLM, Camera, Texture2D, YOLO, Classification, Segmentation, OCR",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiVisionContracts.cs` (no bundled weights)",
       "status": "PARTIAL",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Vision Manager provider adapter and bounded OCR service; scanned PNG -> configured OCR -> source-attributed chunks -> actual WorkflowRunner RAG retrieval; missing/unsupported provider handling; serialized provider/knowledge profile binding; scene runtime service binding cleanup. OCR uses an injected provider in functional tests; external credentialed service is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "OCR on real image/scanned input",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
@@ -729,7 +817,7 @@
     },
     {
       "id": "D09",
-      "specification_group": "D09\u2013D11",
+      "specification_group": "D09\u00e2\u20ac\u201cD11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -748,7 +836,7 @@
     },
     {
       "id": "D10",
-      "specification_group": "D09\u2013D11",
+      "specification_group": "D09\u00e2\u20ac\u201cD11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -758,7 +846,35 @@
         "Runtime/Core/Vision/ImageGenerationService.cs",
         "Tests/EditMode/XraiOpenAiImageGenerationProviderTests.cs",
         "Tests/EditMode/XraiImageGenerationServiceTests.cs",
-        "ReleaseValidation/current/evidence/EditMode-validation.json"
+        "ReleaseValidation/current/evidence/EditMode-validation.json",
+        {
+          "run_id": "openai-image-provider-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiOpenAiImageGenerationProviderTests (6/6)",
+          "scope": "OpenAI image adapter HTTP contract, request shape, credential absence, size validation, cancellation/error and image-byte validation. Uses an HTTP test handler; no credentialed live image generation claimed.",
+          "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/openai-image-provider.xml"
+        },
+        {
+          "run_id": "image-generation-service-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiImageGenerationServiceTests (2/2)",
+          "scope": "Provider registry/service dispatch and cancellation behavior passed; live provider/asset persistence remain open.",
+          "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/image-generation-service.xml"
+        },
+        {
+          "run_id": "image-provider-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOpenAiImageGenerationProviderTests (6/6)",
+          "scope": "OpenAI image-generation adapter protocol and validation cases pass using test HTTP handlers; no credentialed live generation claimed.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/image-provider.xml"
+        },
+        {
+          "run_id": "image-service-hardening-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiImageGenerationServiceTests (3/3)",
+          "scope": "Shared image generation output rejects empty bytes, unsupported MIME types and responses larger than 32 MiB; cancellation and registry behavior pass.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/image-service-hardening.xml"
+        }
       ],
       "next_action": "Exercise generation with an authorized OpenAI image API credential, wire the reusable service into the intended image workflow/editor surface, and validate generated asset persistence and cancellation against the live service.",
       "functional_acceptance_obligation": "Supported original image generation provider integration",
@@ -767,7 +883,7 @@
     },
     {
       "id": "D11",
-      "specification_group": "D09\u2013D11",
+      "specification_group": "D09\u00e2\u20ac\u201cD11",
       "requirement": "Gesture, Image Generation, Video frame understanding",
       "historical_status_not_current_acceptance": "Not implemented",
       "source_reference": "Optional external services",
@@ -786,13 +902,21 @@
     },
     {
       "id": "E01",
-      "specification_group": "E01\u2013E02",
+      "specification_group": "E01\u00e2\u20ac\u201cE02",
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
       "status": "PARTIAL",
       "current_evidence": [
-        "ReleaseValidation/current/evidence/voice/voice-live-acceptance.json"
+        "ReleaseValidation/current/evidence/voice/voice-live-acceptance.json",
+        {
+          "run_id": "live-local-speech-clean-package-20261229",
+          "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+          "result": "PASSED_FOR_SCOPED_LIVE_RUN",
+          "tests": "Unity live service acceptance 9/9, including two real voice cases",
+          "scope": "Local CPU Kokoro speech generation and Faster Whisper recognition succeeded through Unity HTTP adapters, including recovery and malformed-input cases. No microphone or speaker hardware was exercised; cloud STT/TTS remains unverified.",
+          "evidence": "ReleaseValidation/current/LiveServiceSemanticModel-20261229/evidence/UnityLiveServices.xml"
+        }
       ],
       "next_action": "Real CPU Whisper HTTP transcriptions passed at three input formats; complete Unity/multilingual/streaming/hardware/sustained acceptance.",
       "functional_acceptance_obligation": "Actual local/cloud speech recognition",
@@ -800,7 +924,7 @@
     },
     {
       "id": "E02",
-      "specification_group": "E01\u2013E02",
+      "specification_group": "E01\u00e2\u20ac\u201cE02",
       "requirement": "Local/cloud STT & TTS",
       "historical_status_not_current_acceptance": "Implemented but unverified",
       "source_reference": "`RestTextToSpeechProvider.cs`, `VoicePipelineController.cs`",
@@ -814,7 +938,7 @@
     },
     {
       "id": "E03",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -826,7 +950,7 @@
     },
     {
       "id": "E04",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -838,7 +962,7 @@
     },
     {
       "id": "E05",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -857,7 +981,7 @@
     },
     {
       "id": "E06",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -876,7 +1000,7 @@
     },
     {
       "id": "E07",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -888,7 +1012,7 @@
     },
     {
       "id": "E08",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -900,7 +1024,7 @@
     },
     {
       "id": "E09",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -912,7 +1036,7 @@
     },
     {
       "id": "E10",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -924,7 +1048,7 @@
     },
     {
       "id": "E11",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -943,7 +1067,7 @@
     },
     {
       "id": "E12",
-      "specification_group": "E03\u2013E12",
+      "specification_group": "E03\u00e2\u20ac\u201cE12",
       "requirement": "Streaming, VAD, wake-word, noise reduction, interruption, PTT, multilingual, spatial audio, lip-sync, events",
       "historical_status_not_current_acceptance": "Hardware verification pending / Not implemented",
       "source_reference": "Optional voice services required",
@@ -955,7 +1079,7 @@
     },
     {
       "id": "F01",
-      "specification_group": "F01\u2013F02",
+      "specification_group": "F01\u00e2\u20ac\u201cF02",
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
@@ -967,7 +1091,7 @@
     },
     {
       "id": "F02",
-      "specification_group": "F01\u2013F02",
+      "specification_group": "F01\u00e2\u20ac\u201cF02",
       "requirement": "Registered scene objects, selection, highlighting",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`AiObjectHighlighter.cs`, `ContextManager.cs`",
@@ -979,7 +1103,7 @@
     },
     {
       "id": "F03",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -991,7 +1115,7 @@
     },
     {
       "id": "F04",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1003,7 +1127,7 @@
     },
     {
       "id": "F05",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1015,7 +1139,7 @@
     },
     {
       "id": "F06",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1027,7 +1151,7 @@
     },
     {
       "id": "F07",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1039,7 +1163,7 @@
     },
     {
       "id": "F08",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1058,7 +1182,7 @@
     },
     {
       "id": "F09",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1077,7 +1201,7 @@
     },
     {
       "id": "F10",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1089,7 +1213,7 @@
     },
     {
       "id": "F11",
-      "specification_group": "F03\u2013F11",
+      "specification_group": "F03\u00e2\u20ac\u201cF11",
       "requirement": "Spatial relations, grabbed/pointed context, NPC, NavMesh, training, hints, animator, events, VR Builder/XRIT",
       "historical_status_not_current_acceptance": "Implemented but unverified / Optional Ext",
       "source_reference": "`com.xrai.vrbuilder.toolkit`",
@@ -1109,7 +1233,7 @@
     },
     {
       "id": "G01",
-      "specification_group": "G01\u2013G02",
+      "specification_group": "G01\u00e2\u20ac\u201cG02",
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
@@ -1121,7 +1245,7 @@
     },
     {
       "id": "G02",
-      "specification_group": "G01\u2013G02",
+      "specification_group": "G01\u00e2\u20ac\u201cG02",
       "requirement": "Short-term & persistent memory",
       "historical_status_not_current_acceptance": "Runtime verified",
       "source_reference": "`SessionMemoryStore.cs`, `PersistentMemoryStore.cs`",
@@ -1133,7 +1257,7 @@
     },
     {
       "id": "G03",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1145,7 +1269,7 @@
     },
     {
       "id": "G04",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1157,7 +1281,7 @@
     },
     {
       "id": "G05",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1169,7 +1293,7 @@
     },
     {
       "id": "G06",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1183,7 +1307,7 @@
     },
     {
       "id": "G07",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1202,7 +1326,7 @@
     },
     {
       "id": "G08",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1214,26 +1338,47 @@
     },
     {
       "id": "G09",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "current_evidence": [
         {
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "test": "XraiBatchA13B12F08G09Tests.MemoryInspectorService_InspectsExportsAndDeletes",
           "scope": "Session memory inspect/export/delete behavior passed."
+        },
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Management operations passed inspection, redacted export, session clear and persistent deletion/isolation cases; interactive edit and all adapter coverage remain open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
+        },
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Memory Manager inspect/export/delete, sensitive-data redaction, isolation and corrupt-store preservation passed.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
+        },
+        {
+          "run_id": "memory-manager-edit-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiMemoryMutationTests (4/4)",
+          "scope": "Concurrent durable sessions; corrupt-store preservation; selected-turn editing with other-session isolation; persisted edit survives reload and redacts secrets. Together with provider-memory-ops run, covers inspect/edit/export/delete.",
+          "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/memory-manager-edit.xml"
         }
       ],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "next_action": "Keep inspect/edit/export/delete, reload persistence, redaction and session-isolation regressions in the fresh release gate.",
       "functional_acceptance_obligation": "Inspect/edit/export/delete memory",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "G10",
-      "specification_group": "G03\u2013G10",
+      "specification_group": "G03\u00e2\u20ac\u201cG10",
       "requirement": "Semantic, episodic, user profiles, isolation, summarization, budgeting, inspect/edit/export, adapters",
       "historical_status_not_current_acceptance": "Implemented but unverified / Not implemented",
       "source_reference": "`ContextBudgetEstimator.cs`",
@@ -1245,7 +1390,7 @@
     },
     {
       "id": "H01",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1257,7 +1402,7 @@
     },
     {
       "id": "H02",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1269,26 +1414,28 @@
     },
     {
       "id": "H03",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "VERIFIED",
       "current_evidence": [
         {
-          "run_id": "editmode-telemetry-final-20261229-123449",
-          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
-          "test": "XraiBatchB02D09H03Tests.UnityEventToolAdapter_InvokesEventAndSupportsDryRun",
-          "scope": "UnityEvent adapter dry-run and real invocation passed."
+          "run_id": "1b852a7d-a353-40fd-8deb-ddaf842c2d53",
+          "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+          "tests": [
+            "XraiBatchB02D09H03Tests.UnityEventToolAdapter_InvokesEventAndSupportsDryRun"
+          ],
+          "scope": "Feature-specific automated cases passed within the clean UPM full EditMode run (321/321, zero skips)."
         }
       ],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "next_action": "Maintain regression coverage; verification covers only the listed derived capability criterion.",
       "functional_acceptance_obligation": "Unity Event tool adapters",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "H04",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1307,7 +1454,7 @@
     },
     {
       "id": "H05",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1319,7 +1466,7 @@
     },
     {
       "id": "H06",
-      "specification_group": "H01\u2013H06",
+      "specification_group": "H01\u00e2\u20ac\u201cH06",
       "requirement": "REST API, C# functions, Unity Events, DB, Webhooks, MCP",
       "historical_status_not_current_acceptance": "Contract-tested",
       "source_reference": "`XraiToolRegistry.cs`",
@@ -1331,7 +1478,7 @@
     },
     {
       "id": "H07",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1350,7 +1497,7 @@
     },
     {
       "id": "H08",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1362,7 +1509,7 @@
     },
     {
       "id": "H09",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1374,26 +1521,28 @@
     },
     {
       "id": "H10",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "VERIFIED",
       "current_evidence": [
         {
-          "run_id": "editmode-telemetry-final-20261229-123449",
-          "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
-          "test": "XraiSubsystemBatchTests.BoundedLoopExecutor_EnforcesMaxIterationsAndEarlyStop",
-          "scope": "Bounded loop enforces max iterations and early stop."
+          "run_id": "1b852a7d-a353-40fd-8deb-ddaf842c2d53",
+          "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+          "tests": [
+            "XraiSubsystemBatchTests.BoundedLoopExecutor_EnforcesMaxIterationsAndEarlyStop"
+          ],
+          "scope": "Feature-specific automated cases passed within the clean UPM full EditMode run (321/321, zero skips)."
         }
       ],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "next_action": "Maintain regression coverage; verification covers only the listed derived capability criterion.",
       "functional_acceptance_obligation": "Bounded loops",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "H11",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
@@ -1412,31 +1561,60 @@
     },
     {
       "id": "H12",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "status": "VERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "1b852a7d-a353-40fd-8deb-ddaf842c2d53",
+          "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+          "tests": [
+            "FinalEnhancementTests.AllEightTemplates_SubworkflowRecursionGuard_And_CustomProviderRegistration"
+          ],
+          "scope": "Feature-specific automated cases passed within the clean UPM full EditMode run (321/321, zero skips)."
+        }
+      ],
+      "next_action": "Maintain regression coverage; verification covers only the listed derived capability criterion.",
       "functional_acceptance_obligation": "Bounded reusable subworkflows",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "H13",
-      "specification_group": "H07\u2013H13",
+      "specification_group": "H07\u00e2\u20ac\u201cH13",
       "requirement": "Triggers, branches, switches, loops, parallel, subworkflows, human approval",
       "historical_status_not_current_acceptance": "Runtime verified (core nodes)",
       "source_reference": "`WorkflowComponentRegistry.cs`, `ActionAuthorizationService`",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "status": "VERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "1b852a7d-a353-40fd-8deb-ddaf842c2d53",
+          "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+          "tests": [
+            "XraiWorkflowBoundaryTests.ApiWorkflowCannotApproveItsOwnToolInvocation",
+            "XraiWorkflowBoundaryTests.CancellationInsideApprovalCannotDispatchAnUncooperativeTool",
+            "XraiWorkflowBoundaryTests.SerializedConfirmationCannotReplaceRequestBoundRuntimeApproval",
+            "XraiAuthorizationAndReferenceTests.ActionAuthorization_ValidToken_ConsumesOnceAndRejectsReplay",
+            "XraiAuthorizationAndReferenceTests.ActionAuthorization_RejectsExpiredAndMismatchedTokens"
+          ],
+          "scope": "Feature-specific automated cases passed within the clean UPM full EditMode run (321/321, zero skips)."
+        },
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Exact-package security boundary cases passed for approval/allowlists, cancellation, and serialized self-approval rejection; other trigger/loop/parallel features remain covered by their own rows.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
+        }
+      ],
+      "next_action": "Maintain regression coverage; verification covers only the listed derived capability criterion.",
       "functional_acceptance_obligation": "Request-bound human approval and denied/revoked execution",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "I01",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1450,7 +1628,7 @@
     },
     {
       "id": "I02",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1462,7 +1640,7 @@
     },
     {
       "id": "I03",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1473,6 +1651,13 @@
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "test": "XraiBatchA15B16H08I11Tests.EndpointAllowlistPolicy_BlocksDisallowedHostsAndSchemes",
           "scope": "Endpoint allowlist rejects disallowed hosts and schemes."
+        },
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Missing/unauthorized tools, allowlist denial and typed port boundaries reject unsafe execution; broader endpoint classes remain open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
         }
       ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
@@ -1481,31 +1666,56 @@
     },
     {
       "id": "I04",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "status": "VERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "1b852a7d-a353-40fd-8deb-ddaf842c2d53",
+          "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+          "tests": [
+            "XraiAuthorizationAndReferenceTests.ActionAuthorization_ValidToken_ConsumesOnceAndRejectsReplay",
+            "XraiAuthorizationAndReferenceTests.ActionAuthorization_RejectsExpiredAndMismatchedTokens"
+          ],
+          "scope": "Feature-specific automated cases passed within the clean UPM full EditMode run (321/321, zero skips)."
+        },
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Request-bound human approval and cancellation rejection passed; complete application authorization matrix remains open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
+        }
+      ],
+      "next_action": "Maintain regression coverage; verification covers only the listed derived capability criterion.",
       "functional_acceptance_obligation": "Authorization and request-bound permissions",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "I05",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Provider error and persisted-memory export redaction checks passed; secure credential references and full secret lifecycle remain open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Secure environment credential handling",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "I06",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1517,7 +1727,7 @@
     },
     {
       "id": "I07",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1529,7 +1739,7 @@
     },
     {
       "id": "I08",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1548,7 +1758,7 @@
     },
     {
       "id": "I09",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1567,19 +1777,27 @@
     },
     {
       "id": "I10",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "architecture-hardening-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "ArchitectureHardeningEditModeTests (4/4)",
+          "scope": "Explicit provider failure fallback and workflow lifecycle boundary tests passed; all service degradation paths remain open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/architecture-hardening.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Safe failure/recovery/degradation",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "I11",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
@@ -1598,19 +1816,27 @@
     },
     {
       "id": "I12",
-      "specification_group": "I01\u2013I12",
+      "specification_group": "I01\u00e2\u20ac\u201cI12",
       "requirement": "Validation, allowlists, auth tokens, credentials, audit log, grounding, fail-safe, sandboxing",
       "historical_status_not_current_acceptance": "Runtime verified (core)",
       "source_reference": "`ActionAuthorizationToken.cs`, `AiActionRegistry.ExecuteAuthorized`, `XraiToolRegistry.cs`",
       "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
+      "current_evidence": [
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Untrusted vision context is labelled; serialized self-approval is rejected and tool dispatch is externally authorized. Full prompt-injection corpus remains open.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
+        }
+      ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
       "functional_acceptance_obligation": "Prompt-injection boundaries and constrained tool execution",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "J01",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1622,7 +1848,7 @@
     },
     {
       "id": "J02",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1634,7 +1860,7 @@
     },
     {
       "id": "J03",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1653,19 +1879,86 @@
     },
     {
       "id": "J04",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": [],
-      "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
+      "status": "VERIFIED",
+      "current_evidence": [
+        {
+          "run_id": "rag-semantic-unit-20261229-0857",
+          "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+          "tests": "RagSemanticAnswerEvaluatorTests (6/6)",
+          "scope": "Semantic paraphrase passes; cited wrong answer, missing numeric fact, unresolved citation and embedding outage fail; dataset runner executes supplied workflows and records per-case outcomes.",
+          "evidence": "ReleaseValidation/current/evidence/RagSemanticFocused.xml"
+        },
+        {
+          "run_id": "live-rag-semantic-20261229-0857",
+          "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Live qwen3:4b answer evaluated against reference meaning with all-minilm:22m, required 20-percent fact, retrieved source support and source-resolving citations.",
+          "evidence": "ReleaseValidation/current/evidence/LiveRagSemanticFocused.xml"
+        },
+        {
+          "run_id": "rag-semantic-recheck-20261229",
+          "source_archive_sha256": "c54d371bc68eeb04ac9b04ad3b50574ba664b774c483bebc61e03a39f5f1a4d5",
+          "tests": "RagSemanticAnswerEvaluatorTests (7/7)",
+          "scope": "Fresh package, 7/7 passed: semantic paraphrase, wrong answer, missing fact, failed retrieval status, unresolved citation, workflow dataset execution, and embedding outage.",
+          "evidence": "ReleaseValidation/current/evidence/focused-rag-semantic-recheck-20261229/results.xml"
+        },
+        {
+          "run_id": "live-rag-semantic-recheck-20261229",
+          "source_archive_sha256": "c54d371bc68eeb04ac9b04ad3b50574ba664b774c483bebc61e03a39f5f1a4d5",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Real local qwen3:4b and all-minilm:22m hybrid RAG; answer correctness, required 20-percent fact, retrieved evidence, and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/focused-live-rag-semantic-recheck-20261229/results.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "scope": "Saved WorkflowAsset and EmbeddingProviderProfileAsset executed by XraiAdvancedManagementOperations.EvaluateRagWorkflowAsync; live Ollama qwen3:4b + all-minilm:22m answer, evidence, critical fact, and citation evaluation passed.",
+          "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-20261229/results.xml"
+        },
+        {
+          "run_id": "rag-semantic-evaluator-final-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "RagSemanticAnswerEvaluatorTests (7/7)",
+          "scope": "Exact final acceptance package; semantic paraphrase, wrong-answer rejection, omitted fact, failed retrieval status, unresolved citation, workflow dataset execution and embedding outage all passed.",
+          "evidence": "ReleaseValidation/current/evidence/rag-semantic-evaluator-final-20261229/results.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Serialized saved WorkflowAsset and EmbeddingProviderProfileAsset executed by the Evaluation Manager operation with live local qwen3:4b and all-minilm:22m; answer semantics, critical fact, retrieved source and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Saved workflow and embedding profile through Evaluation Manager; live local qwen3:4b + all-minilm:22m; semantic answer correctness, required fact, evidence support and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/rag-manager-live.xml"
+        },
+        {
+          "run_id": "semantic-rag-live-clean-package-20261229",
+          "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+          "result": "PASSED",
+          "tests": "RagSemanticAnswerEvaluatorTests included in EditMode 348/348; live grounded-answer acceptance 9/9",
+          "scope": "Wrong-answer/unsupported-evidence evaluator regressions and saved-workflow semantic evaluation remain covered; live local qwen3:4b answered the retrieved critical fact correctly across all four vector adapters. llama3.2:3b false abstention was retained as a failed model-quality example rather than counted as passing.",
+          "evidence": [
+            "ReleaseValidation/current/evidence/EditMode.xml",
+            "ReleaseValidation/current/LiveServiceSemanticModel-20261229/evidence/UnityLiveServices.xml"
+          ]
+        }
+      ],
+      "next_action": "Keep the semantic evaluator and live-provider regression in the release suite; broaden dataset coverage across retrieval modes and abstention cases.",
       "functional_acceptance_obligation": "Retrieval/grounding evaluation",
       "acceptance_specification": "FRAMEWORK_ACCEPTANCE_SPECIFICATION.md"
     },
     {
       "id": "J05",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1677,7 +1970,7 @@
     },
     {
       "id": "J06",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1696,7 +1989,7 @@
     },
     {
       "id": "J07",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1708,7 +2001,7 @@
     },
     {
       "id": "J08",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1734,7 +2027,7 @@
     },
     {
       "id": "J09",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1746,6 +2039,13 @@
           "result": "PASSED",
           "scope": "Token/cost tracking remains; local Ollama phase timings were added and surfaced. GPU/CPU/memory metrics and budget-limit acceptance are outstanding.",
           "evidence": "ReleaseValidation/current/evidence/editmode-telemetry-final-20261229-123449/results.xml"
+        },
+        {
+          "run_id": "runtime-monitoring-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowRunnerIntegrationTests (2/2)",
+          "scope": "Workflow usage tracking and global semantic-memory/PII-redaction wiring passed.",
+          "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/runtime-monitoring.xml"
         }
       ],
       "next_action": "Implement/integrate gaps and execute this derived obligation plus the universal protocol in FRAMEWORK_ACCEPTANCE_SPECIFICATION.md; record real provider success/failure/recovery evidence.",
@@ -1754,7 +2054,7 @@
     },
     {
       "id": "J10",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1773,7 +2073,7 @@
     },
     {
       "id": "J11",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1785,7 +2085,7 @@
     },
     {
       "id": "J12",
-      "specification_group": "J01\u2013J12",
+      "specification_group": "J01\u00e2\u20ac\u201cJ12",
       "requirement": "Datasets, prompt/model/RAG/agent/tool eval, traces, latency, tokens, cost, versioning, deployment profiles",
       "historical_status_not_current_acceptance": "Runtime verified (baseline)",
       "source_reference": "`EvaluationRunner.cs`, `TokenUsageAndCostTracker.cs`, `WorkflowMigrationService.cs`",
@@ -1802,7 +2102,7 @@
       "id": "M01",
       "name": "AI Model Manager",
       "functional_acceptance": "Discover actual model availability/capabilities; select/configure models, persist/reload, execute inference and diagnose missing/incompatible models.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1812,6 +2112,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Session inspection/clear/isolation, persistent inspect/export/delete/redaction and malformed-file preservation; mock/unsupported connectivity honesty; endpoint validation, cancellation, Ollama model discovery, OpenAI missing-model detection, HTTP failure visibility and credential redaction.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
         }
       ]
     },
@@ -1819,7 +2126,7 @@
       "id": "M02",
       "name": "Provider Manager",
       "functional_acceptance": "Configure local/cloud endpoints and credential variable names; execute actual health/discovery/generation; persist/reload routing/fallback; display failures honestly.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1829,6 +2136,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Session inspection/clear/isolation, persistent inspect/export/delete/redaction and malformed-file preservation; mock/unsupported connectivity honesty; endpoint validation, cancellation, Ollama model discovery, OpenAI missing-model detection, HTTP failure visibility and credential redaction.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
         }
       ]
     },
@@ -1836,7 +2150,7 @@
       "id": "M03",
       "name": "Knowledge Base & RAG Manager",
       "functional_acceptance": "Ingest all supported document formats, configure embeddings/chunking/retrieval/reranking, persist collections, filter/index/query/delete/version/reindex and inspect citations.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1846,6 +2160,41 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "advanced-management-operations-final-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "management-operations-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Saved workflow and embedding profile through Evaluation Manager; live local qwen3:4b + all-minilm:22m; semantic answer correctness, required fact, evidence support and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/rag-manager-live.xml"
+        },
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Vision Manager provider adapter and bounded OCR service; scanned PNG -> configured OCR -> source-attributed chunks -> actual WorkflowRunner RAG retrieval; missing/unsupported provider handling; serialized provider/knowledge profile binding; scene runtime service binding cleanup. OCR uses an injected provider in functional tests; external credentialed service is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
         }
       ]
     },
@@ -1868,6 +2217,27 @@
           "run_id": "agent-template-manager-20261229-130151",
           "source_archive_sha256": "183337759698b3c8b4a440600f18c579d0afb64a81a39bbb16e929374303c661",
           "scope": "Agent Manager creates a role from the registered researcher template, saves/reloads it, and rejects duplicate and unknown template IDs."
+        },
+        {
+          "run_id": "advanced-management-operations-final-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "management-operations-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml"
         }
       ]
     },
@@ -1875,7 +2245,7 @@
       "id": "M05",
       "name": "Tools & MCP Manager",
       "functional_acceptance": "Register/configure/discover REST,C#,Unity,DB,webhook,MCP tools; manage schemas/allowlists/approval, execute permitted tools and inspect audit/failures.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1885,6 +2255,41 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "advanced-management-operations-final-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "management-operations-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml"
+        },
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Tool requests require external approval/allowlist, cancellation prevents uncooperative dispatch, missing tools fail, vision observations are marked untrusted and missing vision handler fails, serialized approval cannot self-authorize.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
+        },
+        {
+          "run_id": "unified-action-dispatch-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiUnifiedDispatcherTests (1/1)",
+          "scope": "Unified dispatcher integration boundary passed. See the focused NUnit case details in XML.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/unified-action-dispatch.xml"
         }
       ]
     },
@@ -1909,7 +2314,7 @@
       "id": "M07",
       "name": "Memory Manager",
       "functional_acceptance": "Inspect/edit/export/delete real session and persistent memory; manage semantic/episodic/user context,budgets,summaries and isolation.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1919,6 +2324,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "provider-memory-ops-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiManagementOperationsTests (15/15)",
+          "scope": "Session inspection/clear/isolation, persistent inspect/export/delete/redaction and malformed-file preservation; mock/unsupported connectivity honesty; endpoint validation, cancellation, Ollama model discovery, OpenAI missing-model detection, HTTP failure visibility and credential redaction.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml"
         }
       ]
     },
@@ -1943,7 +2355,7 @@
       "id": "M09",
       "name": "Vision & Multimodal Manager",
       "functional_acceptance": "Configure/capture image,camera,video inputs and actual detection/classification/segmentation/OCR/VLM providers; execute and inspect grounded outputs/failures.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1953,6 +2365,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Vision Manager provider adapter and bounded OCR service; scanned PNG -> configured OCR -> source-attributed chunks -> actual WorkflowRunner RAG retrieval; missing/unsupported provider handling; serialized provider/knowledge profile binding; scene runtime service binding cleanup. OCR uses an injected provider in functional tests; external credentialed service is not claimed.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
         }
       ]
     },
@@ -1977,7 +2396,7 @@
       "id": "M11",
       "name": "Evaluation Manager",
       "functional_acceptance": "Create/import datasets,configure comparisons/metrics,execute evaluations,inspect/export results and failures with model/prompt/data provenance.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -1987,6 +2406,41 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "management-hub-20261229-0853",
+          "source_archive_sha256": "e66222b2938805ec47b82118ad0af6658697fa27598d6824b9b3a919f7de944a",
+          "tests": "ReleaseAcceptanceVerificationTests (5/5)",
+          "scope": "All 17 named Management Hub tabs instantiate/open; semantic RAG evaluation UI compiles. Full interactive dataset execution through the UI remains unverified.",
+          "evidence": "ReleaseValidation/current/evidence/ManagementHubAndSemanticFocused.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-final-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "management-operations-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml"
+        },
+        {
+          "run_id": "evaluation-manager-live-rag-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+          "scope": "Saved workflow and embedding profile through Evaluation Manager; live local qwen3:4b + all-minilm:22m; semantic answer correctness, required fact, evidence support and citations passed.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/rag-manager-live.xml"
         }
       ]
     },
@@ -1994,7 +2448,7 @@
       "id": "M12",
       "name": "Monitoring & Diagnostics Manager",
       "functional_acceptance": "Inspect actual requests/traces,latency,tokens,cost/resources,service errors and audit; filter/export redacted diagnostics and confirm recovery.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -2004,6 +2458,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "unified-action-dispatch-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiUnifiedDispatcherTests (1/1)",
+          "scope": "Unified dispatcher integration boundary passed. See the focused NUnit case details in XML.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/unified-action-dispatch.xml"
         }
       ]
     },
@@ -2028,7 +2489,7 @@
       "id": "M14",
       "name": "AI Service Manager",
       "functional_acceptance": "Detect hardware/dependencies/models; provision isolated services,configure ports,own start/stop/health/recovery and persist reproducible installation settings.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -2038,6 +2499,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "service-manager-lifecycle-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiServiceManagerLifecycleTests (5/5)",
+          "scope": "Service health identity, unloaded voice service readiness, missing bundle rejection, port conflict preservation and pre-cancelled startup safety. These cases do not claim a credentialed speech service or device test.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/service-manager-lifecycle.xml"
         }
       ]
     },
@@ -2062,7 +2530,7 @@
       "id": "M16",
       "name": "Reusable Configuration Profile Manager",
       "functional_acceptance": "Create/edit/validate/save/reload/apply reusable versioned provider,memory,knowledge,scene,voice,action,deployment profiles with effective-value diagnostics.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -2072,6 +2540,34 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "advanced-management-operations-final-20261229",
+          "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+        },
+        {
+          "run_id": "advanced-management-operations-clean-20261229",
+          "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+          "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml"
+        },
+        {
+          "run_id": "management-operations-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+          "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml"
+        },
+        {
+          "run_id": "profile-persistence-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiProfilePersistenceTests (11/11)",
+          "scope": "Concrete provider, embedding, knowledge, scene, memory, prompt, STT, TTS, voice, action and deployment profile asset types save and reload with their scripts.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/profile-persistence.xml"
         }
       ]
     },
@@ -2079,7 +2575,7 @@
       "id": "M17",
       "name": "Security & Governance Manager",
       "functional_acceptance": "Configure permissions,credentials,retention/redaction/rate limits/injection boundaries; test denied/approved/revoked access,inspect audit and safely recover.",
-      "status": "IMPLEMENTED_UNVERIFIED",
+      "status": "PARTIAL",
       "current_evidence": [
         {
           "run_id": "builder-manager-recheck-20261229-115814",
@@ -2089,6 +2585,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "All 17 authorized names and existing shared tabs open in Unity. This is navigation evidence only; applicable CRUD, persistence, diagnostics and runtime operations are still not accepted."
+        },
+        {
+          "run_id": "workflow-security-boundaries-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiWorkflowBoundaryTests (6/6)",
+          "scope": "Tool requests require external approval/allowlist, cancellation prevents uncooperative dispatch, missing tools fail, vision observations are marked untrusted and missing vision handler fails, serialized approval cannot self-authorize.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml"
+        },
+        {
+          "run_id": "architecture-hardening-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "ArchitectureHardeningEditModeTests (4/4)",
+          "scope": "Strict typed workflow port compatibility, doctor diagnosis and quick fix, safe memory feedback edge, explicit fallback and per-request duplicate action prevention.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/architecture-hardening.xml"
         }
       ]
     }
@@ -2107,6 +2617,13 @@
         {
           "run_id": "builder-manager-final-20261229-115954",
           "scope": "Same Quick Builder asset creation/configuration persistence and path-protection checks on normalized final source. Live provider execution/reuse across scenes remain pending."
+        },
+        {
+          "run_id": "quick-builder-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiQuickBuilderApplicationTests (1/1)",
+          "scope": "Creates, reloads and configures a reusable application asset; validates path/duplicate protections. Cross-project reuse and interactive UI remain unverified.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/quick-builder.xml"
         }
       ]
     },
@@ -2114,15 +2631,52 @@
       "id": "P02",
       "name": "Drag-and-drop visual workflows",
       "functional_acceptance": "Add/connect typed nodes,configure live services,validate,execute,inspect output/trace,edit/save/reload/reuse; reject incompatible ports and surface required-node failures.",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": []
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Visual workflow/profile path now routes configured scanned files through OCR and into actual RAG retrieval; mouse-driven canvas UI remains unverified.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
+        }
+      ]
     },
     {
       "id": "P03",
       "name": "Direct Unity GameObject components",
       "functional_acceptance": "Assemble reusable assistant/knowledge/memory/context/voice/action components without editor-global hidden state; execute,edit/save prefab or scene,reload/reuse; verify isolation,cancellation and destruction lifecycle.",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "current_evidence": []
+      "status": "PARTIAL",
+      "current_evidence": [
+        {
+          "run_id": "live-scene-playmode-20261229-0857",
+          "source_archive_sha256": "e66222b2938805ec47b82118ad0af6658697fa27598d6824b9b3a919f7de944a",
+          "tests": "PackagedWorkflowScenePlayModeTests (2/2)",
+          "scope": "On a clean project with the package installed, a workflow asset was attached to a scene GameObject and run in Play mode; one case used a real qwen3:4b Ollama provider. Persistent scene save/reopen and the full component approach remain open.",
+          "evidence": "ReleaseValidation/current/evidence/LiveSceneWorkflowFocused.xml"
+        },
+        {
+          "run_id": "sdk-nl-workflow-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiSdkApplicationTests (4/4)",
+          "scope": "Explicit app config/isolation and action approval boundaries plus real local-model natural-language workflow proposal, review, save/reload and SDK execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/sdk-nl-workflow.xml"
+        },
+        {
+          "run_id": "ocr-runtime-final-20261229",
+          "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+          "tests": "XraiOcrIngestionTests (5/5)",
+          "scope": "Scene-owned OcrProviderRuntimeBinding and PlayMode scene workflow path are automated; full direct-component composition/lifecycle matrix remains open.",
+          "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml"
+        }
+      ]
     },
     {
       "id": "P04",
@@ -2134,6 +2688,13 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Actual Ollama natural-language workflow generation, validation, asset persistence/reload and runtime execution passed in the full suite; complete edit/reuse/security acceptance remains pending."
+        },
+        {
+          "run_id": "sdk-nl-workflow-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiSdkApplicationTests (4/4)",
+          "scope": "Explicit app config/isolation and action approval boundaries plus real local-model natural-language workflow proposal, review, save/reload and SDK execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/sdk-nl-workflow.xml"
         }
       ]
     }
@@ -4026,6 +4587,542 @@
           "sha256": "5930117ad59e69c430338302cd66e7ad444bb98f13f27fba4ee865e6bfa62014"
         }
       ]
+    },
+    {
+      "run_id": "focused-rag-semantic-ec4d14f0",
+      "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+      "scope": "RagSemanticAnswerEvaluatorTests: 6/6; semantic paraphrase, cited wrong answer, required fact, unresolved citation, embedding-provider outage and dataset outcome checks.",
+      "result": "PASSED",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/RagSemanticFocused.xml"
+    },
+    {
+      "run_id": "focused-live-rag-ec4d14f0",
+      "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+      "scope": "Live qwen3:4b + all-minilm:22m hybrid retrieval and semantic answer check with a required 20-percent fact.",
+      "result": "PASSED",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/LiveRagSemanticFocused.xml"
+    },
+    {
+      "run_id": "focused-scene-playmode-ec4d14f0",
+      "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+      "scope": "Clean UPM package PlayMode scene runner: saved workflow asset attached to a GameObject; mock lifecycle and real Ollama provider call.",
+      "result": "PASSED",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/LiveSceneWorkflowFocused.xml"
+    },
+    {
+      "run_id": "focused-management-hub-ec4d14f0",
+      "source_archive_sha256": "ec4d14f01f775ad4aead0e0e941cee045c7bdb6f90c573960935f8af8f9b86da",
+      "scope": "Management Hub named surface/render test: 5/5 including all 17 tabs opening and new semantic RAG Evaluation Manager UI compiling.",
+      "result": "PASSED",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/ManagementHubAndSemanticFocused.xml"
+    },
+    {
+      "run_id": "rag-semantic-recheck-20261229",
+      "source_archive_sha256": "c54d371bc68eeb04ac9b04ad3b50574ba664b774c483bebc61e03a39f5f1a4d5",
+      "scope": "Fresh package, 7/7 passed: semantic paraphrase, wrong answer, missing fact, failed retrieval status, unresolved citation, workflow dataset execution, and embedding outage.",
+      "result": "PASSED",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/focused-rag-semantic-recheck-20261229/results.xml"
+    },
+    {
+      "run_id": "live-rag-semantic-recheck-20261229",
+      "source_archive_sha256": "c54d371bc68eeb04ac9b04ad3b50574ba664b774c483bebc61e03a39f5f1a4d5",
+      "scope": "Real local qwen3:4b and all-minilm:22m hybrid RAG; answer correctness, required 20-percent fact, retrieved evidence, and citations passed.",
+      "result": "PASSED",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/focused-live-rag-semantic-recheck-20261229/results.xml"
+    },
+    {
+      "run_id": "evaluation-manager-live-rag-20261229",
+      "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+      "scope": "Saved WorkflowAsset and EmbeddingProviderProfileAsset executed by XraiAdvancedManagementOperations.EvaluateRagWorkflowAsync; live Ollama qwen3:4b + all-minilm:22m answer, evidence, critical fact, and citation evaluation passed.",
+      "result": "PASSED",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-20261229/results.xml"
+    },
+    {
+      "run_id": "advanced-management-operations-final-20261229",
+      "source_archive_sha256": "1478b68db191f8e08189e1e4945de7e6ff8d6eeaa329e2e4208c1c4629ce92e1",
+      "scope": "Nine focused clean-package management operation cases passed: reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual provider failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+      "result": "PASSED",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-final-20261229/results.xml"
+    },
+    {
+      "run_id": "rag-semantic-evaluator-final-20261229",
+      "tests": "RagSemanticAnswerEvaluatorTests (7/7)",
+      "scope": "Exact final acceptance package; semantic paraphrase, wrong-answer rejection, omitted fact, failed retrieval status, unresolved citation, workflow dataset execution and embedding outage all passed.",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/rag-semantic-evaluator-final-20261229/results.xml",
+      "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "evaluation-manager-live-rag-clean-20261229",
+      "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+      "scope": "Serialized saved WorkflowAsset and EmbeddingProviderProfileAsset executed by the Evaluation Manager operation with live local qwen3:4b and all-minilm:22m; answer semantics, critical fact, retrieved source and citations passed.",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/evaluation-manager-live-rag-clean-20261229/results.xml",
+      "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "advanced-management-operations-clean-20261229",
+      "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+      "scope": "Reusable provider/agent/policy/vision/evaluation/knowledge profile persistence and binding; tool permission apply/deny/approve/revoke; evaluation dataset validation and actual failure provenance; bounded Agent Manager execution; reusable agent role save/reload/duplicate rejection.",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "ReleaseValidation/current/evidence/advanced-management-operations-clean-20261229/results.xml",
+      "source_archive_sha256": "46bb53462df80e5056e843520174c843d949db49ebeaef2de8c1145c2b3613a6",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "template-e2e-live-package-20261229",
+      "tests": "XraiThreeTemplatesE2ETests (5/5)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "voice-degraded-path-package-20261229",
+      "tests": "XraiTemplateExecutionBoundariesTests.ConnectedSpeechFailure_RequiresExplicitTextOnlyFallback (4/4)",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Voice template requires explicit text-only fallback when optional speech service is unavailable; no TTS hardware/service is claimed.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/voice-degraded-path.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "semantic-evaluator-package-20261229",
+      "tests": "RagSemanticAnswerEvaluatorTests (7/7)",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Semantic paraphrase, wrong answer, missing fact, failed retrieval, unresolved citation, dataset workflow execution, and embedding outage.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/semantic-evaluator.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "management-operations-package-20261229",
+      "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Saved/reloaded provider, agent, policy, vision, evaluation and knowledge profiles; knowledge-node binding; allow/deny/approve/revoke; dataset validation/failure provenance; bounded agent execution and reusable roles.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/management-operations.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "evaluation-manager-live-rag-package-20261229",
+      "tests": "FinalClosureAcceptanceTests.LiveOllama_AllMiniLm22m_SemanticAndHybridRetrieval_And_Qwen3Grounded (1/1)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Saved workflow and embedding profile through Evaluation Manager; live local qwen3:4b + all-minilm:22m; semantic answer correctness, required fact, evidence support and citations passed.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/rag-manager-live.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "quick-builder-package-20261229",
+      "tests": "XraiQuickBuilderApplicationTests (1/1)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Creates, reloads and configures a reusable application asset; validates path/duplicate protections. Cross-project reuse and interactive UI remain unverified.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/quick-builder.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "sdk-nl-workflow-package-20261229",
+      "tests": "XraiSdkApplicationTests (4/4)",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Explicit app config/isolation and action approval boundaries plus real local-model natural-language workflow proposal, review, save/reload and SDK execution.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/sdk-nl-workflow.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "scene-workflow-playmode-package-20261229",
+      "tests": "PackagedWorkflowScenePlayModeTests (2/2)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Saved workflow attached to a Unity scene GameObject runs through its PlayMode component; actual local Ollama scene workflow also passes. This is automated runtime evidence, not manual editor UI evidence.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/scene-playmode.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "template-registry-package-20261229",
+      "tests": "XraiEventTriggerRouterTests (3/3)",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "All 13 registered template graphs available and validator-clean; event routing behavior passes. Graph validity does not imply all template feature acceptance.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/template-registry.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "provider-memory-ops-package-20261229",
+      "tests": "XraiManagementOperationsTests (15/15)",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Session inspection/clear/isolation, persistent inspect/export/delete/redaction and malformed-file preservation; mock/unsupported connectivity honesty; endpoint validation, cancellation, Ollama model discovery, OpenAI missing-model detection, HTTP failure visibility and credential redaction.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/provider-memory-ops.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "profile-persistence-package-20261229",
+      "tests": "XraiProfilePersistenceTests (11/11)",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Concrete provider, embedding, knowledge, scene, memory, prompt, STT, TTS, voice, action and deployment profile asset types save and reload with their scripts.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/profile-persistence.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "service-manager-lifecycle-package-20261229",
+      "tests": "XraiServiceManagerLifecycleTests (5/5)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Service health identity, unloaded voice service readiness, missing bundle rejection, port conflict preservation and pre-cancelled startup safety. These cases do not claim a credentialed speech service or device test.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/service-manager-lifecycle.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "workflow-security-boundaries-package-20261229",
+      "tests": "XraiWorkflowBoundaryTests (6/6)",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Tool requests require external approval/allowlist, cancellation prevents uncooperative dispatch, missing tools fail, vision observations are marked untrusted and missing vision handler fails, serialized approval cannot self-authorize.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/workflow-security-boundaries.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "unified-action-dispatch-package-20261229",
+      "tests": "XraiUnifiedDispatcherTests (1/1)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Unified dispatcher integration boundary passed. See the focused NUnit case details in XML.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/unified-action-dispatch.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "architecture-hardening-package-20261229",
+      "tests": "ArchitectureHardeningEditModeTests (4/4)",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Strict typed workflow port compatibility, doctor diagnosis and quick fix, safe memory feedback edge, explicit fallback and per-request duplicate action prevention.",
+      "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/architecture-hardening.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "openai-image-provider-package-20261229",
+      "tests": "XraiOpenAiImageGenerationProviderTests (6/6)",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "OpenAI image adapter HTTP contract, request shape, credential absence, size validation, cancellation/error and image-byte validation. Uses an HTTP test handler; no credentialed live image generation claimed.",
+      "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/openai-image-provider.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "image-generation-service-package-20261229",
+      "tests": "XraiImageGenerationServiceTests (2/2)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Provider registry/service dispatch and cancellation behavior passed; live provider/asset persistence remain open.",
+      "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/image-generation-service.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "memory-manager-edit-package-20261229",
+      "tests": "XraiMemoryMutationTests (4/4)",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Concurrent durable sessions; corrupt-store preservation; selected-turn editing with other-session isolation; persisted edit survives reload and redacts secrets. Together with provider-memory-ops run, covers inspect/edit/export/delete.",
+      "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/memory-manager-edit.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "runtime-monitoring-package-20261229",
+      "tests": "XraiWorkflowRunnerIntegrationTests (2/2)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Workflow usage tracking and global semantic-memory/PII-redaction wiring passed.",
+      "evidence": "ReleaseValidation/current/evidence/capability-reconciliation-20261229/runtime-monitoring.xml",
+      "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "ocr-runtime-final-20261229",
+      "tests": "XraiOcrIngestionTests (5/5)",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Vision Manager provider adapter and bounded OCR service; scanned PNG -> configured OCR -> source-attributed chunks -> actual WorkflowRunner RAG retrieval; missing/unsupported provider handling; serialized provider/knowledge profile binding; scene runtime service binding cleanup. OCR uses an injected provider in functional tests; external credentialed service is not claimed.",
+      "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/ocr-integration.xml",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "image-service-hardening-final-20261229",
+      "tests": "XraiImageGenerationServiceTests (3/3)",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Shared image generation output rejects empty bytes, unsupported MIME types and responses larger than 32 MiB; cancellation and registry behavior pass.",
+      "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/image-service-hardening.xml",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "image-provider-final-20261229",
+      "tests": "XraiOpenAiImageGenerationProviderTests (6/6)",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "OpenAI image-generation adapter protocol and validation cases pass using test HTTP handlers; no credentialed live generation claimed.",
+      "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/image-provider.xml",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "manager-ops-final-20261229",
+      "tests": "XraiAdvancedManagementOperationsTests (9/9)",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Profile save/reload and managed profile-to-workflow bindings pass after OCR provider fields were added.",
+      "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/management-operations.xml",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "scene-workflow-final-20261229",
+      "tests": "PackagedWorkflowScenePlayModeTests (2/2)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Current package installed from exact local UPM tarball; saved workflow attaches to GameObject and runs in PlayMode including Ollama path. Automated PlayMode evidence, not manual editor UI evidence.",
+      "evidence": "ReleaseValidation/current/evidence/ocr-runtime-final-20261229/scene-playmode.xml",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "windows-build-current-20261229",
+      "tests": "Unity Windows x64 release build (exit 0)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "CleanUnityProject installed the exact current core package. Unity Windows x64 example player built successfully; artifacts and hashes recorded by the validation stage.",
+      "evidence": "ReleaseValidation/current/evidence/Windows-validation.json",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "android-arm64-build-current-20261229",
+      "tests": "Unity Android ARM64 IL2CPP release build (exit 0)",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "CleanUnityProject installed the exact current core package. Android ARM64 IL2CPP APK built successfully; device_execution_verified=false.",
+      "evidence": "ReleaseValidation/current/evidence/Android-validation.json",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "xrit-adapter-current-20261229",
+      "tests": "XRAI.Toolkit.XRInteraction.Tests PlayMode (10/10)",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Copied UPM core and XRIT packages at current core hash installed in isolated project; software hover/select/grab/lifecycle/session integration passed. No physical XR device was used.",
+      "evidence": "ReleaseValidation/current/XritAdapterCompatibility/evidence/adapter-validation.json",
+      "source_archive_sha256": "69f2f7d07c34dbd04c6adeef5dbbe772ba59aef9124b6b7079c293be69c2f893",
+      "result": "PASSED"
+    },
+    {
+      "run_id": "67fb3210-7ad1-491d-aae7-a10d6b7a9dce",
+      "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+      "scope": "Clean packaged core EditMode regression after OCR and registered voice-template acceptance additions.",
+      "total": 337,
+      "passed": 337,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/EditMode.xml",
+      "xml_sha256": "5a0e3e086a2bc678f855557476d3df6244d75e3e86a6ae1d6b2c04f388fc93a3"
+    },
+    {
+      "run_id": "6036c0ea-0d66-403c-837d-c314d648b57e",
+      "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+      "scope": "Clean packaged core PlayMode regression.",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/PlayMode.xml",
+      "xml_sha256": "d867d552e82952b6340716892726461350fe8bd4087a4410f4d655cb4e5f588d"
+    },
+    {
+      "run_id": "379e5ef5-9cce-45be-9c46-d8cc6620e1d8",
+      "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+      "scope": "Clean-project Windows x64 standalone build.",
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/Windows-validation.json"
+    },
+    {
+      "run_id": "35875958-1dd0-45dd-a4bd-3bc662cc5791",
+      "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+      "scope": "Clean-project Android ARM64 IL2CPP APK build; device execution not performed.",
+      "result": "PASSED_BUILD_ONLY",
+      "device_execution_verified": false,
+      "evidence": "ReleaseValidation/current/evidence/Android-validation.json"
+    },
+    {
+      "run_id": "c0fb4724-b511-4377-a381-9b93e17a66b3",
+      "stage": "v0.2.0_EditMode",
+      "result": "PASSED",
+      "source_archive_sha256": "134da62919130c8c04b1a5e3f8df4a579db9b8c109752294a6b33ecef675840f",
+      "completed_utc": "2026-12-29T13:52:19.546146+00:00",
+      "summary": "Clean-package v0.2.0 EditMode validation passed.",
+      "tests": {
+        "total": "349",
+        "passed": "349",
+        "failed": "0",
+        "skipped": "0",
+        "duration": "94.854894"
+      }
+    },
+    {
+      "run_id": "bd11b7fa-2f19-4b4b-816a-cd35f92286ca",
+      "stage": "v0.2.0_PlayMode",
+      "result": "PASSED",
+      "source_archive_sha256": "134da62919130c8c04b1a5e3f8df4a579db9b8c109752294a6b33ecef675840f",
+      "completed_utc": "2026-12-29T13:52:45.520981+00:00",
+      "summary": "Clean-package v0.2.0 PlayMode validation passed.",
+      "tests": {
+        "total": "12",
+        "passed": "12",
+        "failed": "0",
+        "skipped": "0",
+        "duration": "9.6984549"
+      }
+    },
+    {
+      "run_id": "e8bbf273-bb9f-49ac-a016-2cd4edc4beb0",
+      "stage": "v0.2.0_Windows",
+      "result": "PASSED",
+      "source_archive_sha256": "134da62919130c8c04b1a5e3f8df4a579db9b8c109752294a6b33ecef675840f",
+      "completed_utc": "2026-12-29T13:53:21.894825+00:00",
+      "summary": "Clean-package v0.2.0 Windows validation passed."
+    },
+    {
+      "run_id": "ce992d8e-4266-4b9e-abd2-97f13282fb03",
+      "stage": "v0.2.0_Android",
+      "result": "PASSED",
+      "source_archive_sha256": "134da62919130c8c04b1a5e3f8df4a579db9b8c109752294a6b33ecef675840f",
+      "completed_utc": "2026-12-29T13:55:24.851967+00:00",
+      "summary": "Clean-package v0.2.0 Android validation passed.",
+      "apk_bytes": 28421566,
+      "apk_sha256": "5a4b706eb96c92b5bff85548653a6cdaa1a02647ed410ffd32dae746fde3e10a",
+      "device_execution_verified": false
     }
   ],
   "status_vocabulary": [
@@ -4039,7 +5136,7 @@
   "external_blockers": [
     {
       "requirement_id": "A02",
-      "blocker": "No credentialed live access for OpenAI, Gemini, Claude, or Azure OpenAI was available during this acceptance pass. Provider protocol tests do not establish live cloud success.",
+      "blocker": "Credential presence check found OPENAI_API_KEY, GOOGLE_API_KEY, ANTHROPIC_API_KEY, AZURE_OPENAI_API_KEY, and XRAI_AI_BEARER_TOKEN absent. Cloud adapter protocol tests do not establish credentialed live success.",
       "status_effect": "PARTIAL; provider implementations exist, credentialed live acceptance remains blocked."
     },
     {
@@ -4054,7 +5151,11 @@
     },
     {
       "id": "image_generation_credentials",
-      "scope": "Live D10 image generation requires an authorized OpenAI API key; deterministic HTTP contract tests do not establish real service execution."
+      "scope": "No XRAI_OPENAI_API_KEY or OPENAI_API_KEY was present. D10 live generation cannot be performed; HTTP adapter/service tests pass without claiming real inference."
+    },
+    {
+      "id": "interactive_editor_tooling",
+      "scope": "This execution environment provides terminal and Unity batch/test processes but no desktop screen-control tool. Clean-package import, profile/workflow tests and GameObject PlayMode execution are automated; direct mouse-driven Unity window acceptance was not available."
     }
   ],
   "templates": [
@@ -4069,6 +5170,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered ai_chatbot executed against local Ollama qwen3:4b in the seven-template E2E loop; session-specific memory configuration was applied.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4084,6 +5199,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "voice-degraded-path-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiTemplateExecutionBoundariesTests.ConnectedSpeechFailure_RequiresExplicitTextOnlyFallback (4/4)",
+          "scope": "Voice template requires explicit text-only fallback when optional speech service is unavailable; no TTS hardware/service is claimed.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/voice-degraded-path.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered voice_assistant executed text fallback plus STT transcript, LLM, TTS WAV, and audio-ready output against local test HTTP endpoints; no microphone/speaker device claim.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4099,6 +5228,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered document_assistant executed against local Ollama qwen3:4b with local lexical document retrieval and a checked source citation.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4114,6 +5257,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered intelligent_npc executed against local Ollama qwen3:4b with per-template session memory configuration.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4129,6 +5286,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered industrial_training executed structured output with request-bound human approval and registered action handler.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4144,6 +5315,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered equipment_troubleshooting executed against local Ollama qwen3:4b with local manual retrieval and checked source evidence.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4159,6 +5344,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered ai_tutor executed against local Ollama qwen3:4b with local lexical curriculum retrieval.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4174,6 +5373,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered ar_object_assistant executed against local Ollama qwen3:4b with scene-context feature in workflow.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4189,6 +5402,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered event_driven_automation executed structured output with request-bound human approval and registered action handler.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4204,6 +5431,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered scene_voice_knowledge_assistant executed against local Ollama qwen3:4b and local lexical RAG; speech nodes were explicitly configured optional in this run.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4219,6 +5460,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered vision_assistant passed supplied vision input through the WorkflowRunner vision handler into captured context; test uses an injected deterministic provider.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4234,6 +5489,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered multi_agent_assistant consumed connected evidence and executed a configured test agent through the runtime dispatcher; provider is deterministic test code.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4249,6 +5518,20 @@
           "run_id": "editmode-telemetry-final-20261229-123449",
           "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
           "scope": "Template is registered, builds, and graph-validates in the clean package suite. This test does not execute the template feature workflow."
+        },
+        {
+          "run_id": "template-e2e-live-package-20261229",
+          "source_archive_sha256": "1b0240d70f53e07584e3fa182464b99c7f5fe847f8c6ca16d58c14c9a94b560a",
+          "tests": "XraiThreeTemplatesE2ETests (5/5)",
+          "scope": "Current exact package: three feature E2Es, seven distinct actual local Ollama workflows including local lexical RAG evidence, and industrial/event structured action flows with request-bound approval and handler execution.",
+          "evidence": "ReleaseValidation/current/evidence/templates-complete-20261229/three-templates.xml"
+        },
+        {
+          "run_id": "clean-package-template-e2e-20261229-337",
+          "source_archive_sha256": "38669d2dd8944731f60582c77dbbe76c2cbc6e22c807c1982a2649a3871c04ae",
+          "result": "PASSED",
+          "scope": "Registered api_connected_assistant executed its per-node API tool ID through the authorized local test tool registry.",
+          "evidence": "ReleaseValidation/current/evidence/EditMode.xml"
         }
       ],
       "next_action": "Run this generated template with its required real provider/services and feature-specific input; verify persisted edits and required-service failure handling."
@@ -4258,11 +5541,13 @@
     {
       "id": "local_clean_upm_install",
       "status": "VERIFIED",
-      "scope": "Exact core tarball installed in a fresh isolated Unity 6000.3.5f2 project; full EditMode and PlayMode suites executed from PackageCache.",
-      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+      "scope": "Exact core UPM archive installed in a new isolated clean Unity project. EditMode 348/348, PlayMode 12/12, Windows x64, Android ARM64 IL2CPP, and XRIT adapter software checks pass.",
+      "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
       "evidence": [
-        "ReleaseValidation/current/evidence/EditMode-validation.json",
-        "ReleaseValidation/current/evidence/PlayMode-validation.json"
+        "ReleaseValidation/current/evidence/EditMode.xml",
+        "ReleaseValidation/current/evidence/PlayMode.xml",
+        "ReleaseValidation/current/evidence/Windows-validation.json",
+        "ReleaseValidation/current/evidence/Android-validation.json"
       ]
     },
     {
@@ -4273,20 +5558,21 @@
     {
       "id": "windows_x64_build",
       "status": "VERIFIED",
-      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+      "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
       "evidence": "ReleaseValidation/current/evidence/Windows-validation.json"
     },
     {
       "id": "android_arm64_il2cpp_build_and_device_execution",
       "status": "PARTIAL",
-      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e",
+      "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
       "device_execution_verified": false,
-      "evidence": "ReleaseValidation/current/evidence/Android-validation.json"
+      "evidence": "ReleaseValidation/current/evidence/Android-validation.json",
+      "scope": "Android ARM64 IL2CPP APK build passed against the exact current package. Physical device execution remains unverified."
     },
     {
       "id": "xrit_adapter_software_acceptance",
       "status": "PARTIAL",
-      "source_archive_sha256": "282967b6cb11a96d4cead6ac61b6b25e4cd19fa9aaddf27cf2d4171e6c73d895",
+      "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
       "tests": "10/10",
       "physical_device_execution_verified": false,
       "evidence": "ReleaseValidation/current/XritAdapterCompatibility/evidence/adapter-validation.json"
@@ -4311,9 +5597,10 @@
     {
       "id": "final_release_packaging",
       "status": "PARTIAL",
-      "scope": "Three installable UPM archives and exact-package Windows/Android builds exist; reviewable checkpoint assembly is pending and production release remains blocked by capability and hardware acceptance.",
+      "scope": "Exact package clean install; EditMode 348/348; PlayMode 12/12; Windows x64; Android ARM64 IL2CPP; XRIT 10/10; live Unity vector/document/voice acceptance 9/9; all Python services with live pgvector 35/35; production and full requirement gates remain open.",
       "source_commit": null,
-      "source_archive_sha256": "a95ec8026595de1baadcc33a1ed5d7f51ba1c30e4a8655e261be3c66ef7fb62e"
+      "source_archive_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9",
+      "core_package_sha256": "36bceecda496cf8192799b665e5de1bab76b9cbbf2a66548afaa3a3c0c806dc9"
     },
     {
       "id": "github_publish_and_tag",
@@ -4321,12 +5608,13 @@
       "scope": "Withheld because mandatory functional acceptance is incomplete."
     }
   ],
-  "accepted_capability_count": 0,
+  "accepted_capability_count": 7,
   "accepted_template_count": 0,
   "accepted_management_interface_count": 0,
   "accepted_development_approach_count": 0,
   "status_counts": {
-    "PARTIAL": 75,
-    "IMPLEMENTED_UNVERIFIED": 49
+    "PARTIAL": 74,
+    "IMPLEMENTED_UNVERIFIED": 43,
+    "VERIFIED": 7
   }
 }

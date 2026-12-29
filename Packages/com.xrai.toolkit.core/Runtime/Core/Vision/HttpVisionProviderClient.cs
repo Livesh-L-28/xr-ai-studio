@@ -50,6 +50,8 @@ namespace XRAI.Toolkit.Runtime.Vision
         {
             if (request == null || request.ImageBytes == null || request.ImageBytes.Length == 0)
                 return new VisionAnalysisResult { Succeeded = false, ErrorMessage = "ImageBytes are required." };
+            if (request.ImageBytes.Length > 20 * 1024 * 1024)
+                return new VisionAnalysisResult { Succeeded = false, ErrorMessage = "ImageBytes exceed the 20 MiB vision request limit." };
 
             var payload = new JObject
             {

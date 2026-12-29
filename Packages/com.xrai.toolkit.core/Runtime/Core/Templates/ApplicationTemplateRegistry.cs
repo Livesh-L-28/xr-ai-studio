@@ -157,8 +157,10 @@ namespace XRAI.Toolkit.Runtime.Templates
                 {
                     var graph = CreateBaseChatGraph("Intelligent NPC", "Guide NPC", "Stay in character as a friendly, knowledgeable virtual guide.");
                     var llm = graph.Nodes.Find(node => node.NodeType == "llm");
+                    var context = new WorkflowNode { NodeType = "scene_context", Title = "NPC Scene Context", PositionX = 120, PositionY = 420 };
                     var memory = new WorkflowNode { NodeType = "memory", Title = "NPC Conversation Memory", SessionId = string.Empty, PositionX = 400, PositionY = 300 };
-                    graph.Nodes.Add(memory);
+                    graph.Nodes.AddRange(new[] { context, memory });
+                    graph.Edges.Add(new WorkflowEdge { FromNodeId = context.NodeId, FromPortId = "context_out", ToNodeId = llm.NodeId, ToPortId = "context_in" });
                     graph.Edges.Add(new WorkflowEdge { FromNodeId = memory.NodeId, FromPortId = "memory_out", ToNodeId = llm.NodeId, ToPortId = "memory_in" });
                     graph.Edges.Add(new WorkflowEdge { FromNodeId = llm.NodeId, FromPortId = "response_out", ToNodeId = memory.NodeId, ToPortId = "response_in" });
                     return graph;

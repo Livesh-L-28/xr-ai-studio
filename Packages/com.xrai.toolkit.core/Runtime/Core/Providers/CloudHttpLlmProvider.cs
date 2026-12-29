@@ -181,14 +181,13 @@ namespace XRAI.Toolkit.Runtime.Providers
             }
             string user = request.Question ?? string.Empty;
             string image = null;
-            var context = new JObject();
             if (request.Context?.Properties != null)
                 foreach (var item in request.Context.Properties)
                 {
                     if (item.Key == "image_base64") image = item.Value;
-                    else if (item.Key != "conversation_history") context[item.Key] = item.Value;
                 }
-            if (context.Count > 0) user += "\n\nXR Context:\n" + context.ToString(Formatting.None);
+            string formattedContext = ProviderContextFormatter.Format(request.Context);
+            if (!string.IsNullOrWhiteSpace(formattedContext)) user += "\n\n" + formattedContext;
             int maximum = _options.MaxTokens > 0 ? _options.MaxTokens : 512;
             if (_kind == LlmProviderKind.Gemini)
             {

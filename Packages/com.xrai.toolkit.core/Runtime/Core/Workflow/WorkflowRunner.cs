@@ -37,6 +37,8 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public string QuestionSource { get; set; } = string.Empty;
         public string ProviderMode { get; set; } = string.Empty;
         public string Model { get; set; } = string.Empty;
+        public string SelectedProviderName { get; set; } = string.Empty;
+        public bool UsedProviderFallback { get; set; }
         public string SceneIdentity { get; set; } = string.Empty;
         public WorkflowLifecycleState LifecycleState { get; set; } = WorkflowLifecycleState.Idle;
         public WorkflowErrorCategory ErrorCategory { get; set; } = WorkflowErrorCategory.None;
@@ -263,7 +265,8 @@ namespace XRAI.Toolkit.Runtime.Workflow
             Action<string> onTokenDelta = null,
             Action<WorkflowTraceEntry> onTrace = null,
             CancellationToken cancellationToken = default,
-            byte[] audioOverrideWav = null)
+            byte[] audioOverrideWav = null,
+            Func<WorkflowNode, string, CancellationToken, Task<string>> visionHandlerOverride = null)
         {
             string requestId = Guid.NewGuid().ToString("N");
             var result = new WorkflowExecutionResult
@@ -359,7 +362,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
             }
 
             string visionObservation = null;
-            var visionHandler = VisionHandler;
+            var visionHandler = visionHandlerOverride ?? VisionHandler;
             if (visionNode != null)
             {
                 if (visionHandler == null)
@@ -649,8 +652,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
 
             // 6. Execute LLM
             var llmSw = Stopwatch.StartNew();
-            IAiAssistantProvider provider = CreateProvider(llmNode, systemPrompt);
-            if (provider == null)
+            bool useProviderRouter = llmNode.EnableProviderRouting;
+            IAiAssistantProvider provider = useProviderRouter ? null : CreateProvider(llmNode, systemPrompt);
+            if (!useProviderRouter && provider == null)
             {
                 llmSw.Stop();
                 result.Succeeded = false;
@@ -665,12 +669,33 @@ namespace XRAI.Toolkit.Runtime.Workflow
                 SessionId = sessionId,
                 KnowledgeBaseId = ragNode?.KnowledgeBaseId ?? llmNode.KnowledgeBaseId,
                 Question = queryText,
-                Context = contextSnapshot
+                Context = contextSnapshot,
+                Routing = useProviderRouter ? new AiRoutingHints
+                {
+                    TaskType = llmNode.RoutingTaskType,
+                    Objective = llmNode.RoutingObjective.ToString(),
+                    RequireVision = llmNode.RoutingRequireVision,
+                    RequireToolCalling = llmNode.RoutingRequireToolCalling,
+                    MinimumQuality = llmNode.RoutingMinimumQuality,
+                    MaximumCostPer1KTokens = llmNode.RoutingMaximumCostPer1KTokens,
+                    MaximumExpectedLatencyMs = llmNode.RoutingMaximumLatencyMs
+                } : null
             };
 
-            AiQueryResponse resp = llmNode.Streaming && provider is IStreamingAiProvider streamingProvider
-                ? await streamingProvider.QueryStreamingAsync(req, onTokenDelta, cancellationToken).ConfigureAwait(false)
-                : await provider.QueryAsync(req, cancellationToken).ConfigureAwait(false);
+            AiQueryResponse resp;
+            if (useProviderRouter)
+            {
+                LlmRoutedResponse routed = await GlobalLlmRouter.ExecuteWithFallbackAsync(req, cancellationToken).ConfigureAwait(false);
+                resp = routed.Response;
+                result.SelectedProviderName = routed.SelectedProviderName;
+                result.UsedProviderFallback = routed.UsedFallback;
+            }
+            else
+            {
+                resp = llmNode.Streaming && provider is IStreamingAiProvider streamingProvider
+                    ? await streamingProvider.QueryStreamingAsync(req, onTokenDelta, cancellationToken).ConfigureAwait(false)
+                    : await provider.QueryAsync(req, cancellationToken).ConfigureAwait(false);
+            }
             llmSw.Stop();
             result.ModelLoadDurationMs = resp?.ModelLoadDurationMs;
             result.PromptEvaluationDurationMs = resp?.PromptEvaluationDurationMs;
@@ -693,8 +718,8 @@ namespace XRAI.Toolkit.Runtime.Workflow
 
             GlobalCostTracker?.Record(
                 requestId,
-                llmNode.ProviderMode ?? "unknown",
-                llmNode.Model ?? "unknown",
+                useProviderRouter ? (result.SelectedProviderName ?? "routed") : (llmNode.ProviderMode ?? "unknown"),
+                useProviderRouter ? "routed" : (llmNode.Model ?? "unknown"),
                 result.PromptTokens,
                 result.CompletionTokens,
                 llmSw.Elapsed.TotalMilliseconds,
@@ -742,7 +767,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
             result.Succeeded = true;
             result.LifecycleState = WorkflowLifecycleState.Completed;
             result.Answer = ThinkingTagStreamFilter.Strip(resp.Answer ?? string.Empty);
-            string details = $"Provider={llmNode.ProviderMode}, Model={llmNode.Model}, Chars={result.Answer.Length}";
+            string details = useProviderRouter
+                ? $"Provider={result.SelectedProviderName}, Fallback={result.UsedProviderFallback}, Chars={result.Answer.Length}"
+                : $"Provider={llmNode.ProviderMode}, Model={llmNode.Model}, Chars={result.Answer.Length}";
             string safeDetails = SanitizeTraceMessage(details);
             RecordTrace(result, onTrace, llmNode, "Succeeded", llmSw.Elapsed.TotalMilliseconds, safeDetails);
 
@@ -1133,7 +1160,18 @@ namespace XRAI.Toolkit.Runtime.Workflow
                     return await parser.IngestFileAsync(node.DocumentPath, node.KnowledgeBaseId, node.ChunkSize,
                         node.ChunkOverlap, strategy, ct).ConfigureAwait(false);
             }
-            return DocumentIngestionService.IngestFile(node.DocumentPath, node.KnowledgeBaseId, node.ChunkSize, node.ChunkOverlap, strategy);
+            string extension = Path.GetExtension(node.DocumentPath).ToLowerInvariant();
+            bool image = extension == ".png" || extension == ".jpg" || extension == ".jpeg" || extension == ".webp";
+            bool ocrConfigured = !string.IsNullOrWhiteSpace(node.OcrProviderId);
+            if (image && ocrConfigured)
+                return await DocumentIngestionService.IngestScannedDocumentAsync(node.DocumentPath, XraiToolkitServices.OcrService,
+                    node.OcrProviderId, node.KnowledgeBaseId, node.ChunkSize, node.ChunkOverlap, strategy, ct).ConfigureAwait(false);
+
+            DocumentIngestionResult local = DocumentIngestionService.IngestFile(node.DocumentPath, node.KnowledgeBaseId,
+                node.ChunkSize, node.ChunkOverlap, strategy);
+            if (local.Success || extension != ".pdf" || !ocrConfigured) return local;
+            return await DocumentIngestionService.IngestScannedDocumentAsync(node.DocumentPath, XraiToolkitServices.OcrService,
+                node.OcrProviderId, node.KnowledgeBaseId, node.ChunkSize, node.ChunkOverlap, strategy, ct).ConfigureAwait(false);
         }
 
         private static IAiAssistantProvider CreateRetrievalPlanner(WorkflowNode node, bool evidenceReview = false)
