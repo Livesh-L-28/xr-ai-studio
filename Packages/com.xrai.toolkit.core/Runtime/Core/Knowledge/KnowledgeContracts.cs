@@ -90,6 +90,9 @@ namespace XRAI.Toolkit.Runtime.Knowledge
         [JsonProperty("error")]
         public AiError Error { get; set; }
 
+        [JsonProperty("retrieval_attempts")]
+        public int RetrievalAttempts { get; set; }
+
         [JsonProperty("latency_ms")]
         public double LatencyMs { get; set; }
     }

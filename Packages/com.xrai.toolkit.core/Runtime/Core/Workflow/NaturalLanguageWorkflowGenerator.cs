@@ -40,17 +40,29 @@ namespace XRAI.Toolkit.Runtime.Workflow
             if (llmProvider == null)
                 throw new ArgumentNullException(nameof(llmProvider));
 
+            cancellationToken.ThrowIfCancellationRequested();
             var availableNodes = new List<string>();
+            var portContracts = new List<string>();
             foreach (var def in WorkflowComponentRegistry.All)
             {
                 if (def.IsAvailable && !def.IsUiPrefab)
+                {
                     availableNodes.Add(def.TypeId);
+                    var ports = new List<string>();
+                    foreach (var port in def.Ports)
+                        ports.Add(port.Direction + ":" + port.PortId + ":" + port.DataType);
+                    portContracts.Add(def.TypeId + "=" + string.Join(",", ports));
+                }
             }
 
             string systemInstruction =
                 "You are an XR AI Studio workflow architect. Return ONLY valid JSON matching WorkflowGraph " +
                 "(WorkflowName, Nodes, Edges). Allowed NodeType values: " + string.Join(", ", availableNodes) +
-                ". Do NOT emit code, shell commands, or unconfirmed approved_action nodes.";
+                ". Every node needs a unique NodeId and NodeType. Every edge needs FromNodeId, FromPortId, ToNodeId, ToPortId. " +
+                "Use exact registry port IDs with compatible data types and output-to-input direction. Port contracts: " + string.Join("; ", portContracts) +
+                ". A minimal chat graph has text_input.text_out -> llm.query_in and llm.text_out -> chat_output.text_in. " +
+                "Do NOT emit code, shell commands, raw credentials, or unconfirmed approved_action nodes. " +
+                "Return one JSON object, not a JSON string or Markdown. Generated configuration remains a proposal for developer review.";
 
             var request = new AiQueryRequest
             {
@@ -58,6 +70,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
             };
 
             AiQueryResponse response = await llmProvider.QueryAsync(request, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
             if (response == null || response.Status != AiRequestStatus.Succeeded || string.IsNullOrWhiteSpace(response.Answer))
             {
                 var failed = new WorkflowGenerationProposal

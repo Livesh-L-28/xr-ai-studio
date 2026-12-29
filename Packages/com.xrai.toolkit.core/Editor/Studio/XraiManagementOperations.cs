@@ -92,6 +92,19 @@ namespace XRAI.Toolkit.Studio.Editor
             return snapshot;
         }
 
+        public static bool EditMemoryTurn(string sessionId, bool persistent, int index, DateTime expectedTimestampUtc,
+            string replacement, string overridePath = null)
+        {
+            string session = RequireSession(sessionId);
+            if (persistent)
+            {
+                string path = PersistentPath(overridePath);
+                ValidatePersistentFile(path);
+                return PersistentMemoryStore.TryEditTurn(session, index, expectedTimestampUtc, replacement, path);
+            }
+            return SessionMemoryStore.TryEditTurn(session, index, expectedTimestampUtc, replacement);
+        }
+
         public static bool ClearMemory(string sessionId, bool persistent, string overridePath = null)
         {
             string session = RequireSession(sessionId);

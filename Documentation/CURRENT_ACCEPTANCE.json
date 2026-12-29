@@ -1669,5 +1669,35 @@
       "status": "FUNCTIONAL_ACCEPTANCE_PENDING",
       "current_evidence": []
     }
+  ],
+  "validation_runs": [
+    {
+      "run_id": "rest-hardening-20261229-105631",
+      "source_archive_sha256": "f89df1a94322b6d777446935e2a5943e9112695d2a74c477a591068dc53ee2ab",
+      "scope": "XraiRestExecutorHardeningTests: 5 total, 4 passed, 1 failed; the failure was an NUnit exact exception subtype assertion for TaskCanceledException and did not indicate an implementation failure.",
+      "result": "SUPERSEDED_BY_CORRECTED_ASSERTION"
+    },
+    {
+      "run_id": "rest-hardening-recheck-20261229-105858",
+      "source_archive_sha256": "c930d074a470ab98805fe4eaff328ca24499494c8cb3b83ec5438dd307e0409e",
+      "scope": "Clean packaged core XraiRestExecutorHardeningTests: credentialed GET response, dry-run, fail-closed missing credential, unsafe URL rejection, pre-cancel, and response bound.",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/rest-hardening-recheck-20261229-105858"
+    },
+    {
+      "run_id": "rest-hardening-final-20261229-110214",
+      "source_archive_sha256": "73e14a2006530cb9e0318e5dd77bb7706e5eb24c0d43d41a34d598db73eff66d",
+      "scope": "Final staged source package; clean Unity project; five focused REST executor credential, URL, dry-run, cancellation and response-size tests.",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/rest-hardening-final-20261229-110214"
+    }
   ]
 }

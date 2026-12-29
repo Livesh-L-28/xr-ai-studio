@@ -70,6 +70,20 @@ namespace XRAI.Toolkit.Runtime.Memory
             }
         }
 
+        public static bool TryEditTurn(string sessionId, int index, DateTime expectedTimestampUtc, string content)
+        {
+            if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(content) || content.Length > 65536)
+                throw new ArgumentException("Supply a session and bounded nonempty replacement text.");
+            lock (SyncLock)
+            {
+                if (!History.TryGetValue(sessionId, out var turns) || index < 0 || index >= turns.Count ||
+                    turns[index].TimestampUtc != expectedTimestampUtc) return false;
+                var turn = turns[index];
+                turns[index] = new ConversationTurn(turn.Role, content, turn.TimestampUtc);
+                return true;
+            }
+        }
+
         public static void ClearSession(string sessionId)
         {
             if (string.IsNullOrWhiteSpace(sessionId)) return;

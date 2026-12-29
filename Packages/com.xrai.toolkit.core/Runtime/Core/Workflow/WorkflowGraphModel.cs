@@ -160,6 +160,8 @@ namespace XRAI.Toolkit.Runtime.Workflow
         public int ChunkOverlap = 60;
         public float RetrievalThreshold = 0.0f;
         public int TopK = 4;
+        public bool EnableAgenticRetrieval;
+        public int AgenticRetrievalAttempts = 3;
         public bool UseModelQueryTransform;
         public string QueryTransformProviderMode = "ollama";
         public string QueryTransformEndpoint = "http://127.0.0.1:11434";
@@ -255,6 +257,9 @@ namespace XRAI.Toolkit.Runtime.Workflow
     {
         public int SchemaVersion = 3;
         public string WorkflowName = "Untitled AI Workflow";
+        public bool EnforceApplicationActionPolicy;
+        public List<string> ApplicationAllowedActionIds = new List<string>();
+        public bool ApplicationRequiresActionApproval = true;
         public float ViewportPanX;
         public float ViewportPanY;
         public float ViewportZoom = 1.0f;

@@ -143,6 +143,7 @@ namespace XRAI.Toolkit.Runtime.Tools
             try
             {
                 var res = await handler.ExecuteAsync(parameters ?? new Dictionary<string, string>(), dryRun, cancellationToken);
+                if (res != null) res.ErrorMessage = ToolkitDiagnosticRegistry.RedactSensitive(res.ErrorMessage);
                 lock (_lock)
                 {
                     _auditLog.Add(new XraiToolAuditEntry
@@ -165,6 +166,7 @@ namespace XRAI.Toolkit.Runtime.Tools
 
         private XraiToolExecutionResult RecordReject(string toolId, string requestId, bool dryRun, string reason)
         {
+            reason = ToolkitDiagnosticRegistry.RedactSensitive(reason);
             lock (_lock)
             {
                 _auditLog.Add(new XraiToolAuditEntry

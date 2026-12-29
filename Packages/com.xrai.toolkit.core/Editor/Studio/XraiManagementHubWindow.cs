@@ -474,8 +474,26 @@ namespace XRAI.Toolkit.Studio.Editor
             _content.Add(new Label($"Snapshot: {_memorySnapshot.Storage}, {_memorySnapshot.Turns.Count} turn(s). Snapshot refresh is explicit; runtime requests may add turns after inspection.") { style = { whiteSpace = WhiteSpace.Normal, fontSize = 11 } });
             if (!string.IsNullOrWhiteSpace(_memorySnapshot.Summary))
                 _content.Add(new TextField("Redacted Summary") { value = _memorySnapshot.Summary, multiline = true, isReadOnly = true });
-            foreach (var turn in _memorySnapshot.Turns)
+            for (int index = 0; index < _memorySnapshot.Turns.Count; index++)
+            {
+                int selectedIndex = index;
+                var turn = _memorySnapshot.Turns[index];
                 _content.Add(new TextField($"{turn.TimestampUtc:O} | {turn.Role}") { value = turn.Content, multiline = true, isReadOnly = true });
+                var replacement = new TextField("Replacement text") { multiline = true };
+                _content.Add(replacement);
+                _content.Add(new Button(() =>
+                {
+                    try
+                    {
+                        bool changed = XraiManagementOperations.EditMemoryTurn(_memorySessionId, _inspectPersistentMemory,
+                            selectedIndex, turn.TimestampUtc, replacement.value, _persistentMemoryOverridePath);
+                        _memorySnapshot = changed ? XraiManagementOperations.InspectMemory(_memorySessionId, _inspectPersistentMemory, _persistentMemoryOverridePath) : null;
+                        SetStatus(changed ? "Selected turn updated; persistent replacements are redacted before saving." : "Conversation position changed. Inspect memory again before editing.", !changed);
+                        RebuildContent();
+                    }
+                    catch (Exception ex) { SetStatus(ToolkitDiagnosticRegistry.RedactSensitive(ex.Message), true); }
+                }) { text = "Replace Selected Turn" });
+            }
         }
 
         private void RenderSchemaTab()

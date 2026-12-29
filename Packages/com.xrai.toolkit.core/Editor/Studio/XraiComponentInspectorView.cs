@@ -676,6 +676,10 @@ namespace XRAI.Toolkit.Studio.Editor
             AddTextField("Cross-Encoder Credential Environment", node.CrossEncoderCredentialEnv, v => { node.CrossEncoderCredentialEnv = v; _onNodeChanged?.Invoke(node); });
             AddIntField("Rerank Candidate Count", node.RerankCandidateCount, v => { node.RerankCandidateCount = Mathf.Clamp(v, 1, 32); _onNodeChanged?.Invoke(node); });
 
+            var agentic = new Toggle("Agentic Evidence Review / Iterative Retrieval") { value = node.EnableAgenticRetrieval };
+            agentic.RegisterValueChangedCallback(e => { node.EnableAgenticRetrieval = e.newValue; _onNodeChanged?.Invoke(node); });
+            _scroll.Add(agentic);
+            AddIntField("Agentic Maximum Attempts", node.AgenticRetrievalAttempts, v => { node.AgenticRetrievalAttempts = Mathf.Clamp(v,1,8); _onNodeChanged?.Invoke(node); });
             var modelTransform = new Toggle("Model Query Rewrite / Decomposition") { value = node.UseModelQueryTransform };
             modelTransform.RegisterValueChangedCallback(e => { node.UseModelQueryTransform = e.newValue; _onNodeChanged?.Invoke(node); });
             _scroll.Add(modelTransform);
