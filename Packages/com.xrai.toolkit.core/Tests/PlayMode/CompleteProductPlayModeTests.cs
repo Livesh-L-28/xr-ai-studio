@@ -102,5 +102,34 @@ namespace XRAI.Toolkit.Core.Tests.PlayMode
             Object.Destroy(go);
             Object.Destroy(asset);
         }
+
+        [UnityTest]
+        public IEnumerator RuntimeWorkflowRunner_ExecutesFromNamedEventAndUnsubscribesOnDestroy()
+        {
+            var asset = ScriptableObject.CreateInstance<WorkflowAsset>();
+            var graph = new WorkflowGraph { WorkflowName = "Event Trigger Runtime" };
+            graph.Nodes.Add(new WorkflowNode { NodeType = "trigger", TriggerEventName = "xr.object.selected" });
+            graph.Nodes.Add(new WorkflowNode { NodeType = "llm", ProviderMode = "mock", Model = "mock", Streaming = false });
+            asset.SaveGraph(graph);
+            var gameObject = new GameObject("EventWorkflowRunner");
+            var runner = gameObject.AddComponent<RuntimeWorkflowRunner>();
+            runner.SetWorkflowAsset(asset);
+            var router = new EventTriggerRouter();
+            runner.BindEventTriggerRouter(router);
+            string answer = null; string error = null;
+            runner.OnAnswer.AddListener(value => answer = value);
+            runner.OnError.AddListener(value => error = value);
+
+            Assert.AreEqual(1, router.Dispatch("XR.OBJECT.SELECTED", "event payload"));
+            for (int frame = 0; frame < 300 && answer == null && error == null; frame++) yield return null;
+            Assert.IsNull(error);
+            Assert.IsNotNull(answer, "The named host event should execute the saved workflow.");
+            StringAssert.Contains("event payload", answer);
+            Assert.IsFalse(runner.IsRunning);
+            Object.Destroy(gameObject);
+            yield return null;
+            Assert.AreEqual(0, router.Dispatch("xr.object.selected", "after-destroy"));
+            Object.Destroy(asset);
+        }
     }
 }

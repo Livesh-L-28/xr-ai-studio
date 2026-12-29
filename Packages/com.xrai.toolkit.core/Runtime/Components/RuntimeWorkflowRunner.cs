@@ -1,3 +1,5 @@
+﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -6,10 +8,7 @@ using XRAI.Toolkit.Runtime.Workflow;
 
 namespace XRAI.Toolkit.Components
 {
-    /// <summary>
-    /// Executes a saved WorkflowAsset at runtime in Unity Play Mode, bridging optional
-    /// AiObjectHighlighter, AiActionControllerComponent, and AiVoiceOutputComponent.
-    /// </summary>
+    /// <summary>Executes a saved workflow and can bind named host events to its trigger nodes.</summary>
     [AddComponentMenu("XR AI Toolkit/Runtime Workflow Runner")]
     public class RuntimeWorkflowRunner : MonoBehaviour
     {
@@ -21,10 +20,42 @@ namespace XRAI.Toolkit.Components
         public UnityEvent<string> OnError = new UnityEvent<string>();
 
         private CancellationTokenSource _cts;
+        private readonly List<IDisposable> _eventSubscriptions = new List<IDisposable>();
+        private EventTriggerRouter _eventRouter;
+        private SynchronizationContext _unityContext;
+        private int _runGeneration;
         public WorkflowExecutionResult LastResult { get; private set; }
         public bool IsRunning { get; private set; }
 
-        public void SetWorkflowAsset(WorkflowAsset asset) => workflowAsset = asset;
+        private void Awake() => _unityContext = SynchronizationContext.Current;
+
+        public void SetWorkflowAsset(WorkflowAsset asset)
+        {
+            workflowAsset = asset;
+            BindEventTriggerRouter(_eventRouter);
+        }
+
+        public void BindEventTriggerRouter(EventTriggerRouter router)
+        {
+            for (int i = 0; i < _eventSubscriptions.Count; i++) _eventSubscriptions[i]?.Dispose();
+            _eventSubscriptions.Clear();
+            _eventRouter = router;
+            if (_eventRouter == null || workflowAsset == null) return;
+            if (_unityContext == null) _unityContext = SynchronizationContext.Current;
+            WorkflowGraph graph = workflowAsset.LoadGraph();
+            if (graph?.Nodes == null) return;
+            foreach (WorkflowNode trigger in graph.Nodes)
+            {
+                if (trigger == null || !string.Equals(trigger.NodeType, "trigger", StringComparison.OrdinalIgnoreCase) ||
+                    string.IsNullOrWhiteSpace(trigger.TriggerEventName)) continue;
+                _eventSubscriptions.Add(_eventRouter.SubscribeDisposable(trigger.TriggerEventName, payload =>
+                {
+                    var context = _unityContext;
+                    if (context == null) return;
+                    context.Post(_ => { if (this != null && isActiveAndEnabled) _ = RunAsync(payload); }, null);
+                }));
+            }
+        }
 
         public void RunWithPrompt(string prompt) => _ = RunAsync(prompt);
 
@@ -37,74 +68,78 @@ namespace XRAI.Toolkit.Components
         {
             if (workflowAsset == null)
             {
-                var err = new WorkflowExecutionResult { Succeeded = false, ErrorMessage = "No WorkflowAsset assigned." };
-                OnError?.Invoke(err.ErrorMessage);
-                return err;
+                var missing = new WorkflowExecutionResult { Succeeded = false, ErrorMessage = "No WorkflowAsset assigned." };
+                OnError?.Invoke(missing.ErrorMessage);
+                return missing;
             }
 
             Stop();
             _cts?.Dispose();
             _cts = new CancellationTokenSource();
+            CancellationToken runToken = _cts.Token;
+            int generation = Interlocked.Increment(ref _runGeneration);
             IsRunning = true;
-
-            WorkflowGraph graph = workflowAsset.LoadGraph();
-            WorkflowExecutionResult res = await WorkflowRunner.ExecuteAsync(
-                graph,
-                promptOverride,
-                null,
-                null,
-                _cts.Token,
-                audioWav);
-
-            IsRunning = false;
-            if (this == null) return res;
-            LastResult = res;
-
-            if (res.Succeeded)
+            WorkflowGraph graph = null;
+            try
             {
-                OnAnswer?.Invoke(res.Answer);
-                if (highlighter != null && res.StructuredPayload != null && !string.IsNullOrWhiteSpace(res.StructuredPayload.TargetObjectId))
+                graph = workflowAsset.LoadGraph();
+                WorkflowExecutionResult res = await WorkflowRunner.ExecuteAsync(graph, promptOverride, null, null, runToken, audioWav);
+                if (this == null || generation != Volatile.Read(ref _runGeneration)) return res;
+                LastResult = res;
+                if (res.Succeeded)
                 {
-                    highlighter.Highlight(res.StructuredPayload.TargetObjectId);
-                }
+                    OnAnswer?.Invoke(res.Answer);
+                    if (highlighter != null && res.StructuredPayload != null && !string.IsNullOrWhiteSpace(res.StructuredPayload.TargetObjectId))
+                        highlighter.Highlight(res.StructuredPayload.TargetObjectId);
 
-                WorkflowNode audioOutNode = graph.Nodes?.Find(n => n.NodeType == "audio_output");
-                if (res.SynthesizedAudioWav != null && res.SynthesizedAudioWav.Length > 44)
-                {
-                    if (audioOutNode != null)
+                    WorkflowNode audioOutNode = graph.Nodes?.Find(n => n.NodeType == "audio_output");
+                    if (res.SynthesizedAudioWav != null && res.SynthesizedAudioWav.Length > 44)
                     {
-                        AudioSource targetSrc = !string.IsNullOrWhiteSpace(audioOutNode.AudioSourceObjectName)
-                            ? GameObject.Find(audioOutNode.AudioSourceObjectName)?.GetComponent<AudioSource>()
-                            : null;
-                        if (targetSrc == null) targetSrc = GetComponent<AudioSource>();
-
-                        if (voiceOutput == null) voiceOutput = GetComponent<AiVoiceOutputComponent>() ?? gameObject.AddComponent<AiVoiceOutputComponent>();
-                        if (targetSrc != null) voiceOutput.Bind(targetSrc);
-                        voiceOutput.ApplyAudioSettings(audioOutNode.AudioVolume, audioOutNode.AudioMute, audioOutNode.AudioSpatialBlend, audioOutNode.AudioPlaybackSpeed, audioOutNode.AudioInterruptPrevious);
-                        if (audioOutNode.AudioAutoPlay) voiceOutput.PlayWavBytes(res.SynthesizedAudioWav);
+                        if (audioOutNode != null)
+                        {
+                            AudioSource targetSrc = !string.IsNullOrWhiteSpace(audioOutNode.AudioSourceObjectName)
+                                ? GameObject.Find(audioOutNode.AudioSourceObjectName)?.GetComponent<AudioSource>() : null;
+                            if (targetSrc == null) targetSrc = GetComponent<AudioSource>();
+                            if (voiceOutput == null) voiceOutput = GetComponent<AiVoiceOutputComponent>() ?? gameObject.AddComponent<AiVoiceOutputComponent>();
+                            if (targetSrc != null) voiceOutput.Bind(targetSrc);
+                            voiceOutput.ApplyAudioSettings(audioOutNode.AudioVolume, audioOutNode.AudioMute, audioOutNode.AudioSpatialBlend, audioOutNode.AudioPlaybackSpeed, audioOutNode.AudioInterruptPrevious);
+                            if (audioOutNode.AudioAutoPlay) voiceOutput.PlayWavBytes(res.SynthesizedAudioWav);
+                        }
+                        else if (voiceOutput != null) voiceOutput.PlayWavBytes(res.SynthesizedAudioWav);
                     }
-                    else if (voiceOutput != null)
-                    {
-                        voiceOutput.PlayWavBytes(res.SynthesizedAudioWav);
-                    }
+                    else if (voiceOutput != null && !string.IsNullOrWhiteSpace(res.Answer)) voiceOutput.Speak(res.Answer);
                 }
-                else if (voiceOutput != null && !string.IsNullOrWhiteSpace(res.Answer))
+                else
                 {
-                    voiceOutput.Speak(res.Answer);
+                    if (highlighter != null) highlighter.ClearHighlight();
+                    OnError?.Invoke(res.ErrorMessage);
                 }
+                return res;
             }
-            else
+            catch (OperationCanceledException)
             {
-                if (highlighter != null) highlighter.ClearHighlight();
-                OnError?.Invoke(res.ErrorMessage);
+                var cancelled = new WorkflowExecutionResult { Succeeded = false, LifecycleState = WorkflowLifecycleState.Cancelled, ErrorMessage = "Workflow execution was cancelled." };
+                if (this != null && generation == Volatile.Read(ref _runGeneration)) { LastResult = cancelled; OnError?.Invoke(cancelled.ErrorMessage); }
+                return cancelled;
             }
-            return res;
+            catch (Exception)
+            {
+                var failed = new WorkflowExecutionResult { Succeeded = false, LifecycleState = WorkflowLifecycleState.Failed, ErrorMessage = "Workflow execution failed; inspect the workflow trace and diagnostics." };
+                if (this != null && generation == Volatile.Read(ref _runGeneration)) { LastResult = failed; OnError?.Invoke(failed.ErrorMessage); }
+                return failed;
+            }
+            finally
+            {
+                if (this != null && generation == Volatile.Read(ref _runGeneration)) IsRunning = false;
+            }
         }
 
         private void OnDestroy()
         {
             Stop();
             _cts?.Dispose();
+            for (int i = 0; i < _eventSubscriptions.Count; i++) _eventSubscriptions[i]?.Dispose();
+            _eventSubscriptions.Clear();
         }
     }
 }

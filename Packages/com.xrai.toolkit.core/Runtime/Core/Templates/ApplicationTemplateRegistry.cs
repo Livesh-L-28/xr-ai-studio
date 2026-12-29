@@ -266,7 +266,7 @@ namespace XRAI.Toolkit.Runtime.Templates
                 BuildWorkflow = () =>
                 {
                     var g = CreateBaseChatGraph("Event-Driven AI Automation", "Automation Assistant", "Evaluate incoming event context and propose a safe structured action.");
-                    var trig = new WorkflowNode { NodeType = "trigger", Title = "Trigger", PositionX = 60, PositionY = 280 };
+                    var trig = new WorkflowNode { NodeType = "trigger", Title = "Trigger", TriggerEventName = "xrai.automation.run", PositionX = 60, PositionY = 280 };
                     var llm = g.Nodes.Find(n => n.NodeType == "llm");
                     var sv = new WorkflowNode { NodeType = "structured_validation", Title = "Structured Validation", PositionX = 740, PositionY = 280 };
                     var hc = new WorkflowNode { NodeType = "human_confirmation", Title = "Human Confirmation", PositionX = 960, PositionY = 280 };

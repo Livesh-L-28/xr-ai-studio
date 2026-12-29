@@ -112,6 +112,7 @@ namespace XRAI.Toolkit.Runtime.Workflow
 
         // Input Router
         public string InputRoutingMode = "automatic"; // automatic | text_only | voice_only
+        public string TriggerEventName = "xrai.workflow.trigger"; // Host event name bound by RuntimeWorkflowRunner.
 
         // LLM Configuration
         public string ProviderMode = "ollama"; // ollama | openai_compatible | rest | mock

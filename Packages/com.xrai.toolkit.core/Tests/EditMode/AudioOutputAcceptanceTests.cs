@@ -94,7 +94,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                     var stt = new WorkflowNode { NodeType = "speech_to_text", Title = "STT", SttEndpointUrl = $"http://127.0.0.1:{port}/stt" };
                     var llm = new WorkflowNode { NodeType = "llm", Title = "LLM", ProviderMode = "mock", Model = "mock", Streaming = false };
                     var chat = new WorkflowNode { NodeType = "chat_output", Title = "Chat Output" };
-                    var tts = new WorkflowNode { NodeType = "text_to_speech", Title = "TTS", TtsEndpointUrl = $"http://127.0.0.1:{port}/tts" };
+                    var tts = new WorkflowNode { NodeType = "text_to_speech", Title = "TTS", TtsEndpointUrl = $"http://127.0.0.1:{port}/tts", TtsOptional = true };
                     var ao = new WorkflowNode { NodeType = "audio_output", Title = "Audio Output", AudioSourceObjectName = "SpeakerA" };
 
                     g.Nodes.AddRange(new[] { stt, llm, chat, tts, ao });
@@ -110,7 +110,7 @@ namespace XRAI.Toolkit.Core.Tests.EditMode
                     Assert.IsFalse(string.IsNullOrWhiteSpace(res.Answer));
                     Assert.AreEqual(wav.Length, res.SynthesizedAudioWav?.Length ?? 0);
                     Assert.IsTrue(res.Traces.Any(t => t.NodeTitle == "Chat Output" && t.Status == "Succeeded"));
-                    Assert.IsTrue(res.Traces.Any(t => t.NodeTitle == "Audio Output" && t.Status == "Succeeded"));
+                    Assert.IsTrue(res.Traces.Any(t => t.NodeTitle == "Audio Output" && t.Status == "Ready"), "Audio bytes are ready for a host player; no speaker playback is claimed.");
 
                     // 2. TTS failure preserves text answer
                     failTts = true;

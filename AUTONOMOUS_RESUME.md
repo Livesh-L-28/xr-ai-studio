@@ -221,3 +221,25 @@ The 124 capabilities, 13 templates, 17 named management interfaces and four appr
 
 
 Final staged-source verification: after removing a trailing blank line from the REST acceptance test, the core UPM package was rebuilt (SHA256 `73e14a2006530cb9e0318e5dd77bb7706e5eb24c0d43d41a34d598db73eff66d`) and its clean-project focused Unity run passed 5/5, zero skips. Final evidence: `ReleaseValidation/current/evidence/rest-hardening-final-20261229-110214`. This verifies only the bounded REST executor cases and compilation of the packaged source; it is not a full framework acceptance or release gate.
+
+
+## Trigger runtime and templates continuation 2026-12-29 11:15 local
+
+Added `WorkflowNode.TriggerEventName`, assigned the event-driven automation template the named event `xrai.automation.run`, and made EventTriggerRouter thread-safe with disposable subscriptions. RuntimeWorkflowRunner now binds template trigger nodes to host events, posts execution to Unity's captured synchronization context, cancels superseded runs, clears IsRunning in a finally path, reports sanitized errors, and unsubscribes when the workflow changes or component is destroyed.
+
+Clean packaged EditMode focused suite `XraiEventTriggerRouterTests` passed 3/3 with zero skips, including all 13 registry templates available and graph-valid plus named event routing. Evidence `ReleaseValidation/current/evidence/event-template-20261229-110602`, archive SHA256 `fd3899e88d210b008bc4078793bcee78ebc56b81e737621c20ad895fdcd4e8e1`.
+
+A packaged PlayMode trigger-to-saved-workflow test passed 1/1 (`event-runner-playmode-20261229-110744`). The full current PlayMode suite then passed 9/9, zero skips (`current-playmode-20261229-110841`), archive SHA256 `b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf`.
+
+A full EditMode suite attempt did not produce NUnit XML. Unity exited during asset refresh/test assembly startup. A second direct invocation also exited during assembly reload without XML/usable exit code. Both attempts are preserved as INCONCLUSIVE; do not count as pass or failure. Focused edited-source EditMode checks passed. The next full EditMode attempt should use a fresh isolated project/library or diagnose Unity's startup exit, after first collecting any currently running process/log.
+
+This completes graph construction/validation and one actual runtime lifecycle check for each registered template only as a shared plumbing check; it does not fully exercise all 13 templates against their real feature services. It does not finish the 124 capabilities, 17 management interfaces, or four approaches. Production package acceptance, full EditMode, current-source Windows/Android builds, service/security gates and clean release bundle remain pending. No push/release.
+
+
+## Full-suite diagnosis and acceptance rechecks 2026-12-29
+
+A fresh isolated project full core EditMode run completed on archive `b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf`: 310 tests, 303 passed, 7 failed, zero skipped (557.9 seconds), evidence `ReleaseValidation/current/FullEditModeIsolated-20261229-1116`. One failure was a stale audio test expecting audio playback status `Succeeded` even though runtime reports bytes `Ready`, plus it omitted explicit TtsOptional for the text-preserving failure scenario. The test was corrected to assert byte readiness with no speaker claim and opt into optional TTS. Current-package AudioOutputAcceptanceTests passed 2/2, zero skips, archive `703bff8b19732822f339d31605186a1c73939206362227fb83b57631d21be870`.
+
+The other six failures were real Ollama model request timeouts/deadlines. The isolated Qwen3 test also failed its 60-second deadline by itself. A targeted SDK suite passed its three non-live cases and the actual llama3.2 natural-language generation timed out at 90 seconds. Prior direct live model tests passed under lower service load, but do not override this current failed evidence. Do not swap provider/model in a test or extend runtime deadlines to turn a failed gate green. Confirm local-service availability/capacity and protected project usage before another actual-model run; never stop unrelated `ACRemoteXR_FinalMR` Unity or shared Ollama processes. Evidence is recorded in CURRENT_ACCEPTANCE validation_runs.
+
+Current package from event changes passed full PlayMode 9/9 and focused event/template EditMode 3/3. The most recent package changed only the audio acceptance test assertions; runtime implementation bytes remain the same. Full release EditMode is still blocked by unresolved local model capacity/timeouts; earlier pre-run wrapper attempts without XML remain inconclusive. A current Windows/Android build is still required after all release gates, and no GitHub push/release has occurred.

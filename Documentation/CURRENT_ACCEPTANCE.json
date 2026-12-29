@@ -1698,6 +1698,90 @@
       "skipped": 0,
       "result": "PASSED",
       "evidence": "ReleaseValidation/current/evidence/rest-hardening-final-20261229-110214"
+    },
+    {
+      "run_id": "event-template-20261229-110602",
+      "source_archive_sha256": "fd3899e88d210b008bc4078793bcee78ebc56b81e737621c20ad895fdcd4e8e1",
+      "scope": "Named event-router lifecycle and build/validate all 13 registered template graphs in a clean packaged Unity project.",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/event-template-20261229-110602"
+    },
+    {
+      "run_id": "current-playmode-20261229-110841",
+      "source_archive_sha256": "b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf",
+      "scope": "Full clean-package PlayMode suite, including named event -> saved workflow execution and destroy-time unsubscribe.",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/current-playmode-20261229-110841"
+    },
+    {
+      "run_id": "current-editmode-20261229-110919",
+      "source_archive_sha256": "b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf",
+      "scope": "Attempted full clean-package EditMode suite; Unity exited without result XML while importing test assets. No summary can be trusted.",
+      "result": "INCONCLUSIVE",
+      "evidence": "ReleaseValidation/current/evidence/current-editmode-20261229-110919"
+    },
+    {
+      "run_id": "current-editmode-direct-20261229-111254",
+      "source_archive_sha256": "b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf",
+      "scope": "Second full EditMode invocation; process exited during Unity startup/assembly reload without NUnit XML or a usable exit code.",
+      "result": "INCONCLUSIVE",
+      "evidence": "ReleaseValidation/current/evidence/current-editmode-direct-20261229-111254"
+    },
+    {
+      "run_id": "full-editmode-isolated-20261229-1116",
+      "source_archive_sha256": "b49c1377d2d3299d1d09031bfe621106dd5b8eedf2af5ee3d71e879db7080fcf",
+      "scope": "Fresh isolated project full core EditMode suite.",
+      "total": 310,
+      "passed": 303,
+      "failed": 7,
+      "skipped": 0,
+      "result": "FAILED",
+      "failure_categories": {
+        "stale_audio_test_expectation": 1,
+        "local_ollama_timeouts_or_deadlines": 6
+      },
+      "evidence": "ReleaseValidation/current/FullEditModeIsolated-20261229-1116"
+    },
+    {
+      "run_id": "audio-acceptance-recheck-20261229-112601",
+      "source_archive_sha256": "703bff8b19732822f339d31605186a1c73939206362227fb83b57631d21be870",
+      "scope": "AudioOutputAcceptanceTests after aligning assertions to required-versus-optional TTS and Ready audio handoff.",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "result": "PASSED",
+      "evidence": "ReleaseValidation/current/evidence/audio-acceptance-recheck-20261229-112601"
+    },
+    {
+      "run_id": "qwen-focused-20261229-112653",
+      "source_archive_sha256": "703bff8b19732822f339d31605186a1c73939206362227fb83b57631d21be870",
+      "scope": "Single Qwen3 live correction test in isolation; actual local model exceeded 60-second deadline.",
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "result": "FAILED_MODEL_TIMEOUT",
+      "evidence": "ReleaseValidation/current/evidence/qwen-focused-20261229-112653"
+    },
+    {
+      "run_id": "sdk-focused-20261229-112838",
+      "source_archive_sha256": "703bff8b19732822f339d31605186a1c73939206362227fb83b57631d21be870",
+      "scope": "XraiSdkApplicationTests; three configuration/security cases passed, actual natural-language generation against local llama3.2 exceeded 90-second deadline.",
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "result": "FAILED_MODEL_TIMEOUT",
+      "evidence": "ReleaseValidation/current/evidence/sdk-focused-20261229-112838"
     }
   ]
 }
